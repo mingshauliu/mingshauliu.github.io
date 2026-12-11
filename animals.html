@@ -23,7 +23,6 @@ title: name an animal
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){
-  body{cursor:url("/asset/duck-dark.png") 2 15, auto}
   :root{
     --bg:#0b0f07; --ink:#d6dee8; --dim:#8fa892; --line:#232c1c; --panel:#121709;
     --acc:#8fa892; --acc-ink:#0b0f07; --bad:#d98b7e; --good:#8fa892; --warn:#c9a95e;
@@ -158,11 +157,7 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 .chat .sys{color:var(--dim);font-style:italic}
 .chatin{padding:7px 10px;font-size:14px}
 .chatin:disabled{opacity:.45}
-/* the duck is the pointer here too */
-body{cursor:url("/asset/duck-light.png") 2 15, auto}
-*{cursor:inherit}
-
-/* ...and one waddles about while you play, behind the text */
+/* a duck waddles about while you play, behind the text */
 #duck{position:fixed;left:0;top:0;width:62px;height:62px;background-color:var(--ink);
   opacity:.95;pointer-events:none;z-index:1;
   -webkit-mask:url("/asset/photo.png") no-repeat center/contain;
