@@ -1,0 +1,2828 @@
+---
+layout: null
+permalink: /animals/
+title: Animal Showdown
+---
+{% raw %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Animal Showdown — Ming-Shau Liu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A ranked name-an-animal party game. Host a room, friends join with a code, take turns until someone fails. Niche animals outrank broad ones.">
+<link rel="icon" type="image/png" href="/asset/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="/asset/favicon.svg">
+<link rel="shortcut icon" href="/asset/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/asset/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f4f6f0; --ink:#2e3b1d; --dim:#6d7a5c; --line:#d8ddcb; --panel:#eceee4;
+  --acc:#3f6b2e; --acc-ink:#f4f6f0; --bad:#a33a2a; --good:#3f6b2e; --warn:#8a6a1a;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0b0f07; --ink:#d6dee8; --dim:#8fa892; --line:#232c1c; --panel:#121709;
+    --acc:#8fa892; --acc-ink:#0b0f07; --bad:#d98b7e; --good:#8fa892; --warn:#c9a95e;
+  }
+}
+body{
+  max-width:860px;margin:40px auto;padding:0 12px 60px;
+  font:18px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji";
+  color:var(--ink);background:var(--bg);
+}
+h1,h2,h3{line-height:1.2;font-weight:700}
+h1{font-size:30px;letter-spacing:-.01em}
+h2{font-size:21px;margin-bottom:10px}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--ink)}
+p{margin:0 0 12px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:inherit}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.mono{font-family:var(--mono)}
+.dim{color:var(--dim)}
+.sm{font-size:14.5px}
+.xs{font-size:13px}
+.hide{display:none!important}
+.nav{margin-bottom:26px;font-size:16px}
+.nav a{border:0}
+.nav a:hover{text-decoration:underline}
+
+/* controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px 15px;border:1px solid var(--ink);border-radius:3px;font-size:16px;
+  font-weight:600;transition:background .12s,color .12s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.38;cursor:not-allowed}
+.btn[disabled]:hover{background:none;color:inherit}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.pri:hover{opacity:.84}
+.btn.sm{padding:5px 10px;font-size:14px;font-weight:500}
+.inp{background:transparent;border:1px solid var(--line);border-radius:3px;
+  padding:10px 12px;width:100%;outline:none}
+.inp:focus{border-color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stack{display:flex;flex-direction:column;gap:14px}
+.lbl{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);font-weight:700}
+.box{border:1px solid var(--line);border-radius:4px;padding:16px}
+
+/* home */
+.codein{font-family:var(--mono);text-transform:uppercase;letter-spacing:.3em;
+  font-size:22px;font-weight:700;text-align:center;padding:12px}
+.half{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.half{grid-template-columns:1fr}}
+
+/* table */
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px;
+  padding-bottom:14px;border-bottom:1px solid var(--line)}
+.rcode{font-family:var(--mono);font-size:20px;font-weight:700;letter-spacing:.22em}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--dim);display:inline-block;flex:none}
+.dot.ok{background:var(--good)}
+.dot.off{background:var(--bad)}
+.spacer{flex:1}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:26px;align-items:start}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.side{order:-1}}
+
+/* turn */
+.turn{display:flex;align-items:center;gap:16px;margin-bottom:4px}
+.clock{font-family:var(--mono);font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;
+  line-height:1;min-width:2.4ch;text-align:right}
+.clock.low{color:var(--bad)}
+.tname{font-size:clamp(20px,5vw,27px);font-weight:700;letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin:10px 0 16px}
+.tbar i{display:block;height:100%;background:var(--ink);width:100%;transform-origin:left}
+.ghost{min-height:26px;font-size:17px;color:var(--dim);font-family:var(--mono)}
+.verdict{min-height:46px;font-size:15px;margin-top:8px}
+.verdict b{font-weight:700}
+.v-ok{color:var(--good)}
+.v-no{color:var(--bad)}
+.shake{animation:shk .34s}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}
+  50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+
+/* board */
+.board{display:flex;flex-direction:column;gap:3px;max-height:320px;overflow-y:auto;
+  margin-top:6px;padding-right:4px}
+.claim{display:flex;align-items:baseline;gap:9px;padding:5px 0;border-bottom:1px solid var(--line);
+  font-size:15.5px;animation:fadein .25s}
+.claim:last-child{border-bottom:0}
+.claim .pts{font-family:var(--mono);font-size:12.5px;color:var(--dim);min-width:3.2ch;text-align:right;flex:none}
+.claim .nm{font-weight:600;flex:none}
+.claim .path{color:var(--dim);font-size:12px;min-width:0;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;flex:1}
+.claim .by{font-size:12px;color:var(--dim);flex:none}
+.claim.mine .nm{text-decoration:underline;text-decoration-color:var(--line)}
+.claim.gone{opacity:.42}
+.claim.gone .nm{text-decoration:line-through}
+@keyframes fadein{from{opacity:0;transform:translateY(-3px)}to{opacity:1}}
+
+/* players */
+.pl{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pl:last-child{border-bottom:0}
+.pl.turn-on{font-weight:700}
+.pl.turn-on .pn::before{content:"▸ ";color:var(--acc)}
+.pl.dead{opacity:.42}
+.pl.dead .pn{text-decoration:line-through}
+.pn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hp{font-size:11px;letter-spacing:.5px;flex:none;font-family:var(--mono)}
+.sc{font-family:var(--mono);font-size:13px;color:var(--dim);flex:none;min-width:3ch;text-align:right}
+.me{font-size:10px;font-weight:700;letter-spacing:.08em;border:1px solid var(--line);
+  border-radius:2px;padding:0 4px;color:var(--dim);flex:none}
+
+/* settings */
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:9px 0;border-bottom:1px solid var(--line)}
+.opt:last-child{border-bottom:0}
+.opt .ot{font-size:15px}
+.opt .od{font-size:12.5px;color:var(--dim)}
+.seg{display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;flex:none}
+.seg button{padding:5px 10px;font-size:13.5px;color:var(--dim);font-weight:600}
+.seg button.on{background:var(--ink);color:var(--bg)}
+
+/* end */
+.win{font-size:clamp(24px,6vw,34px);font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
+.stats{display:flex;gap:20px;flex-wrap:wrap;margin:14px 0}
+.stat .v{font-size:22px;font-weight:700;font-family:var(--mono)}
+.stat .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim)}
+.reacts{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.reacts button{width:33px;height:33px;border:1px solid var(--line);border-radius:3px;font-size:16px}
+.reacts button:hover{border-color:var(--ink)}
+.fx{position:fixed;pointer-events:none;font-size:26px;animation:up 1.2s ease-out forwards;z-index:9}
+@keyframes up{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-70px) scale(1.4)}}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);
+  color:var(--bg);padding:9px 16px;border-radius:3px;font-size:14.5px;font-weight:600;z-index:20;
+  animation:fadein .2s}
+details summary{cursor:pointer;font-size:14.5px;color:var(--dim)}
+details[open] summary{margin-bottom:10px}
+table.tax{width:100%;border-collapse:collapse;font-size:14px}
+table.tax td{padding:3px 8px 3px 0;vertical-align:top}
+table.tax td:first-child{color:var(--dim);white-space:nowrap;font-family:var(--mono);font-size:12.5px}
+</style>
+</head>
+<body>
+
+<nav class="nav dim sm">
+  <a href="/">← Ming-Shau Liu</a>
+</nav>
+
+<!-- ================= HOME ================= -->
+<section id="v-home">
+  <h1>Animal Showdown</h1>
+  <p class="dim sm" style="margin-bottom:22px">
+    Take turns naming animals against the clock. Run out of time and you lose a heart.
+    Last one standing wins — but the scoring is <em>ranked</em>:
+    the more specific the animal, the more it's worth, and a niche animal
+    <b>overrules</b> any broader one already on the board.
+  </p>
+
+  <div class="box stack" style="max-width:480px">
+    <div>
+      <label class="lbl" for="nick">Your name</label>
+      <input class="inp" id="nick" maxlength="14" placeholder="Ming" autocomplete="off" spellcheck="false" style="margin-top:6px">
+    </div>
+    <div class="half">
+      <button class="btn pri" id="b-host">Host a room</button>
+      <button class="btn" id="b-solo">Practice solo</button>
+    </div>
+    <hr style="margin:4px 0">
+    <div>
+      <label class="lbl" for="code">Join with a code</label>
+      <input class="inp codein" id="code" maxlength="4" placeholder="····" autocomplete="off" spellcheck="false" style="margin-top:6px">
+    </div>
+    <button class="btn" id="b-join">Join room</button>
+    <div class="sm" id="home-msg" style="color:var(--bad)"></div>
+  </div>
+
+  <hr>
+  <h2>How it works</h2>
+  <table class="tax">
+    <tr><td>turns</td><td>Play goes round the table. Name an animal before the clock hits zero.</td></tr>
+    <tr><td>failure</td><td>Time out and you lose a heart. Lose all your hearts and you're out. Wrong guesses cost you nothing but time.</td></tr>
+    <tr><td>ranking</td><td>Every animal sits in a tree. <span class="mono">animal › mammal › carnivore › bear family › bear › polar bear</span>.
+      Your score for a claim is how deep it sits — <span class="mono">bear</span> is worth 5, <span class="mono">polar bear</span> 6.</td></tr>
+    <tr><td>overruling</td><td>Name something more specific than an animal already on the board and you <b>take its place</b>:
+      it comes off the board, its owner loses those points, and you score yours. <span class="mono">bear</span> → <span class="mono">polar bear</span> is an overrule.</td></tr>
+    <tr><td>too broad</td><td>You can't go the other way. If <span class="mono">polar bear</span> is claimed, plain <span class="mono">bear</span> is rejected.</td></tr>
+    <tr><td>rooms</td><td>Rooms connect players directly through a public message relay — no account, nothing stored. Share the code or the link.</td></tr>
+  </table>
+  <p class="xs dim" style="margin-top:16px">
+    Inspired by <a href="https://rose.systems/animalist/">animalist</a> by Vivian Rose, which is unranked and single-player.
+  </p>
+</section>
+
+<!-- ================= TABLE ================= -->
+<section id="v-table" class="hide">
+  <div class="bar">
+    <span class="dot" id="dot"></span>
+    <span class="rcode" id="t-code">····</span>
+    <button class="btn sm" id="b-copy">Copy link</button>
+    <span class="spacer"></span>
+    <span class="xs dim" id="t-role"></span>
+    <button class="btn sm" id="b-leave">Leave</button>
+  </div>
+
+  <div class="cols">
+    <main>
+      <!-- lobby -->
+      <div id="ph-lobby">
+        <h2>Waiting room</h2>
+        <p class="dim sm" id="lobby-msg">Send the code to your friends. The game starts when the host says so.</p>
+        <div class="box" style="margin:16px 0">
+          <div class="lbl" style="margin-bottom:6px">Settings</div>
+          <div id="opts"></div>
+        </div>
+        <div class="row">
+          <button class="btn pri" id="b-start">Start game</button>
+          <span class="sm dim" id="lobby-wait">Waiting for the host…</span>
+        </div>
+      </div>
+
+      <!-- play -->
+      <div id="ph-play" class="hide">
+        <div class="turn">
+          <div class="clock" id="clock">–</div>
+          <div style="min-width:0;flex:1">
+            <div class="tname" id="turn-name">–</div>
+            <div class="sm dim" id="turn-sub"></div>
+          </div>
+        </div>
+        <div class="tbar"><i id="tbar"></i></div>
+
+        <div class="row" style="gap:8px;flex-wrap:nowrap">
+          <input class="inp" id="answer" placeholder="Name an animal…" autocomplete="off"
+                 spellcheck="false" maxlength="42" disabled>
+          <button class="btn pri" id="b-send" disabled style="flex:none">Go</button>
+        </div>
+        <div class="ghost" id="ghost"></div>
+        <div class="verdict" id="verdict"></div>
+
+        <div class="lbl" id="board-lbl">On the board</div>
+        <div class="board" id="board"></div>
+      </div>
+
+      <!-- over -->
+      <div id="ph-over" class="hide">
+        <div class="win" id="win">–</div>
+        <p class="dim sm" id="win-sub"></p>
+        <div class="stats" id="stats"></div>
+        <div class="row">
+          <button class="btn pri" id="b-again">Play again</button>
+          <span class="sm dim hide" id="over-wait">Waiting for the host…</span>
+        </div>
+        <hr>
+        <div class="lbl">Final board</div>
+        <div class="board" id="board2"></div>
+      </div>
+    </main>
+
+    <aside class="side">
+      <div class="lbl">Players <span id="pcount" class="dim"></span></div>
+      <div id="players" style="margin-top:6px"></div>
+      <div class="lbl" style="margin-top:20px">React</div>
+      <div class="reacts" id="reacts"></div>
+      <div class="xs dim" style="margin-top:20px" id="relay-note"></div>
+    </aside>
+  </div>
+</section>
+
+<script>
+"use strict";
+/* ============================================================
+   ANIMAL TAXONOMY
+   Indentation = depth. 2 spaces per level. Root is "animal".
+   A claim's score is its depth, so the deeper (more specific)
+   the animal, the more it is worth. "name;alias;alias"
+   ============================================================ */
+const TAXONOMY = `
+animal
+  mammal
+    carnivore;carnivoran
+      cat family;felid;felidae
+        big cat
+          lion
+            african lion
+            asiatic lion
+            barbary lion
+          tiger
+            bengal tiger
+            siberian tiger;amur tiger
+            sumatran tiger
+            white tiger
+            saber toothed tiger;sabre toothed tiger;smilodon
+          leopard
+            snow leopard
+            clouded leopard
+            amur leopard
+            black panther;panther
+          jaguar
+          cougar;mountain lion;puma
+          cheetah
+          liger
+        small cat
+          cat;domestic cat;housecat;kitten
+            siamese
+            persian cat
+            maine coon
+            sphynx
+            ragdoll
+            bengal cat
+            manx
+            scottish fold
+            munchkin
+            tabby
+            calico cat
+            tortoiseshell cat
+            norwegian forest cat
+            russian blue
+            burmese
+            abyssinian
+          wildcat
+          lynx
+            bobcat
+            iberian lynx
+            canada lynx
+          caracal
+          ocelot
+          serval
+          margay
+          jaguarundi
+          sand cat
+          pallas cat;manul
+          fishing cat
+          jungle cat
+          kodkod
+          marbled cat
+          black footed cat
+          rusty spotted cat
+      dog family;canid;canine;canidae
+        wolf
+          gray wolf;grey wolf
+          arctic wolf
+          timber wolf
+          red wolf
+          dire wolf
+          ethiopian wolf
+        dog;domestic dog;puppy;hound
+          labrador;labrador retriever
+          golden retriever
+          retriever
+          poodle
+          german shepherd
+          husky;siberian husky
+          malamute
+          beagle
+          dachshund;sausage dog
+          chihuahua
+          pug
+          corgi
+          bulldog
+          french bulldog
+          greyhound
+          whippet
+          dalmatian
+          rottweiler
+          doberman
+          boxer dog
+          terrier
+          jack russell
+          pit bull
+          spaniel
+          cocker spaniel
+          collie
+          border collie
+          mastiff
+          great dane
+          saint bernard
+          samoyed
+          akita
+          shiba inu
+          chow chow
+          pomeranian
+          schnauzer
+          basset hound
+          bloodhound
+          dachsbracke
+          shih tzu
+          maltese
+          papillon
+          vizsla
+          weimaraner
+          newfoundland
+          bernese mountain dog
+          australian shepherd
+          shar pei
+          basenji
+          xoloitzcuintli
+        fox
+          red fox
+          arctic fox
+          fennec fox
+          gray fox;grey fox
+          kit fox
+          swift fox
+          bat eared fox
+        coyote
+        jackal
+          golden jackal
+          black backed jackal
+        dingo
+        african wild dog;painted dog
+        dhole
+        maned wolf
+        raccoon dog;tanuki
+        bush dog
+        culpeo
+      bear family;ursid;ursidae
+        bear
+          polar bear
+          grizzly bear
+          brown bear
+          black bear
+          kodiak bear
+          sun bear
+          sloth bear
+          spectacled bear
+          cave bear
+        panda;giant panda
+      weasel family;mustelid;mustelidae
+        weasel
+        stoat;ermine
+        ferret
+        polecat
+        mink
+        marten
+        pine marten
+        fisher
+        sable
+        wolverine
+        badger
+          honey badger;ratel
+          american badger
+          european badger
+        otter
+          sea otter
+          river otter
+          giant otter
+        grison
+        tayra
+      skunk family
+        skunk
+        stink badger
+      raccoon family;procyonid
+        raccoon
+        coati
+        kinkajou
+        olingo
+        ringtail
+      mongoose family
+        mongoose
+        meerkat;suricate
+        civet
+        genet
+        binturong
+        fossa
+        linsang
+      hyena family
+        hyena;hyaena
+          spotted hyena
+          striped hyena
+          brown hyena
+        aardwolf
+      pinniped;seal family
+        seal
+          harp seal
+          elephant seal
+          leopard seal
+          monk seal
+          harbor seal;harbour seal
+          ringed seal
+          fur seal
+          hooded seal
+          weddell seal
+          crabeater seal
+          bearded seal
+        sea lion
+          california sea lion
+          steller sea lion
+        walrus
+      red panda
+    primate
+      ape;great ape
+        gorilla
+          mountain gorilla
+          western lowland gorilla
+        chimpanzee;chimp
+        bonobo
+        orangutan
+          bornean orangutan
+          sumatran orangutan
+        human;person
+        gibbon
+          siamang
+          lar gibbon
+      monkey
+        old world monkey
+          baboon
+            hamadryas baboon
+            chacma baboon
+            olive baboon
+          macaque
+            rhesus macaque
+            japanese macaque;snow monkey
+            barbary macaque
+            crab eating macaque
+          mandrill
+          drill
+          langur
+          colobus
+          proboscis monkey
+          vervet
+          gelada
+          guenon
+          mangabey
+          snub nosed monkey
+          patas monkey
+        new world monkey
+          capuchin
+          spider monkey
+          howler monkey
+          squirrel monkey
+          marmoset
+            pygmy marmoset
+          tamarin
+            golden lion tamarin
+            emperor tamarin
+          uakari
+          titi
+          saki
+          night monkey;owl monkey
+          woolly monkey
+      lemur
+        ring tailed lemur
+        indri
+        sifaka
+        aye aye
+        mouse lemur
+        ruffed lemur
+      loris
+        slow loris
+        slender loris
+      galago;bushbaby;bush baby
+      tarsier
+      potto
+    rodent
+      squirrel
+        gray squirrel;grey squirrel
+        red squirrel
+        flying squirrel
+        ground squirrel
+        fox squirrel
+      chipmunk
+      marmot
+        groundhog;woodchuck
+        alpine marmot
+      prairie dog
+      beaver
+      rat
+        brown rat
+        black rat
+        kangaroo rat
+        naked mole rat
+        pack rat
+        bamboo rat
+      mouse
+        house mouse
+        field mouse
+        deer mouse
+        harvest mouse
+        spiny mouse
+      dormouse
+      jerboa
+      hamster
+        syrian hamster
+        dwarf hamster
+      gerbil
+      jird
+      lemming
+      vole
+      muskrat
+      porcupine
+        crested porcupine
+        north american porcupine
+      capybara
+      guinea pig;cavy
+      chinchilla
+      agouti
+      paca
+      coypu;nutria
+      degu
+      mara
+      viscacha
+      gopher
+      springhare
+      cane rat
+      hutia
+      tuco tuco
+    lagomorph
+      rabbit;bunny
+        cottontail
+        european rabbit
+        jackrabbit
+        angora rabbit
+        lop rabbit
+      hare
+        snowshoe hare
+        arctic hare
+        brown hare
+      pika
+    ungulate;hoofed mammal
+      horse family;equid;equine
+        horse;mare;stallion;foal
+          mustang
+          clydesdale
+          appaloosa
+          shetland pony
+          arabian horse
+          percheron
+          thoroughbred
+          palomino
+          friesian
+          shire horse
+        pony
+        zebra
+          plains zebra
+          grevys zebra
+          mountain zebra
+        donkey;ass;burro
+        mule
+        onager
+        kiang
+        quagga
+      cattle family;bovid;bovine
+        cattle;cow;bull;ox;calf;heifer;steer
+          zebu
+          highland cattle
+          holstein
+          angus
+          hereford
+          jersey cow
+          longhorn
+        buffalo
+          water buffalo
+          cape buffalo;african buffalo
+        bison
+          american bison
+          european bison;wisent
+        yak
+        banteng
+        gaur
+        anoa
+        musk ox;muskox
+        takin
+        antelope
+          impala
+          gazelle
+            thomsons gazelle
+            dama gazelle
+            dorcas gazelle
+          springbok
+          gerenuk
+          oryx
+            arabian oryx
+            scimitar oryx
+            gemsbok
+          addax
+          kudu
+          eland
+          nyala
+          bongo
+          sitatunga
+          waterbuck
+          lechwe
+          reedbuck
+          kob
+          topi
+          hartebeest
+          wildebeest;gnu
+          blesbok
+          bontebok
+          blackbuck
+          saiga
+          dik dik
+          duiker
+          klipspringer
+          oribi
+          steenbok
+          suni
+          pronghorn
+          roan antelope
+          sable antelope
+        goat;kid
+          mountain goat
+          angora goat
+          pygmy goat
+          boer goat
+          ibex
+          markhor
+          tahr
+          chamois
+          goral
+          serow
+        sheep;ewe;ram;lamb
+          bighorn sheep
+          dall sheep
+          argali
+          mouflon
+          urial
+          merino
+          barbary sheep;aoudad
+      deer family;cervid
+        deer;doe;fawn
+          red deer
+          white tailed deer
+          mule deer
+          fallow deer
+          roe deer
+          sika deer
+          axis deer;chital
+          sambar
+          muntjac
+          pudu
+          brocket
+        elk;wapiti
+        moose
+        reindeer;caribou
+        water deer
+        musk deer
+        chevrotain;mouse deer
+      camel family;camelid
+        camel
+          dromedary
+          bactrian camel
+        llama
+        alpaca
+        guanaco
+        vicuna
+      pig family;suid
+        pig;hog;swine;sow;boar;piglet
+          wild boar
+          warthog
+          babirusa
+          pot bellied pig
+          bushpig
+        peccary;javelina
+      hippopotamus;hippo
+        pygmy hippopotamus
+      giraffe family
+        giraffe
+          masai giraffe
+          reticulated giraffe
+        okapi
+      rhinoceros;rhino
+        white rhinoceros
+        black rhinoceros
+        indian rhinoceros
+        javan rhinoceros
+        sumatran rhinoceros
+        woolly rhinoceros
+      tapir
+        malayan tapir
+        brazilian tapir
+      elephant
+        african elephant
+        asian elephant
+        forest elephant
+        woolly mammoth;mammoth
+        mastodon
+      hyrax;dassie
+        rock hyrax
+    cetacean
+      whale
+        baleen whale
+          blue whale
+          humpback whale
+          gray whale;grey whale
+          right whale
+          fin whale
+          bowhead whale
+          minke whale
+          sei whale
+          bryde whale
+        toothed whale
+          sperm whale;cachalot
+          beluga;beluga whale
+          narwhal
+          pilot whale
+          killer whale;orca
+          false killer whale
+          beaked whale
+      dolphin
+        bottlenose dolphin
+        spinner dolphin
+        common dolphin
+        river dolphin
+        pink river dolphin;amazon river dolphin
+        dusky dolphin
+      porpoise
+        vaquita
+        harbor porpoise
+      sirenian;sea cow
+        manatee
+        dugong
+    bat
+      fruit bat
+        flying fox
+      vampire bat
+      horseshoe bat
+      little brown bat
+      free tailed bat
+      pipistrelle
+    marsupial
+      kangaroo
+        red kangaroo
+        gray kangaroo
+        tree kangaroo
+      wallaby
+      wallaroo
+      pademelon
+      quokka
+      koala
+      wombat
+      possum
+        brushtail possum
+        ringtail possum
+      opossum
+      sugar glider
+      bandicoot
+      bilby
+      numbat
+      quoll
+      tasmanian devil
+      thylacine;tasmanian tiger
+      dunnart
+      bettong
+      potoroo
+      cuscus
+    monotreme
+      platypus
+      echidna
+    insectivore
+      mole
+        star nosed mole
+        european mole
+      shrew
+        elephant shrew
+        water shrew
+      hedgehog
+      solenodon
+      tenrec
+      moonrat
+    xenarthran
+      armadillo
+        nine banded armadillo
+        giant armadillo
+        pink fairy armadillo
+        glyptodon
+      sloth
+        three toed sloth
+        two toed sloth
+        ground sloth
+      anteater
+        giant anteater
+        tamandua
+        silky anteater
+    pangolin
+    aardvark
+    colugo
+    treeshrew
+  bird
+    raptor;bird of prey
+      eagle
+        bald eagle
+        golden eagle
+        harpy eagle
+        sea eagle
+        martial eagle
+        philippine eagle
+      hawk
+        red tailed hawk
+        sparrowhawk
+        goshawk
+        harrier
+        cooper hawk
+      falcon
+        peregrine falcon
+        kestrel
+        merlin
+        gyrfalcon
+        hobby
+        caracara
+      kite
+      buzzard
+      osprey
+      vulture
+        turkey vulture
+        condor
+          andean condor
+          california condor
+        lammergeier
+        griffon vulture
+      secretarybird
+      owl
+        barn owl
+        snowy owl
+        great horned owl
+        barred owl
+        tawny owl
+        screech owl
+        burrowing owl
+        elf owl
+        eagle owl
+        little owl
+        owlet
+    songbird;passerine
+      sparrow
+        house sparrow
+        tree sparrow
+        song sparrow
+      finch
+        goldfinch
+        greenfinch
+        bullfinch
+        chaffinch
+        hawfinch
+        zebra finch
+        house finch
+        crossbill
+        canary
+        linnet
+        redpoll
+        siskin
+        brambling
+      robin
+        american robin
+        european robin
+      thrush
+        song thrush
+        blackbird
+        fieldfare
+        redwing
+        nightingale
+        bluebird
+        wheatear
+        stonechat
+      warbler
+        blackcap
+        chiffchaff
+        whitethroat
+        yellowthroat
+        ovenbird
+      wren
+      tit;titmouse
+        blue tit
+        great tit
+        chickadee
+        bushtit
+      nuthatch
+      treecreeper
+      starling
+      myna
+      oriole
+      tanager
+      cardinal
+      grosbeak
+      bunting
+        indigo bunting
+        snow bunting
+        reed bunting
+      lark
+        skylark
+        meadowlark
+        horned lark
+      pipit
+      wagtail
+      swallow
+        barn swallow
+        martin
+        house martin
+      swift
+        chimney swift
+        swiftlet
+      shrike
+      jay
+        blue jay
+        scrub jay
+        eurasian jay
+      magpie
+      crow
+        carrion crow
+        american crow
+      raven
+      rook
+      jackdaw
+      chough
+      mockingbird
+      catbird
+      thrasher
+      waxwing
+      dipper
+      flycatcher
+        phoebe
+        kingbird
+        pewee
+        kiskadee
+      vireo
+      weaver
+      waxbill
+      whydah
+      honeyeater
+      sunbird
+      honeycreeper
+      bowerbird
+      lyrebird
+      bird of paradise
+      cowbird
+      grackle
+      blackcap warbler
+      bobolink
+      junco
+      towhee
+      dunnock
+      bulbul
+    waterfowl
+      duck;drake;duckling
+        mallard
+        wood duck
+        mandarin duck
+        eider
+        pintail
+        teal
+        wigeon
+        shoveler
+        gadwall
+        pochard
+        scaup
+        bufflehead
+        goldeneye
+        merganser
+        goosander
+        smew
+        scoter
+        shelduck
+        muscovy duck
+        pekin duck
+      goose;gosling;gander
+        canada goose
+        snow goose
+        greylag goose
+        brant
+        barnacle goose
+        nene
+      swan;cygnet
+        mute swan
+        black swan
+        trumpeter swan
+        whooper swan
+      screamer
+    seabird
+      gull;seagull
+        herring gull
+        black headed gull
+        kittiwake
+      tern
+        arctic tern
+        sooty tern
+        noddy
+      albatross
+        wandering albatross
+      petrel
+        storm petrel
+        fulmar
+      shearwater
+      gannet
+      booby
+        blue footed booby
+      cormorant
+        shag
+      pelican
+        brown pelican
+      frigatebird
+      skua
+      puffin
+      auk
+        guillemot
+        murre
+        razorbill
+        auklet
+      penguin
+        emperor penguin
+        king penguin
+        gentoo penguin
+        adelie penguin
+        chinstrap penguin
+        macaroni penguin
+        little penguin
+        rockhopper penguin
+      tropicbird
+      skimmer
+    wader;shorebird
+      heron
+        great blue heron
+        grey heron
+        night heron
+        egret
+          great egret
+          cattle egret
+        bittern
+      stork
+        white stork
+        marabou stork
+        shoebill
+        jabiru
+        wood stork
+      ibis
+        scarlet ibis
+        sacred ibis
+      spoonbill
+      flamingo
+        greater flamingo
+        lesser flamingo
+      crane
+        sandhill crane
+        whooping crane
+        demoiselle crane
+      sandpiper
+        dunlin
+        knot
+        sanderling
+        stint
+        willet
+        tattler
+      plover
+        golden plover
+        lapwing
+        killdeer
+        dotterel
+      curlew
+        whimbrel
+      godwit
+      snipe
+      woodcock
+      avocet
+      stilt
+      oystercatcher
+      turnstone
+      phalarope
+      jacana
+      rail
+        coot
+        moorhen
+        gallinule
+        corncrake
+        sora
+        limpkin
+      bustard
+    gamebird;fowl
+      chicken;hen;rooster;cockerel;chick
+        bantam
+        leghorn
+        rhode island red
+        silkie
+      turkey
+      pheasant
+        golden pheasant
+        ring necked pheasant
+      peafowl;peacock;peahen
+      grouse
+        ptarmigan
+        capercaillie
+        sage grouse
+        black grouse
+      quail
+        bobwhite
+        california quail
+      partridge
+        chukar
+        francolin
+      guineafowl
+      curassow
+      guan
+      chachalaca
+      tinamou
+      megapode
+    ratite;flightless bird
+      ostrich
+      emu
+      cassowary
+      rhea
+      kiwi
+      moa
+      elephant bird
+    parrot
+      macaw
+        scarlet macaw
+        hyacinth macaw
+        blue and gold macaw
+      cockatoo
+        galah
+        cockatiel
+      parakeet
+        budgerigar;budgie
+        rosella
+        conure
+      lovebird
+      lorikeet
+        lory
+      african grey parrot
+      amazon parrot
+      kea
+      kaka
+      kakapo
+      parrotlet
+    pigeon family
+      pigeon;rock dove
+      dove
+        mourning dove
+        turtle dove
+        collared dove
+        fruit dove
+      dodo
+      solitaire
+    hummingbird
+      ruby throated hummingbird
+      bee hummingbird
+      sword billed hummingbird
+    woodpecker
+      flicker
+      sapsucker
+      pileated woodpecker
+      wryneck
+    kingfisher
+      kookaburra
+      pied kingfisher
+    toucan
+      toco toucan
+      aracari
+    hornbill
+      rhinoceros hornbill
+      ground hornbill
+    cuckoo
+      roadrunner
+      ani
+      koel
+    nightjar
+      whippoorwill
+      nighthawk
+      potoo
+      oilbird
+    swiftlet family
+    trogon
+      quetzal
+        resplendent quetzal
+    motmot
+    bee eater
+    roller
+    hoopoe
+    turaco
+    loon;diver
+    grebe
+    anhinga
+    hoatzin
+    kagu
+    seriema
+    sunbittern
+    mousebird
+  reptile
+    snake;serpent
+      viper
+        rattlesnake
+          diamondback rattlesnake
+          sidewinder
+          timber rattlesnake
+        adder
+          puff adder
+          death adder
+        copperhead
+        cottonmouth;water moccasin
+        bushmaster
+        fer de lance
+        gaboon viper
+        pit viper
+      cobra
+        king cobra
+        spitting cobra
+        egyptian cobra
+      mamba
+        black mamba
+        green mamba
+      krait
+      taipan
+      sea snake
+      coral snake
+      boa
+        boa constrictor
+        rainbow boa
+        rosy boa
+      anaconda
+        green anaconda
+      python
+        reticulated python
+        burmese python
+        ball python
+        rock python
+        carpet python
+      rat snake
+      corn snake
+      king snake
+      milk snake
+      garter snake
+      grass snake
+      hognose snake
+      water snake
+      racer
+      whipsnake
+      vine snake
+      flying snake
+      blind snake
+      egg eating snake
+    lizard
+      gecko
+        leopard gecko
+        tokay gecko
+        crested gecko
+        day gecko
+      iguana
+        green iguana
+        marine iguana
+        rhinoceros iguana
+      chameleon
+        veiled chameleon
+        panther chameleon
+        jackson chameleon
+      monitor lizard;monitor
+        komodo dragon
+        nile monitor
+        goanna
+        savannah monitor
+      agama
+        bearded dragon
+        water dragon
+        frilled lizard
+      skink
+        blue tongued skink
+        sand skink
+      anole
+        green anole
+      gila monster
+      beaded lizard
+      chuckwalla
+      horned lizard;horned toad
+      collared lizard
+      whiptail lizard
+      tegu
+      basilisk;jesus lizard
+      slowworm
+      glass lizard
+      legless lizard
+      worm lizard
+      night lizard
+      wall lizard
+      sand lizard
+      thorny devil
+    turtle
+      sea turtle
+        green turtle
+        leatherback turtle
+        hawksbill turtle
+        loggerhead turtle
+        olive ridley turtle
+        kemp ridley turtle
+      snapping turtle
+        alligator snapping turtle
+      box turtle
+      painted turtle
+      slider
+        red eared slider
+      cooter
+      mud turtle
+      musk turtle
+      softshell turtle
+      matamata
+      terrapin
+      tortoise
+        galapagos tortoise
+        desert tortoise
+        leopard tortoise
+        sulcata tortoise
+        aldabra tortoise
+        hermann tortoise
+    crocodilian
+      crocodile;croc
+        nile crocodile
+        saltwater crocodile
+        american crocodile
+        freshwater crocodile
+      alligator;gator
+        american alligator
+        chinese alligator
+      caiman
+        black caiman
+        spectacled caiman
+      gharial
+    tuatara
+    dinosaur
+      theropod
+        tyrannosaurus;tyrannosaurus rex;t rex
+        velociraptor
+        allosaurus
+        spinosaurus
+        giganotosaurus
+        carnotaurus
+        deinonychus
+        archaeopteryx
+      sauropod
+        brachiosaurus
+        diplodocus
+        apatosaurus;brontosaurus
+        argentinosaurus
+        brontomerus
+      ornithischian
+        triceratops
+        stegosaurus
+        ankylosaurus
+        iguanodon
+        parasaurolophus
+        hadrosaur
+        protoceratops
+      pterosaur
+        pterodactyl
+        pteranodon
+        quetzalcoatlus
+      plesiosaur
+      mosasaur
+      ichthyosaur
+  amphibian
+    frog
+      tree frog
+        red eyed tree frog
+        white tree frog
+      poison dart frog
+      bullfrog
+      glass frog
+      goliath frog
+      african clawed frog;xenopus
+      leopard frog
+      wood frog
+      horned frog
+      tomato frog
+      spadefoot
+      rain frog
+    toad
+      cane toad
+      common toad
+      fire bellied toad
+      midwife toad
+      surinam toad
+      natterjack
+    salamander
+      fire salamander
+      tiger salamander
+      spotted salamander
+      giant salamander
+      hellbender
+      mudpuppy
+      axolotl
+      olm
+    newt
+      great crested newt
+      eastern newt
+      alpine newt
+    caecilian
+  fish
+    shark
+      great white shark
+      tiger shark
+      bull shark
+      hammerhead shark
+      whale shark
+      basking shark
+      nurse shark
+      reef shark
+      blue shark
+      mako shark
+      thresher shark
+      goblin shark
+      frilled shark
+      lemon shark
+      sand shark
+      dogfish
+      megalodon
+      cookiecutter shark
+      greenland shark
+      wobbegong
+    ray
+      manta ray
+      stingray
+      eagle ray
+      electric ray;torpedo ray
+      skate
+      sawfish
+      guitarfish
+    bony fish
+      salmon
+        atlantic salmon
+        sockeye salmon
+        chinook salmon
+        coho salmon
+        pink salmon
+      trout
+        rainbow trout
+        brown trout
+        brook trout
+        lake trout
+        steelhead
+      char
+      grayling
+      whitefish
+      tuna
+        bluefin tuna
+        yellowfin tuna
+        skipjack tuna
+        albacore
+        bigeye tuna
+      mackerel
+      bonito
+      wahoo
+      swordfish
+      marlin
+        blue marlin
+        black marlin
+      sailfish
+      cod
+        atlantic cod
+        pacific cod
+        haddock
+        pollock
+        whiting
+        hake
+        burbot
+      herring
+        sardine
+        pilchard
+        anchovy
+        menhaden
+        shad
+        alewife
+        sprat
+      flatfish
+        flounder
+        halibut
+        plaice
+        sole
+        turbot
+        dab
+        brill
+        fluke
+      bass
+        sea bass
+        largemouth bass
+        smallmouth bass
+        striped bass
+        white bass
+      perch
+        yellow perch
+        walleye
+        zander
+        ruffe
+      sunfish family
+        bluegill
+        crappie
+        pumpkinseed
+        rock bass
+        warmouth
+      catfish
+        channel catfish
+        wels catfish
+        bullhead
+        corydoras
+        plecostomus
+        candiru
+      carp
+        koi
+        goldfish
+        grass carp
+        mirror carp
+        crucian carp
+      minnow
+        dace
+        chub
+        shiner
+        common roach
+        rudd
+      barb
+      tetra
+        neon tetra
+        cardinal tetra
+        piranha
+        pacu
+      cichlid
+        oscar
+        angelfish
+        discus
+        tilapia
+        peacock cichlid
+      gourami
+        betta;siamese fighting fish
+        paradise fish
+      livebearer
+        guppy
+        molly
+        platy
+        swordtail
+      loach
+      rasbora
+      danio
+        zebrafish
+      killifish
+      pupfish
+      medaka
+      eel
+        moray eel
+        conger eel
+        electric eel
+        freshwater eel
+        garden eel
+        wolf eel
+      pike
+        muskellunge
+        pickerel
+      gar
+        alligator gar
+      sturgeon
+        beluga sturgeon
+      paddlefish
+      bowfin
+      arapaima
+      arowana
+      lungfish
+      coelacanth
+      bichir
+      snapper
+        red snapper
+      grouper
+        goliath grouper
+      grunt
+      croaker
+      drum
+        red drum
+      snook
+      tarpon
+      bonefish
+      permit
+      pompano
+      jack
+        amberjack
+        yellowtail
+      cobia
+      mahi mahi;dorado
+      barracuda
+      mullet
+      milkfish
+      barramundi
+      snakehead
+      tilefish
+      wrasse
+        cleaner wrasse
+        napoleon wrasse
+      parrotfish
+      surgeonfish
+        tang
+        blue tang
+      butterflyfish
+      damselfish
+        clownfish;anemonefish
+      triggerfish
+      pufferfish;blowfish;fugu
+      porcupinefish
+      boxfish
+      filefish
+      sunfish;mola
+      lionfish
+      scorpionfish
+      stonefish
+      sculpin
+      goby
+        mudskipper
+      blenny
+      gunnel
+      wolffish
+      lumpfish
+      seahorse
+      pipefish
+      seadragon
+      anglerfish
+        monkfish
+        frogfish
+      batfish
+      flyingfish
+      needlefish
+      halfbeak
+      silverside
+      smelt
+      capelin
+      oarfish
+      opah
+      lancetfish
+      viperfish
+      lanternfish
+      blobfish
+      hatchetfish
+      remora
+      archerfish
+      stickleback
+      sweetfish
+      rockfish
+      sablefish
+      orange roughy
+      toadfish
+      stargazer
+      dragonet
+      mandarinfish
+      flashlight fish
+      hagfish
+      lamprey
+  invertebrate
+    insect
+      beetle
+        ladybug;ladybird
+        stag beetle
+        rhinoceros beetle
+        hercules beetle
+        dung beetle
+        scarab
+        weevil
+        firefly;lightning bug
+        glowworm
+        june bug
+        click beetle
+        tiger beetle
+        ground beetle
+        water beetle
+        diving beetle
+        whirligig beetle
+        bark beetle
+        colorado potato beetle
+        japanese beetle
+        cockchafer
+        blister beetle
+        carpet beetle
+        mealworm
+      butterfly
+        monarch butterfly;monarch
+        swallowtail
+        painted lady
+        red admiral
+        peacock butterfly
+        cabbage white
+        morpho
+        birdwing
+        fritillary
+        skipper
+        hairstreak
+        copper butterfly
+        blue butterfly
+        tortoiseshell butterfly
+        comma butterfly
+        brimstone
+        glasswing
+      moth
+        luna moth
+        atlas moth
+        hawk moth;sphinx moth
+        death head hawkmoth
+        silkworm moth;silkworm
+        gypsy moth
+        tiger moth
+        emperor moth
+        clothes moth
+        codling moth
+        hornworm
+        cutworm
+        inchworm
+        armyworm
+        webworm
+        cankerworm
+      bee
+        honeybee
+        bumblebee
+        carpenter bee
+        mason bee
+        leafcutter bee
+        sweat bee
+        mining bee
+        stingless bee
+        killer bee
+      wasp
+        hornet
+          european hornet
+          asian giant hornet
+        yellowjacket
+        paper wasp
+        mud dauber
+        gall wasp
+        cuckoo wasp
+        tarantula hawk
+        ichneumon wasp
+        sawfly
+      ant
+        fire ant
+        carpenter ant
+        army ant
+        leafcutter ant
+        bullet ant
+        harvester ant
+        honeypot ant
+        weaver ant
+        pharaoh ant
+        velvet ant
+        driver ant
+      fly
+        housefly
+        fruit fly
+        horsefly
+        blowfly
+        bluebottle
+        botfly
+        tsetse
+        hoverfly
+        crane fly
+        robber fly
+        black fly
+        deer fly
+        stable fly
+        flesh fly
+        sand fly
+      mosquito
+        anopheles
+        tiger mosquito
+      midge
+      gnat
+      dragonfly
+        darner
+        skimmer dragonfly
+        emperor dragonfly
+      damselfly
+      mayfly
+      stonefly
+      caddisfly
+      lacewing
+        antlion
+      dobsonfly
+      grasshopper
+        locust
+        katydid
+        cricket
+          field cricket
+          mole cricket
+          cave cricket
+        weta
+      mantis;praying mantis
+        orchid mantis
+      stick insect;walking stick
+      leaf insect
+      cockroach;roach
+        madagascar hissing cockroach
+        german cockroach
+        american cockroach
+      termite
+      earwig
+      true bug
+        stinkbug;shield bug
+        assassin bug
+        bedbug
+        water boatman;backswimmer
+        water strider
+        giant water bug
+        cicada
+        aphid;greenfly
+        leafhopper
+        treehopper
+        froghopper;spittlebug
+        planthopper
+        lanternfly
+        scale insect
+        mealybug
+        whitefly
+        boxelder bug
+      thrips
+      flea
+      louse;lice
+      silverfish
+      springtail
+      bristletail
+      booklouse
+      caterpillar
+      grub
+      maggot
+      larva
+      pupa
+      nymph
+    arachnid
+      spider
+        tarantula
+          goliath birdeater
+          curly hair tarantula
+        wolf spider
+        jumping spider
+        orb weaver
+          garden spider
+          golden orb weaver
+        black widow
+        brown recluse
+        huntsman spider
+        funnel web spider
+        trapdoor spider
+        crab spider
+        fishing spider
+        cellar spider
+        daddy longlegs
+        house spider
+        money spider
+        raft spider
+        spitting spider
+        goliath spider
+      scorpion
+        emperor scorpion
+        deathstalker
+        bark scorpion
+      pseudoscorpion
+      tick
+        deer tick
+        dog tick
+      mite
+        dust mite
+        chigger
+        varroa mite
+      harvestman
+      whip scorpion
+      camel spider;solifuge
+      horseshoe crab
+    crustacean
+      crab
+        blue crab
+        king crab
+        snow crab
+        spider crab
+        hermit crab
+        fiddler crab
+        coconut crab
+        ghost crab
+        shore crab
+        dungeness crab
+        stone crab
+        pea crab
+      lobster
+        american lobster
+        spiny lobster
+        slipper lobster
+      crayfish;crawdad
+      shrimp
+        brine shrimp
+        tiger shrimp
+        cleaner shrimp
+        pistol shrimp
+        fairy shrimp
+      prawn
+      mantis shrimp
+      krill
+      barnacle
+      copepod
+      amphipod
+        sandhopper
+      isopod
+        woodlouse;pillbug;sowbug
+        giant isopod
+      water flea;daphnia
+      triops
+    mollusc;mollusk
+      cephalopod
+        octopus
+          giant pacific octopus
+          blue ringed octopus
+          dumbo octopus
+          mimic octopus
+        squid
+          giant squid
+          colossal squid
+          humboldt squid
+          vampire squid
+        cuttlefish
+        nautilus
+        ammonite
+      snail
+        garden snail
+        sea snail
+        apple snail
+        cone snail
+        periwinkle
+        whelk
+        conch
+        limpet
+        abalone
+        moon snail
+      slug
+        banana slug
+        sea slug
+          nudibranch
+          sea hare
+      bivalve
+        clam
+          giant clam
+          quahog
+          razor clam
+          geoduck
+        mussel
+          zebra mussel
+        oyster
+          pearl oyster
+        scallop
+        cockle
+        shipworm
+      chiton
+      tusk shell
+    echinoderm
+      starfish;sea star
+        crown of thorns starfish
+        sunflower star
+      brittle star
+      sea urchin
+        pencil urchin
+      sand dollar
+      sea cucumber
+      feather star
+      sea lily
+    cnidarian
+      jellyfish
+        moon jellyfish
+        box jellyfish
+        lion mane jellyfish
+        sea nettle
+        irukandji
+      coral
+        brain coral
+        staghorn coral
+        soft coral
+        black coral
+      sea anemone
+      hydra
+      portuguese man o war
+      sea pen
+      siphonophore
+    worm
+      earthworm
+        nightcrawler
+      annelid
+        leech
+        lugworm
+        ragworm
+        bristleworm
+        tubeworm
+        bloodworm
+      flatworm
+        planarian
+        tapeworm
+        fluke worm
+      roundworm;nematode
+        hookworm
+        pinworm
+        heartworm
+        whipworm
+        eelworm
+      velvet worm
+      ribbon worm
+      peanut worm
+      acorn worm
+      horsehair worm
+    sponge
+      sea sponge
+      glass sponge
+      barrel sponge
+    tunicate
+      sea squirt
+      salp
+    bryozoan
+    tardigrade;water bear
+    rotifer
+    comb jelly;ctenophore
+    placozoan
+    trilobite
+    sea spider
+    lancelet
+    protozoan
+      amoeba
+      paramecium
+      plankton
+        zooplankton
+`;
+
+/* ============================================================
+   TREE
+   ============================================================ */
+const NODES=[], INDEX=new Map();
+(function buildTree(){
+  const stack=[];
+  for(const raw of TAXONOMY.split("\n")){
+    if(!raw.trim()) continue;
+    const indent=(raw.match(/^\s*/)[0]).replace(/\t/g,"  ").length;
+    const depth=Math.floor(indent/2)+1;
+    const names=raw.trim().split(";").map(s=>s.trim().toLowerCase()).filter(Boolean);
+    if(!names.length) continue;
+    const parent=depth>1?(stack[depth-2]===undefined?-1:stack[depth-2]):-1;
+    const id=NODES.length;
+    NODES.push({id,name:names[0],parent,depth,kids:[]});
+    if(parent>=0) NODES[parent].kids.push(id);
+    stack[depth-1]=id; stack.length=depth;
+    for(const a of names) if(!INDEX.has(a)) INDEX.set(a,id);
+  }
+})();
+
+const IRREG={mice:"mouse",geese:"goose",lice:"louse",oxen:"ox",wolves:"wolf",calves:"calf",
+  octopi:"octopus",octopuses:"octopus",larvae:"larva",pupae:"pupa",fishes:"fish",
+  people:"human",men:"human",women:"human",children:"human",dice:"die",
+  hooves:"hoof",wives:"wife",lives:"life",halves:"half",elves:"elf",knives:"knife"};
+
+function norm(s){
+  return String(s||"").toLowerCase().normalize("NFKD")
+    .replace(/[̀-ͯ]/g,"").replace(/['’`]/g,"")
+    .replace(/[^a-z]+/g," ").trim();
+}
+function variants(w){
+  const out=[w], seen=new Set(out);
+  const add=x=>{ if(x && !seen.has(x)){ seen.add(x); out.push(x); } };
+  const parts=w.split(" "), last=parts[parts.length-1], head=parts.slice(0,-1).join(" ");
+  const J=x=>head?head+" "+x:x;
+  if(IRREG[last]) add(J(IRREG[last]));
+  if(/ies$/.test(last)) add(J(last.slice(0,-3)+"y"));
+  if(/ves$/.test(last)){ add(J(last.slice(0,-3)+"f")); add(J(last.slice(0,-3)+"fe")); }
+  if(/(ches|shes|sses|xes|zes)$/.test(last)) add(J(last.slice(0,-2)));
+  if(/es$/.test(last)) add(J(last.slice(0,-2)));
+  if(/s$/.test(last)&&!/ss$/.test(last)) add(J(last.slice(0,-1)));
+  return out;
+}
+function lookup(text){
+  const p0=norm(text);
+  if(!p0) return null;
+  const p=p0.replace(/^(a|an|the|some)\s+/,"");
+  for(const cand of [p,p0]){
+    for(const v of variants(cand)){ const id=INDEX.get(v); if(id!==undefined) return id; }
+  }
+  // unknown modifier in front of a known animal: "siberian lion" -> lion
+  const parts=p.split(" ");
+  for(let i=1;i<parts.length;i++){
+    const tail=parts.slice(i).join(" ");
+    for(const v of variants(tail)){ const id=INDEX.get(v); if(id!==undefined) return id; }
+  }
+  return null;
+}
+function isAncestor(a,b){ let n=NODES[b].parent; while(n>=0){ if(n===a) return true; n=NODES[n].parent; } return false; }
+function lineage(id){ const o=[]; let n=id; while(n>=0){ o.unshift(NODES[n].name); n=NODES[n].parent; } return o; }
+function pathText(id){ const l=lineage(id); return l.slice(0,-1).join(" › "); }
+
+/* judge a resolved node against the board */
+function judgeNode(nodeId, claims){
+  if(claims[nodeId]!==undefined) return {ok:false,why:"dup"};
+  let deeper=-1, anc=[];
+  for(const k in claims){
+    const c=+k;
+    if(isAncestor(nodeId,c)){ if(deeper<0||NODES[c].depth<NODES[deeper].depth) deeper=c; }
+    else if(isAncestor(c,nodeId)) anc.push(c);
+  }
+  if(deeper>=0) return {ok:false,why:"broad",other:deeper};
+  if(anc.length){ anc.sort((a,b)=>NODES[b].depth-NODES[a].depth); return {ok:true,over:anc}; }
+  return {ok:true,over:[]};
+}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const MAXN=14;
+let me=rid(), S=null, seen=null, solo=false, amHost=false, roomCode=null, skew=0;
+let myName="", typingOf={}, lastTypeSent=0, hostSilence=0;
+
+function rid(){ return Math.random().toString(36).slice(2,10); }
+function cleanName(s){ return String(s||"").replace(/[^\p{L}\p{N} _.'-]/gu,"").trim().slice(0,MAXN); }
+function now(){ return Date.now(); }
+function freshState(cfg){
+  return {v:1, ph:"lobby", host:me, t:now(), cfg:cfg||{turnMs:12000,hearts:3,ramp:true},
+          ps:[], ti:0, deadline:0, now:now(), round:0, claims:{}, log:[], last:null, win:null, seq:0};
+}
+function view(){ return (amHost||solo)?S:seen; }
+function P(st,id){ return st?st.ps.find(p=>p.id===id):null; }
+function alive(st){ return st.ps.filter(p=>p.alive&&!p.gone); }
+
+/* ---------- host: roster ---------- */
+const present=new Map(); // id -> {n, last}
+function hostSyncRoster(){
+  if(!S) return;
+  const t=now();
+  present.set(me,{n:myName,last:t});
+  for(const [id,info] of present){ if(t-info.last>11000 && id!==me) present.delete(id); }
+  if(S.ph==="lobby"){
+    const keep=[];
+    for(const [id,info] of present){
+      const ex=P(S,id);
+      keep.push({id, n:info.n||"Someone", hp:S.cfg.hearts, alive:true, score:0, ans:0, gone:false,
+                 j: ex?ex.j:(t), });
+    }
+    keep.sort((a,b)=>a.j-b.j||(a.id<b.id?-1:1));
+    S.ps=keep;
+  }else{
+    for(const p of S.ps){
+      const info=present.get(p.id);
+      if(info){ p.n=info.n||p.n; p.gone=false; }
+      else { p.gone=true; }
+    }
+    for(const [id,info] of present){
+      if(!P(S,id)) S.ps.push({id,n:info.n||"Someone",hp:0,alive:false,score:0,ans:0,gone:false,spec:true,j:now()});
+    }
+  }
+}
+
+/* ---------- host: engine ---------- */
+function hostStart(){
+  if(!S) return;
+  const roster=S.ps.filter(p=>!p.gone);
+  if(!roster.length) return;
+  S.ph="play"; S.round=1; S.claims={}; S.log=[]; S.last=null; S.win=null; S.seq=0;
+  S.ps=roster.map((p,i)=>({id:p.id,n:p.n,hp:S.cfg.hearts,alive:true,score:0,ans:0,gone:false,j:p.j||i}));
+  S.ti=0;
+  armTurn(2000);
+  publish();
+}
+function turnMs(){
+  const base=S.cfg.turnMs;
+  if(!S.cfg.ramp) return base;
+  return Math.max(3500, base-(S.round-1)*350);
+}
+function armTurn(extra){
+  S.tms=turnMs();
+  S.deadline=now()+S.tms+(extra||0);
+  pingTick();
+}
+function hostAdvance(){
+  const live=alive(S);
+  if(live.length===0){ return hostEnd(null); }
+  if(S.ps.length>1 && live.length===1){ return hostEnd(live[0].id); }
+  let i=S.ti, n=S.ps.length, guard=0;
+  do{ i=(i+1)%n; guard++; if(i===0) S.round++; }
+  while(guard<=n*2 && !(S.ps[i].alive && !S.ps[i].gone));
+  S.ti=i;
+  armTurn(0);
+}
+function hostEnd(winId){
+  S.ph="over"; S.win=winId; S.deadline=0; publish();
+}
+function hostTimeout(){
+  const p=S.ps[S.ti];
+  if(!p) return;
+  if(p.alive && !p.gone){
+    p.hp--;
+    S.last={txt:"", by:p.id, ok:false, why:"time", k:++S.seq};
+    if(p.hp<=0){ p.alive=false; S.last.why="out"; }
+  }
+  hostAdvance();
+  publish();
+}
+function hostSubmit(fromId, text){
+  if(!S || S.ph!=="play") return;
+  const cur=S.ps[S.ti];
+  if(!cur || cur.id!==fromId) return;
+  const raw=String(text||"").slice(0,42);
+  if(!norm(raw)) return;
+  const node=lookup(raw);
+  if(node===null){
+    S.last={txt:raw, by:fromId, ok:false, why:"unknown", k:++S.seq};
+    return publish();
+  }
+  const v=judgeNode(node, S.claims);
+  if(!v.ok){
+    S.last={txt:raw, by:fromId, ok:false, why:v.why, node, other:v.other, k:++S.seq};
+    return publish();
+  }
+  const pts=NODES[node].depth;
+  let stole=0, stoleFrom=null, overNode=null;
+  for(const c of v.over){
+    const owner=S.claims[c];
+    const op=P(S,owner);
+    const lost=NODES[c].depth;
+    if(op){ op.score-=lost; }
+    if(overNode===null){ overNode=c; stole=lost; stoleFrom=owner; }
+    delete S.claims[c];
+  }
+  S.claims[node]=fromId;
+  const p=P(S,fromId);
+  if(p){ p.score+=pts; p.ans++; }
+  S.log.push({node, by:fromId, pts, over:overNode});
+  S.last={txt:raw, by:fromId, ok:true, node, pts, over:overNode, stole, stoleFrom, k:++S.seq};
+  if(solo && S.ps.length===1){ /* solo: keep going */ }
+  hostAdvance();
+  publish();
+}
+
+/* ============================================================
+   TRANSPORT — public MQTT relay over websockets.
+   No account, nothing persisted. Host is authoritative.
+   ============================================================ */
+const BROKERS=[
+  {n:"EMQX",       url:"wss://broker.emqx.io:8084/mqtt"},
+  {n:"HiveMQ",     url:"wss://broker.hivemq.com:8884/mqtt"},
+  {n:"Mosquitto",  url:"wss://test.mosquitto.org:8081/mqtt"}
+];
+const PREFIX="msl-animal-showdown/";
+let client=null, brokerName="", tState="", tMsg="", hbTimer=null, tickTimer=null;
+
+function loadScript(src){
+  return new Promise((res,rej)=>{
+    const s=document.createElement("script"); s.src=src; s.async=true;
+    s.onload=()=>res(); s.onerror=()=>rej(new Error("load "+src));
+    document.head.appendChild(s);
+  });
+}
+async function loadMqtt(){
+  if(window.mqtt) return window.mqtt;
+  const urls=["https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js",
+              "https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"];
+  for(const u of urls){ try{ await loadScript(u); if(window.mqtt) return window.mqtt; }catch(e){} }
+  throw new Error("relay");
+}
+function connectBroker(mqtt,i){
+  return new Promise((res,rej)=>{
+    if(i>=BROKERS.length) return rej(new Error("no relay"));
+    const b=BROKERS[i];
+    let done=false;
+    const c=mqtt.connect(b.url,{clientId:"as_"+me+"_"+Math.random().toString(16).slice(2,6),
+      clean:true, keepalive:30, connectTimeout:7000, reconnectPeriod:2500, protocolVersion:4});
+    const fail=()=>{ if(done) return; done=true; try{c.end(true);}catch(e){}
+      connectBroker(mqtt,i+1).then(res,rej); };
+    c.once("connect",()=>{ if(done) return; done=true; brokerName=b.n; res(c); });
+    c.once("error",fail);
+    setTimeout(fail,7500);
+  });
+}
+async function connect(code){
+  const mqtt=await loadMqtt();
+  client=await connectBroker(mqtt,0);
+  tState=PREFIX+code+"/s"; tMsg=PREFIX+code+"/m";
+  client.subscribe([tState,tMsg],{qos:0});
+  client.on("message",(topic,buf)=>{
+    let m=null; try{ m=JSON.parse(buf.toString()); }catch(e){ return; }
+    if(!m||typeof m!=="object") return;
+    if(topic===tState) onState(m); else onMsg(m);
+  });
+  client.on("connect",()=>{ client.subscribe([tState,tMsg],{qos:0}); paintConn(); });
+  client.on("close",paintConn); client.on("offline",paintConn); client.on("reconnect",paintConn);
+  paintConn();
+  send({t:"hi",id:me,n:myName});
+  clearInterval(hbTimer);
+  hbTimer=setInterval(()=>{
+    send({t:"hi",id:me,n:myName});
+    if(amHost){ hostSyncRoster(); publish(); }
+    else { hostSilence++; if(hostSilence>3) maybeTakeover(); }
+  },3500);
+}
+function send(m){
+  if(!client) return;
+  try{ client.publish(tMsg,JSON.stringify(m),{qos:0,retain:false}); }catch(e){}
+}
+function publish(){
+  if(!S) return;
+  S.now=now(); S.t=now(); S.host=amHost?me:S.host;
+  render();
+  if(!client||!amHost) return;
+  try{ client.publish(tState,JSON.stringify({t:"st",s:S}),{qos:0,retain:true}); }catch(e){}
+}
+function clearRetained(){
+  if(client&&amHost){ try{ client.publish(tState,"",{qos:0,retain:true}); }catch(e){} }
+}
+function onMsg(m){
+  if(!m.id||m.id===me) return;
+  if(m.t==="hi"){
+    present.set(m.id,{n:cleanName(m.n),last:now()});
+    if(amHost){ hostSyncRoster(); if(S&&S.ph==="lobby") publish(); }
+  } else if(m.t==="bye"){
+    present.delete(m.id);
+    if(amHost){ hostSyncRoster(); publish(); }
+  } else if(m.t==="sub"){
+    if(amHost) hostSubmit(m.id,m.w);
+  } else if(m.t==="typ"){
+    typingOf[m.id]=String(m.w||"").slice(0,30); paintGhost();
+  } else if(m.t==="re"){
+    if(m.id!==me) burst(String(m.e||"").slice(0,4));
+  } else if(m.t==="start"){
+    if(amHost) hostStart();
+  } else if(m.t==="again"){
+    if(amHost){ S.ph="lobby"; hostSyncRoster(); publish(); }
+  } else if(m.t==="cfg"){
+    if(amHost&&S&&S.ph==="lobby"&&m.id===S.host){}
+  }
+}
+function onState(m){
+  if(!m||m.t!=="st"||!m.s) return;
+  const st=m.s;
+  if(typeof st!=="object"||!Array.isArray(st.ps)) return;
+  if(now()-(st.t||0)>120000) return;              // stale retained room
+  if(amHost && st.host!==me) {                     // someone else is hosting
+    if(String(st.host)<String(me)){ amHost=false; S=null; }
+    else return;
+  }
+  hostSilence=0;
+  seen=st; skew=now()-(st.now||now());
+  for(const p of st.ps) present.set(p.id,{n:p.n,last:now()});
+  render(); pingTick();
+}
+function maybeTakeover(){
+  if(amHost||solo||!seen) return;
+  const ids=[...present.keys()].filter(id=>id!==seen.host).sort();
+  if(ids[0]!==me) return;
+  amHost=true; S=JSON.parse(JSON.stringify(seen)); S.host=me;
+  if(S.ph==="play") S.deadline=now()+turnMs();
+  hostSyncRoster(); publish();
+  toast("You're the host now");
+}
+
+/* ============================================================
+   UI
+   ============================================================ */
+const $=id=>document.getElementById(id);
+const EL={};
+["v-home","v-table","nick","code","b-host","b-join","b-solo","home-msg","dot","t-code","b-copy",
+ "t-role","b-leave","ph-lobby","ph-play","ph-over","opts","b-start","lobby-wait","lobby-msg",
+ "clock","tbar","turn-name","turn-sub","answer","b-send","ghost","verdict","board","board-lbl",
+ "players","pcount","reacts","win","win-sub","stats","b-again","over-wait","board2","relay-note"]
+ .forEach(k=>EL[k]=$(k));
+
+function show(el,on){ el.classList.toggle("hide",!on); }
+function toast(msg){
+  const d=document.createElement("div"); d.className="toast"; d.textContent=msg;
+  document.body.appendChild(d); setTimeout(()=>d.remove(),2600);
+}
+function burst(e){
+  const d=document.createElement("div"); d.className="fx"; d.textContent=e||"👏";
+  d.style.left=(12+Math.random()*76)+"vw"; d.style.top=(55+Math.random()*25)+"vh";
+  document.body.appendChild(d); setTimeout(()=>d.remove(),1300);
+}
+function paintConn(){
+  const ok=!!client&&client.connected;
+  EL.dot.className="dot "+(solo?"ok":(ok?"ok":"off"));
+  EL["relay-note"].textContent=solo?"Solo practice — nothing is sent anywhere.":
+    (ok?("Relay: "+brokerName):"Reconnecting to the relay…");
+}
+
+/* ---- settings ---- */
+const OPTS=[
+  {k:"turnMs", t:"Seconds per turn", d:"How long you get to answer",
+   vals:[["8s",8000],["12s",12000],["16s",16000],["25s",25000]]},
+  {k:"hearts", t:"Hearts", d:"Time-outs you can survive",
+   vals:[["1",1],["2",2],["3",3],["5",5]]},
+  {k:"ramp", t:"Sudden death", d:"Each round shaves 0.35s off the clock",
+   vals:[["Off",false],["On",true]]}
+];
+let optBtns=null;
+function renderOpts(){
+  const st=view(); if(!st) return;
+  const host=amHost||solo;
+  if(!optBtns){                              // build once; never rebuild under the cursor
+    optBtns=[];
+    for(const o of OPTS){
+      const row=document.createElement("div"); row.className="opt";
+      const l=document.createElement("div");
+      const t=document.createElement("div"); t.className="ot"; t.textContent=o.t;
+      const d=document.createElement("div"); d.className="od"; d.textContent=o.d;
+      l.append(t,d);
+      const seg=document.createElement("div"); seg.className="seg";
+      for(const [lab,val] of o.vals){
+        const b=document.createElement("button"); b.textContent=lab;
+        b.onclick=()=>{ if(!(amHost||solo)||!S) return; S.cfg[o.k]=val; publish(); };
+        optBtns.push({b,k:o.k,val});
+        seg.appendChild(b);
+      }
+      row.append(l,seg); EL.opts.appendChild(row);
+    }
+  }
+  for(const e of optBtns){                   // only the state changes
+    e.b.classList.toggle("on", st.cfg[e.k]===e.val);
+    e.b.disabled=!host;
+  }
+}
+
+/* ---- players ---- */
+function renderPlayers(){
+  const st=view(); if(!st) return;
+  EL.pcount.textContent="("+st.ps.length+")";
+  EL.players.innerHTML="";
+  const ranked=[...st.ps].sort((a,b)=>b.score-a.score||a.j-b.j);
+  for(const p of ranked){
+    const d=document.createElement("div");
+    d.className="pl"+(st.ph==="play"&&st.ps[st.ti]&&st.ps[st.ti].id===p.id?" turn-on":"")
+      +((!p.alive||p.gone)?" dead":"");
+    const n=document.createElement("span"); n.className="pn"; n.textContent=p.n||"Someone";
+    d.appendChild(n);
+    if(p.id===me){ const m=document.createElement("span"); m.className="me"; m.textContent="YOU"; d.appendChild(m); }
+    if(p.gone){ const g=document.createElement("span"); g.className="xs dim"; g.textContent="away"; d.appendChild(g); }
+    const hp=document.createElement("span"); hp.className="hp";
+    hp.textContent=st.ph==="lobby"?"":"♥".repeat(Math.max(0,p.hp));
+    d.appendChild(hp);
+    const sc=document.createElement("span"); sc.className="sc";
+    sc.textContent=st.ph==="lobby"?"":String(p.score);
+    d.appendChild(sc);
+    EL.players.appendChild(d);
+  }
+}
+
+/* ---- board ---- */
+function renderBoard(target){
+  const st=view(); if(!st) return;
+  target.innerHTML="";
+  const items=[...st.log].reverse();
+  for(const e of items){
+    const live=st.claims[e.node]!==undefined;
+    const row=document.createElement("div");
+    row.className="claim"+(e.by===me?" mine":"")+(live?"":" gone");
+    const pts=document.createElement("span"); pts.className="pts"; pts.textContent=(live?"+":"")+e.pts;
+    const nm=document.createElement("span"); nm.className="nm"; nm.textContent=NODES[e.node].name;
+    const pa=document.createElement("span"); pa.className="path"; pa.textContent=pathText(e.node);
+    const by=document.createElement("span"); by.className="by";
+    const who=P(st,e.by); by.textContent=who?who.n:"";
+    row.append(pts,nm,pa,by); target.appendChild(row);
+  }
+  if(!items.length){
+    const d=document.createElement("div"); d.className="sm dim";
+    d.textContent="Nothing yet. Broad animals are cheap — go niche.";
+    target.appendChild(d);
+  }
+  EL["board-lbl"].textContent="On the board — "+Object.keys(st.claims).length+" standing";
+}
+
+/* ---- verdict ---- */
+function renderVerdict(){
+  const st=view();
+  const v=EL.verdict; v.className="verdict"; v.innerHTML="";
+  if(!st||!st.last){ return; }
+  const L=st.last, who=P(st,L.by), nm=who?who.n:"Someone";
+  const mine=L.by===me;
+  const line=document.createElement("div");
+  if(L.ok){
+    v.classList.add("v-ok");
+    const a=document.createElement("b"); a.textContent=NODES[L.node].name;
+    line.append(a, document.createTextNode("  +"+L.pts+" to "+nm));
+    v.appendChild(line);
+    if(L.over!==null&&L.over!==undefined){
+      const o=document.createElement("div"); o.className="xs";
+      const victim=P(st,L.stoleFrom);
+      o.textContent="⤷ overruled "+NODES[L.over].name+(victim?"  (−"+L.stole+" for "+victim.n+")":"");
+      v.appendChild(o);
+    }
+    const p=document.createElement("div"); p.className="xs dim"; p.textContent=pathText(L.node);
+    v.appendChild(p);
+  }else{
+    v.classList.add("v-no");
+    let msg="";
+    if(L.why==="dup") msg="“"+L.txt+"” is already named.";
+    else if(L.why==="broad") msg="Too broad — "+NODES[L.other].name+" is already on the board.";
+    else if(L.why==="unknown") msg="“"+L.txt+"” isn't an animal I know.";
+    else if(L.why==="time") msg=nm+" ran out of time. −1 heart.";
+    else if(L.why==="out") msg=nm+" ran out of hearts and is out.";
+    line.textContent=msg; v.appendChild(line);
+    if(mine&&L.k!==lastShake&&L.why!=="time"&&L.why!=="out"){
+      lastShake=L.k; EL.answer.classList.remove("shake");
+      void EL.answer.offsetWidth; EL.answer.classList.add("shake");
+    }
+  }
+}
+let lastShake=-1;
+
+/* ---- turn + clock ---- */
+function myTurn(){ const st=view(); return !!(st&&st.ph==="play"&&st.ps[st.ti]&&st.ps[st.ti].id===me); }
+function paintGhost(){
+  const st=view();
+  if(!st||st.ph!=="play"||myTurn()){ EL.ghost.textContent=""; return; }
+  const cur=st.ps[st.ti];
+  EL.ghost.textContent=cur?(typingOf[cur.id]||""):"";
+}
+function renderTurn(){
+  const st=view(); if(!st) return;
+  const cur=st.ps[st.ti];
+  const mine=myTurn();
+  EL["turn-name"].textContent=cur?(mine?"Your turn":cur.n+"’s turn"):"—";
+  const n=Object.keys(st.claims).length;
+  EL["turn-sub"].textContent="Round "+st.round+" · "+n+" animal"+(n===1?"":"s")+" standing"
+    +(cur?" · "+"♥".repeat(Math.max(0,cur.hp)):"");
+  EL.answer.disabled=!mine; EL["b-send"].disabled=!mine;
+  EL.answer.placeholder=mine?"Name an animal…":"Waiting…";
+  if(mine&&document.activeElement!==EL.answer) EL.answer.focus();
+  paintGhost();
+}
+function pingTick(){
+  clearInterval(tickTimer);
+  tickTimer=setInterval(tick,100); tick();
+}
+function tick(){
+  const st=view();
+  if(!st||st.ph!=="play"){ clearInterval(tickTimer); return; }
+  const dl=(st.deadline||0)+((amHost||solo)?0:skew);
+  const left=Math.max(0,dl-now());
+  const secs=Math.ceil(left/1000);
+  EL.clock.textContent=String(secs);
+  EL.clock.classList.toggle("low",secs<=3);
+  const total=Math.max(1,st.tms||st.cfg.turnMs);
+  EL.tbar.style.transform="scaleX("+Math.max(0,Math.min(1,left/total))+")";
+  if((amHost||solo)&&left<=0){ hostTimeout(); }
+}
+
+/* ---- phases ---- */
+function render(){
+  const st=view(); if(!st) return;
+  show(EL["ph-lobby"],st.ph==="lobby");
+  show(EL["ph-play"],st.ph==="play");
+  show(EL["ph-over"],st.ph==="over");
+  const host=amHost||solo;
+  EL["t-role"].textContent=solo?"solo":(host?"you host":"");
+  show(EL["b-start"],host); show(EL["lobby-wait"],!host);
+  show(EL["b-again"],host); show(EL["over-wait"],!host);
+  EL["lobby-msg"].textContent=solo?"Practice on your own — one player, no clock pressure from anyone else."
+    :"Send the code or the link to your friends. The host starts the game.";
+  renderOpts(); renderPlayers();
+  if(st.ph==="play"){ renderTurn(); renderBoard(EL.board); renderVerdict(); }
+  if(st.ph==="over"){ renderOver(); renderBoard(EL.board2); }
+}
+function renderOver(){
+  const st=view(); if(!st) return;
+  const w=P(st,st.win);
+  const solo1=st.ps.length===1;
+  const top=[...st.ps].sort((a,b)=>b.score-a.score)[0];
+  if(solo1){ EL.win.textContent="Out of hearts."; }
+  else EL.win.textContent=w?(w.id===me?"You win 🏆":w.n+" wins 🏆"):"Everybody's out.";
+  EL["win-sub"].textContent=top?("Highest score: "+top.n+" with "+top.score+" points."):"";
+  EL.stats.innerHTML="";
+  const deepest=st.log.reduce((a,b)=>(!a||b.pts>a.pts)?b:a,null);
+  const stats=[
+    ["points",top?top.score:0],
+    ["animals",st.log.length],
+    ["standing",Object.keys(st.claims).length],
+    ["rounds",st.round]
+  ];
+  for(const [k,v] of stats){
+    const d=document.createElement("div"); d.className="stat";
+    const a=document.createElement("div"); a.className="v"; a.textContent=String(v);
+    const b=document.createElement("div"); b.className="k"; b.textContent=k;
+    d.append(a,b); EL.stats.appendChild(d);
+  }
+  if(deepest){
+    const d=document.createElement("div"); d.className="stat";
+    const a=document.createElement("div"); a.className="v"; a.textContent=NODES[deepest.node].name;
+    const b=document.createElement("div"); b.className="k"; b.textContent="most niche ("+deepest.pts+")";
+    d.append(a,b); EL.stats.appendChild(d);
+  }
+}
+
+/* ============================================================
+   WIRING
+   ============================================================ */
+const ALPHA="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function genCode(){ let s=""; for(let i=0;i<4;i++) s+=ALPHA[Math.floor(Math.random()*ALPHA.length)]; return s; }
+function cleanCode(s){ return String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,4); }
+
+function goTable(code){
+  roomCode=code||null;
+  EL["t-code"].textContent=code||"solo";
+  show(EL["v-home"],false); show(EL["v-table"],true);
+  show(EL["b-copy"],!!code);
+  const h=amHost||solo;
+  show(EL["b-start"],h); show(EL["lobby-wait"],!h);
+  paintConn(); render();
+}
+function homeErr(msg){ EL["home-msg"].textContent=msg||""; }
+
+function needName(){
+  myName=cleanName(EL.nick.value)||"Player";
+  EL.nick.value=myName;
+  try{ localStorage.setItem("as_name",myName); }catch(e){}
+  return true;
+}
+
+EL["b-host"].onclick=async()=>{
+  needName(); homeErr("");
+  const code=genCode();
+  solo=false; amHost=true; S=freshState(); hostSyncRoster();
+  try{ location.hash=code; }catch(e){}
+  goTable(code);
+  try{ await connect(code); hostSyncRoster(); publish(); }
+  catch(e){ homeErr("Couldn't reach a relay. Try solo practice, or check your network."); back(); }
+};
+
+EL["b-join"].onclick=async()=>{
+  const code=cleanCode(EL.code.value);
+  if(code.length!==4){ homeErr("A room code is 4 characters."); return; }
+  needName(); homeErr("");
+  solo=false; amHost=false; S=null; seen=null;
+  try{ location.hash=code; }catch(e){}
+  goTable(code);
+  EL["lobby-msg"].textContent="Looking for room "+code+"…";
+  try{
+    await connect(code);
+    setTimeout(()=>{
+      if(!seen&&!amHost){
+        amHost=true; S=freshState(); hostSyncRoster(); publish();
+        toast("Nobody was hosting "+code+" — you are now");
+      }
+    },9000);
+  }catch(e){ homeErr("Couldn't reach a relay. Try solo practice, or check your network."); back(); }
+};
+
+EL["b-solo"].onclick=()=>{
+  needName(); homeErr("");
+  solo=true; amHost=true; client=null; S=freshState(); hostSyncRoster();
+  goTable(null);
+};
+
+EL["b-start"].onclick=()=>{ if(amHost||solo) hostStart(); else send({t:"start",id:me}); };
+EL["b-again"].onclick=()=>{
+  if(amHost||solo){ S.ph="lobby"; hostSyncRoster(); publish(); }
+  else send({t:"again",id:me});
+};
+
+function submitMine(){
+  const txt=EL.answer.value;
+  if(!norm(txt)||!myTurn()) return;
+  EL.answer.value="";
+  if(amHost||solo) hostSubmit(me,txt); else send({t:"sub",id:me,w:txt});
+  if(client) send({t:"typ",id:me,w:""});
+}
+EL["b-send"].onclick=submitMine;
+EL.answer.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); submitMine(); } });
+EL.answer.addEventListener("input",()=>{
+  if(!client||!myTurn()) return;
+  const t=now(); if(t-lastTypeSent<160) return; lastTypeSent=t;
+  send({t:"typ",id:me,w:EL.answer.value.slice(0,30)});
+});
+
+const EMOJI=["🔥","😂","😱","🐍","👏","🧠","💀"];
+EMOJI.forEach(e=>{
+  const b=document.createElement("button"); b.textContent=e; b.title="React "+e;
+  b.onclick=()=>{ burst(e); if(client) send({t:"re",id:me,e}); };
+  EL.reacts.appendChild(b);
+});
+
+EL["b-copy"].onclick=async()=>{
+  const url=location.origin+location.pathname+"#"+(roomCode||"");
+  try{ await navigator.clipboard.writeText(url); toast("Invite link copied"); }
+  catch(e){ toast(url); }
+};
+
+function back(){
+  try{ send({t:"bye",id:me}); clearRetained(); }catch(e){}
+  clearInterval(hbTimer); clearInterval(tickTimer);
+  if(client){ try{ client.end(true); }catch(e){} client=null; }
+  S=null; seen=null; amHost=false; solo=false; roomCode=null; present.clear();
+  EL.opts.innerHTML=""; optBtns=null;
+  try{ location.hash=""; }catch(e){}
+  show(EL["v-table"],false); show(EL["v-home"],true);
+}
+EL["b-leave"].onclick=back;
+/* following an invite link to a different room while already in one */
+window.addEventListener("hashchange",()=>{
+  const h=cleanCode(location.hash.replace("#",""));
+  if(h.length===4 && roomCode && h!==roomCode){ location.replace(location.pathname+"#"+h); location.reload(); }
+});
+window.addEventListener("beforeunload",()=>{ try{ send({t:"bye",id:me}); clearRetained(); }catch(e){} });
+
+/* boot */
+function syncCodeFromHash(){
+  const h=cleanCode(location.hash.replace("#",""));
+  if(h.length===4 && EL.code.value!==h) EL.code.value=h;
+  return h;
+}
+(function boot(){
+  try{ const n=localStorage.getItem("as_name"); if(n) EL.nick.value=n; }catch(e){}
+  const h=syncCodeFromHash();
+  if(h.length===4){
+    EL["home-msg"].style.color="var(--dim)";
+    homeErr("Room "+h+" is ready — put your name in and hit Join room.");
+    setTimeout(()=>{ syncCodeFromHash(); EL.nick.focus(); },60);
+    window.addEventListener("pageshow",syncCodeFromHash);
+  }
+  EL.code.addEventListener("input",()=>{ EL.code.value=cleanCode(EL.code.value); });
+  EL.nick.addEventListener("keydown",e=>{
+    if(e.key==="Enter"){ e.preventDefault(); (cleanCode(EL.code.value).length===4?EL["b-join"]:EL["b-host"]).click(); }
+  });
+  EL.code.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); EL["b-join"].click(); } });
+})();
+</script>
+</body>
+</html>
+{% endraw %}
