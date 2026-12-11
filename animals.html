@@ -1,14 +1,14 @@
 ---
 layout: null
 permalink: /animals/
-title: Animal Showdown
+title: name an animal
 ---
 {% raw %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Animal Showdown — Ming-Shau Liu</title>
+<title>name an animal</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A ranked name-an-animal party game. Host a room, friends join with a code, take turns until someone fails. Niche animals outrank broad ones.">
 <link rel="icon" type="image/png" href="/asset/favicon-96x96.png" sizes="96x96">
@@ -172,12 +172,11 @@ table.tax td:first-child{color:var(--dim);white-space:nowrap;font-family:var(--m
 
 <!-- ================= HOME ================= -->
 <section id="v-home">
-  <h1>Animal Showdown</h1>
+  <h1>name an animal until failure</h1>
   <p class="dim sm" style="margin-bottom:22px">
-    Take turns naming animals against the clock. Run out of time and you lose a heart.
-    Last one standing wins — but the scoring is <em>ranked</em>:
-    the more specific the animal, the more it's worth, and a niche animal
-    <b>overrules</b> any broader one already on the board.
+    Take turns naming animals. Run out of time and you lose a heart.
+    The more specific the animal, the more it's worth, and a niche animal
+    <b>overrules</b> a broader one.
   </p>
 
   <div class="box stack" style="max-width:480px">
@@ -199,17 +198,7 @@ table.tax td:first-child{color:var(--dim);white-space:nowrap;font-family:var(--m
   </div>
 
   <hr>
-  <h2>How it works</h2>
-  <table class="tax">
-    <tr><td>turns</td><td>Play goes round the table. Name an animal before the clock hits zero.</td></tr>
-    <tr><td>failure</td><td>Time out and you lose a heart. Lose all your hearts and you're out. Wrong guesses cost you nothing but time.</td></tr>
-    <tr><td>ranking</td><td>Every animal sits in a tree. <span class="mono">animal › mammal › carnivore › bear family › bear › polar bear</span>.
-      Your score for a claim is how deep it sits — <span class="mono">bear</span> is worth 5, <span class="mono">polar bear</span> 6.</td></tr>
-    <tr><td>overruling</td><td>Name something more specific than an animal already on the board and you <b>take its place</b>:
-      it comes off the board, its owner loses those points, and you score yours. <span class="mono">bear</span> → <span class="mono">polar bear</span> is an overrule.</td></tr>
-    <tr><td>too broad</td><td>You can't go the other way. If <span class="mono">polar bear</span> is claimed, plain <span class="mono">bear</span> is rejected.</td></tr>
-    <tr><td>rooms</td><td>Rooms connect players directly through a public message relay — no account, nothing stored. Share the code or the link.</td></tr>
-  </table>
+  
   <p class="xs dim" style="margin-top:16px">
     Inspired by <a href="https://rose.systems/animalist/">animalist</a> by Vivian Rose, which is unranked and single-player.
   </p>
@@ -231,7 +220,7 @@ table.tax td:first-child{color:var(--dim);white-space:nowrap;font-family:var(--m
       <!-- lobby -->
       <div id="ph-lobby">
         <h2>Waiting room</h2>
-        <p class="dim sm" id="lobby-msg">Send the code to your friends. The game starts when the host says so.</p>
+        <p class="dim sm" id="lobby-msg">Send the code to your friends.</p>
         <div class="box" style="margin:16px 0">
           <div class="lbl" style="margin-bottom:6px">Settings</div>
           <div id="opts"></div>
