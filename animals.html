@@ -162,14 +162,20 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 body{cursor:url("/asset/duck-light.png") 2 15, auto}
 *{cursor:inherit}
 
-/* ...and one waddles about while you play */
-#duck{position:fixed;left:0;top:0;width:44px;height:44px;background-color:var(--ink);
-  opacity:.34;pointer-events:none;z-index:4;
+/* ...and one waddles about while you play, behind the text */
+#duck{position:fixed;left:0;top:0;width:62px;height:62px;background-color:var(--ink);
+  opacity:.95;pointer-events:none;z-index:1;
   -webkit-mask:url("/asset/photo.png") no-repeat center/contain;
   mask:url("/asset/photo.png") no-repeat center/contain;
-  transition:transform 2.4s cubic-bezier(.45,0,.5,1)}
-#duck i{display:block;width:100%;height:100%;animation:bob .44s ease-in-out infinite alternate}
-@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+  transition:transform 6s linear}
+#duck i{display:block;width:100%;height:100%;transform-origin:50% 90%}
+#duck.walking i{animation:waddle .62s ease-in-out infinite alternate}
+@keyframes waddle{
+  from{transform:translateY(0) rotate(-6.5deg)}
+  to  {transform:translateY(-3px) rotate(6.5deg)}}
+.crumb{position:fixed;border-radius:50%;background:var(--ink);pointer-events:none;z-index:1;
+  animation:crumb 7s linear forwards}
+@keyframes crumb{0%{opacity:.55}70%{opacity:.35}100%{opacity:0}}
 
 /* the board warms up once someone is past 100 */
 #heat{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;
@@ -178,7 +184,7 @@ body{cursor:url("/asset/duck-light.png") 2 15, auto}
   animation:drift 26s ease-in-out infinite, hue 20s linear infinite}
 @keyframes drift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 @keyframes hue{to{filter:hue-rotate(360deg)}}
-.nav,#v-home,#v-table{position:relative;z-index:1}
+.nav,#v-home,#v-table{position:relative;z-index:2}
 
 /* legendary */
 #fw{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
@@ -186,11 +192,28 @@ body{cursor:url("/asset/duck-light.png") 2 15, auto}
   animation:spark 1.3s cubic-bezier(.15,.7,.3,1) forwards}
 @keyframes spark{0%{transform:translate(0,0) scale(1);opacity:1}
   100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
-.goldline{position:fixed;left:0;right:0;top:11%;text-align:center;z-index:31;pointer-events:none;
-  font-size:clamp(24px,6.5vw,52px);font-weight:900;letter-spacing:-.03em;
-  animation:goldpop 2s ease-out forwards}
-@keyframes goldpop{0%{opacity:0;transform:scale(.6)}16%{opacity:1;transform:scale(1.07)}
-  72%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}
+.goldline{position:fixed;left:0;right:0;top:9%;text-align:center;z-index:31;pointer-events:none;
+  font-size:clamp(34px,10vw,86px);font-weight:900;letter-spacing:-.045em;line-height:1;
+  text-shadow:0 0 34px rgba(255,209,102,.85),0 0 90px rgba(255,160,40,.5);
+  animation:goldpop 3.6s cubic-bezier(.16,1,.3,1) forwards}
+.goldline small{display:block;margin-top:10px;font-size:.3em;letter-spacing:.42em;
+  font-weight:700;text-shadow:none}
+@keyframes goldpop{0%{opacity:0;transform:scale(.35) rotate(-4deg)}
+  12%{opacity:1;transform:scale(1.18) rotate(1.5deg)}
+  22%{transform:scale(.98) rotate(-1deg)}32%{transform:scale(1.05)}
+  80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.3)}}
+#flash{position:fixed;inset:0;z-index:29;pointer-events:none;background:
+  radial-gradient(circle at 50% 38%,rgba(255,236,170,.95),rgba(255,190,80,.45) 42%,transparent 72%);
+  animation:flash 1.5s ease-out forwards}
+@keyframes flash{0%{opacity:0}8%{opacity:1}100%{opacity:0}}
+.ring{position:fixed;border-radius:50%;border:4px solid rgba(255,209,102,.9);
+  pointer-events:none;z-index:30;animation:ring 1.5s cubic-bezier(.1,.8,.3,1) forwards}
+@keyframes ring{0%{width:0;height:0;opacity:1;margin:0}
+  100%{width:150vmax;height:150vmax;opacity:0;margin:-75vmax 0 0 -75vmax}}
+.streamer{position:absolute;width:8px;border-radius:4px;pointer-events:none;
+  animation:fall 3.4s cubic-bezier(.3,.6,.5,1) forwards}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1}
+  100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
 .claim.gold .nm,.verdict.v-gold{color:#c9880f}
 @media(prefers-color-scheme:dark){.claim.gold .nm,.verdict.v-gold{color:#ffd166}}
 
@@ -683,24 +706,55 @@ function toast(msg){
   document.body.appendChild(d); setTimeout(()=>d.remove(),2600);
 }
 /* ---- a duck waddling about ---- */
-let duckEl=null,duckTimer=null,duckX=60;
+let duckEl=null,duckTimer=null,crumbTimer=null,duckX=80,duckY=220,duckRunning=false;
+const DUCK_SPEED=26;                               // pixels a second. a duck is not in a hurry.
 function duckOn(){
   if(!duckEl){
     duckEl=document.createElement("div"); duckEl.id="duck";
     duckEl.appendChild(document.createElement("i"));
+    duckEl.style.transform="translate("+duckX+"px,"+duckY+"px)";
     document.body.appendChild(duckEl);
   }
   duckEl.style.display="block";
-  if(duckTimer) return;
-  duckWalk(); duckTimer=setInterval(duckWalk,2600);
+  if(duckRunning) return;
+  duckRunning=true;
+  duckTimer=setTimeout(duckWalk,600);
 }
-function duckOff(){ clearInterval(duckTimer); duckTimer=null; if(duckEl) duckEl.style.display="none"; }
+function duckOff(){
+  duckRunning=false;
+  clearTimeout(duckTimer); clearInterval(crumbTimer); duckTimer=crumbTimer=null;
+  if(duckEl){ duckEl.style.display="none"; duckEl.classList.remove("walking"); }
+}
+function dropCrumb(){
+  if(!duckEl) return;
+  const r=duckEl.getBoundingClientRect();
+  const c=document.createElement("div"); c.className="crumb";
+  const sz=3+Math.random()*2.5;
+  c.style.width=c.style.height=sz.toFixed(1)+"px";
+  c.style.left=(r.left+r.width*0.4+(Math.random()*8-4)).toFixed(0)+"px";
+  c.style.top=(r.bottom-5+(Math.random()*5-2)).toFixed(0)+"px";
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),7000);
+}
 function duckWalk(){
-  const nx=20+Math.random()*Math.max(1,innerWidth-90);
-  const ny=90+Math.random()*Math.max(1,innerHeight-190);
-  const face=nx>duckX?-1:1;                       // the drawing faces left
-  duckX=nx;
-  duckEl.style.transform="translate("+nx+"px,"+ny+"px) scaleX("+face+")";
+  if(!duckRunning||!duckEl) return;
+  const ang=Math.random()*Math.PI*2, hop=70+Math.random()*150;   // short hops, not leaps
+  const nx=Math.min(Math.max(24,duckX+Math.cos(ang)*hop),Math.max(24,innerWidth-88));
+  const ny=Math.min(Math.max(86,duckY+Math.sin(ang)*hop),Math.max(86,innerHeight-110));
+  const dist=Math.hypot(nx-duckX,ny-duckY);
+  const dur=Math.max(2.4,dist/DUCK_SPEED);
+  const face=nx>duckX?-1:1;                        // the drawing faces left
+  duckX=nx; duckY=ny;
+  duckEl.style.transition="transform "+dur.toFixed(2)+"s linear";
+  duckEl.style.transform="translate("+nx.toFixed(0)+"px,"+ny.toFixed(0)+"px) scaleX("+face+")";
+  duckEl.classList.add("walking");
+  clearInterval(crumbTimer);
+  crumbTimer=setInterval(dropCrumb,620);
+  setTimeout(()=>{                                  // a pause between hops
+    clearInterval(crumbTimer); crumbTimer=null;
+    if(duckEl) duckEl.classList.remove("walking");
+  },dur*1000);
+  duckTimer=setTimeout(duckWalk,dur*1000+1200+Math.random()*2200);
 }
 
 /* ---- the colour creeps in past 100 points ---- */
@@ -718,24 +772,50 @@ function paintHeat(st){
 /* ---- legendary animals set the sky off ---- */
 function fireworks(label){
   const wrap=document.createElement("div"); wrap.id="fw"; document.body.appendChild(wrap);
-  const cols=["#ff5d8f","#ffd166","#8ecae6","#90be6d","#b185db","#ff9f1c","#fff"];
-  for(let b=0;b<5;b++){
-    const cx=12+Math.random()*74, cy=14+Math.random()*46;
+  const cols=["#ff5d8f","#ffd166","#8ecae6","#90be6d","#b185db","#ff9f1c","#ffffff","#ff4d6d","#4cc9f0"];
+  const pick=()=>cols[(Math.random()*cols.length)|0];
+
+  const flash=document.createElement("div"); flash.id="flash"; document.body.appendChild(flash);
+
+  const ring=document.createElement("div"); ring.className="ring";
+  ring.style.left="50%"; ring.style.top="38%"; wrap.appendChild(ring);
+
+  for(let b=0;b<14;b++){                                   // many more bursts, over longer
+    const cx=8+Math.random()*82, cy=8+Math.random()*58;
     setTimeout(()=>{
-      for(let i=0;i<28;i++){
+      const n=36+((Math.random()*20)|0);
+      for(let i=0;i<n;i++){
         const sp=document.createElement("div"); sp.className="spark";
-        const a=Math.random()*Math.PI*2, d=55+Math.random()*165;
+        const a=Math.random()*Math.PI*2, d=90+Math.random()*290;   // bigger spread
+        const sz=5+Math.random()*9;
+        sp.style.width=sp.style.height=sz.toFixed(1)+"px";
         sp.style.left=cx+"vw"; sp.style.top=cy+"vh";
-        sp.style.background=cols[(Math.random()*cols.length)|0];
+        sp.style.background=pick();
+        sp.style.boxShadow="0 0 10px currentColor";
         sp.style.setProperty("--dx",(Math.cos(a)*d).toFixed(1)+"px");
         sp.style.setProperty("--dy",(Math.sin(a)*d).toFixed(1)+"px");
         wrap.appendChild(sp);
       }
-    },b*190);
+    },b*165);
   }
-  const t=document.createElement("div"); t.className="goldline"; t.textContent=label;
+  for(let i=0;i<46;i++){                                   // streamers raining down
+    const st=document.createElement("div"); st.className="streamer";
+    st.style.left=(Math.random()*100).toFixed(1)+"vw";
+    st.style.top=(-12-Math.random()*22)+"vh";
+    st.style.height=(14+Math.random()*24).toFixed(0)+"px";
+    st.style.background=pick();
+    st.style.animationDelay=(Math.random()*1.1).toFixed(2)+"s";
+    wrap.appendChild(st);
+  }
+
+  const t=document.createElement("div"); t.className="goldline";
+  t.textContent=label;
+  const sub=document.createElement("small"); sub.textContent="LEGENDARY";
+  t.appendChild(sub);
   document.body.appendChild(t);
-  setTimeout(()=>{ wrap.remove(); t.remove(); },2700);
+
+  setTimeout(()=>{ flash.remove(); },1600);
+  setTimeout(()=>{ wrap.remove(); t.remove(); },4200);
 }
 
 function paintConn(){
