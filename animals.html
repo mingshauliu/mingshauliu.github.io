@@ -242,7 +242,7 @@ table.tax td:first-child{color:var(--dim);white-space:nowrap;font-family:var(--m
     </div>
     <div class="half">
       <button class="btn pri" id="b-host">Host a room</button>
-      <button class="btn" id="b-solo">Practice solo</button>
+      <button class="btn" id="b-solo">Play solo</button>
     </div>
     <hr style="margin:4px 0">
     <div>
@@ -256,7 +256,7 @@ table.tax td:first-child{color:var(--dim);white-space:nowrap;font-family:var(--m
   <hr>
   
   <p class="xs dim" style="margin-top:16px">
-    Inspired by <a href="https://rose.systems/animalist/">animalist</a> by Vivian Rose, which is unranked and single-player.
+    Inspired by <a href="https://rose.systems/animalist/">animalist</a> by Vivian Rose.
   </p>
 </section>
 
@@ -816,10 +816,9 @@ function fireworks(label){
 function paintConn(){
   const ok=!!client&&client.connected;
   EL.dot.className="dot "+(solo?"ok":(ok?"ok":"off"));
-  EL["relay-note"].textContent=solo?"Solo — nothing leaves this page.":
-    (ok?("Relay: "+brokerName):"Reconnecting…");
+  EL["relay-note"].textContent=solo?"":(ok?("Relay: "+brokerName):"Reconnecting…");
   EL.chatin.disabled=solo||!ok;
-  EL.chatin.placeholder=solo?"Solo — nobody to talk to":"Say something…";
+  EL.chatin.placeholder=solo?"Nobody to talk to":"Say something…";
 }
 
 /* ---- settings ---- */
@@ -860,7 +859,7 @@ function renderOpts(){
 /* ---- players ---- */
 function renderPlayers(){
   const st=view(); if(!st) return;
-  EL.pcount.textContent="("+st.ps.length+")";
+  EL.pcount.textContent=st.solo?"":"("+st.ps.length+")";
   EL.players.innerHTML="";
   const ranked=[...st.ps].sort((a,b)=>b.score-a.score||a.j-b.j);
   for(const p of ranked){
@@ -872,7 +871,7 @@ function renderPlayers(){
     if(p.id===me){ const m=document.createElement("span"); m.className="me"; m.textContent="YOU"; d.appendChild(m); }
     if(p.gone){ const g=document.createElement("span"); g.className="xs dim"; g.textContent="away"; d.appendChild(g); }
     const hp=document.createElement("span"); hp.className="hp";
-    hp.textContent=st.ph==="lobby"?"":"♥".repeat(Math.max(0,p.hp));
+    hp.textContent=(st.ph==="lobby"||st.solo)?"":"♥".repeat(Math.max(0,p.hp));
     d.appendChild(hp);
     const sc=document.createElement("span"); sc.className="sc";
     sc.textContent=st.ph==="lobby"?"":String(p.score);
@@ -900,10 +899,10 @@ function renderBoard(target){
   }
   if(!items.length){
     const d=document.createElement("div"); d.className="sm dim";
-    d.textContent="Nothing yet. Broad animals are cheap — go niche.";
+    d.textContent="Nothing yet.";
     target.appendChild(d);
   }
-  EL["board-lbl"].textContent="On the board — "+Object.keys(st.claims).length+" standing";
+  EL["board-lbl"].textContent="On the board · "+Object.keys(st.claims).length+" standing";
 }
 
 /* ---- verdict ---- */
@@ -933,10 +932,10 @@ function renderVerdict(){
     v.classList.add("v-no");
     let msg="";
     if(L.why==="dup") msg="“"+L.txt+"” is already named.";
-    else if(L.why==="broad") msg="Too broad — "+NODES[L.other].name+" is already on the board.";
+    else if(L.why==="broad") msg="Too broad. "+NODES[L.other].name+" is already on the board.";
     else if(L.why==="unknown") msg="“"+L.txt+"” isn't an animal I know.";
     else if(L.why==="time") msg=nm+" ran out of time. −1 heart.";
-    else if(L.why==="out") msg=nm+" ran out of hearts and is out.";
+    else if(L.why==="out") msg=nm+" is out of hearts.";
     line.textContent=msg; v.appendChild(line);
     if(mine&&L.k!==lastShake&&L.why!=="time"&&L.why!=="out"){
       lastShake=L.k; EL.answer.classList.remove("shake");
@@ -971,9 +970,9 @@ function renderTurn(){
   if(st.solo){
     EL["turn-name"].textContent="Keep going";
     EL["turn-sub"].textContent=n+" standing · "+(st.ps[0]?st.ps[0].score:0)
-      +" points · niche names buy +3s";
+      +" points · +3s for niche";
   }else{
-    EL["turn-name"].textContent=cur?(mine?"Your turn":cur.n+"’s turn"):"—";
+    EL["turn-name"].textContent=cur?(mine?"Your turn":cur.n+"’s turn"):"–";
     EL["turn-sub"].textContent="Round "+st.round+" · "+n+" animal"+(n===1?"":"s")+" standing"
       +(cur?" · "+"♥".repeat(Math.max(0,cur.hp)):"");
   }
@@ -1021,7 +1020,7 @@ function renderOver(){
   const top=[...st.ps].sort((a,b)=>b.score-a.score)[0];
   if(solo1){ EL.win.textContent="Time."; }
   else EL.win.textContent=w?(w.id===me?"You win 🏆":w.n+" wins 🏆"):"Everybody's out.";
-  EL["win-sub"].textContent=top?("Highest score: "+top.n+" with "+top.score+" points."):"";
+  EL["win-sub"].textContent=top?(top.n+" led with "+top.score+" points."):"";
   EL.stats.innerHTML="";
   const deepest=st.log.reduce((a,b)=>(!a||b.pts>a.pts)?b:a,null);
   const stats=[
@@ -1076,12 +1075,12 @@ EL["b-host"].onclick=async()=>{
   try{ location.hash=code; }catch(e){}
   goTable(code);
   try{ await connect(code); hostSyncRoster(); publish(); }
-  catch(e){ homeErr("Couldn't reach a relay. Try solo practice, or check your network."); back(); }
+  catch(e){ homeErr("Couldn't reach a relay. Try solo, or check your network."); back(); }
 };
 
 EL["b-join"].onclick=async()=>{
   const code=cleanCode(EL.code.value);
-  if(code.length!==4){ homeErr("A room code is 4 characters."); return; }
+  if(code.length!==4){ homeErr("Room codes are 4 characters."); return; }
   needName(); homeErr("");
   solo=false; amHost=false; S=null; seen=null;
   try{ location.hash=code; }catch(e){}
@@ -1091,10 +1090,10 @@ EL["b-join"].onclick=async()=>{
     setTimeout(()=>{
       if(!seen&&!amHost){
         amHost=true; S=freshState(); hostSyncRoster(); publish();
-        toast("Nobody was hosting "+code+" — you are now");
+        toast("Nobody was hosting "+code+". You are now");
       }
     },9000);
-  }catch(e){ homeErr("Couldn't reach a relay. Try solo practice, or check your network."); back(); }
+  }catch(e){ homeErr("Couldn't reach a relay. Try solo, or check your network."); back(); }
 };
 
 EL["b-solo"].onclick=()=>{
@@ -1192,7 +1191,7 @@ function gateHome(){
   ["b-host","b-join","b-solo"].forEach(k=>{ EL[k].disabled=!ok; });
   if(!ok&&treeFailed){
     EL["home-msg"].style.color="var(--bad)";
-    homeErr("Couldn't load the animal list. Reload the page.");
+    homeErr("Couldn't load the animal list. Reload.");
   }
 }
 async function loadTree(){
@@ -1210,7 +1209,7 @@ async function loadTree(){
   const h=syncCodeFromHash();
   if(h.length===4){
     EL["home-msg"].style.color="var(--dim)";
-    homeErr("Room "+h+" is ready — put your name in and hit Join room.");
+    homeErr("Room "+h+" is ready. Add your name and join.");
     setTimeout(()=>{ syncCodeFromHash(); EL.nick.focus(); },60);
     window.addEventListener("pageshow",syncCodeFromHash);
   }
