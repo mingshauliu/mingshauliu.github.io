@@ -149,11 +149,14 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 .stats{display:flex;gap:20px;flex-wrap:wrap;margin:14px 0}
 .stat .v{font-size:22px;font-weight:700;font-family:var(--mono)}
 .stat .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim)}
-.reacts{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
-.reacts button{width:33px;height:33px;border:1px solid var(--line);border-radius:3px;font-size:16px}
-.reacts button:hover{border-color:var(--ink)}
-.fx{position:fixed;pointer-events:none;font-size:26px;animation:up 1.2s ease-out forwards;z-index:9}
-@keyframes up{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-70px) scale(1.4)}}
+.chat{display:flex;flex-direction:column;gap:4px;margin:6px 0 7px;max-height:210px;
+  overflow-y:auto;font-size:14px;line-height:1.35}
+.chat .m{word-wrap:break-word;overflow-wrap:anywhere}
+.chat .m b{font-weight:700}
+.chat .m.mine b{color:var(--acc)}
+.chat .sys{color:var(--dim);font-style:italic}
+.chatin{padding:7px 10px;font-size:14px}
+.chatin:disabled{opacity:.45}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);
   color:var(--bg);padding:9px 16px;border-radius:3px;font-size:14.5px;font-weight:600;z-index:20;
   animation:fadein .2s}
@@ -218,7 +221,6 @@ table.tax td:first-child{color:var(--dim);white-space:nowrap;font-family:var(--m
       <!-- lobby -->
       <div id="ph-lobby">
         <h2>Waiting room</h2>
-        <p class="dim sm" id="lobby-msg">Send the code to your friends.</p>
         <div class="box" style="margin:16px 0">
           <div class="lbl" style="margin-bottom:6px">Settings</div>
           <div id="opts"></div>
@@ -270,9 +272,11 @@ table.tax td:first-child{color:var(--dim);white-space:nowrap;font-family:var(--m
     <aside class="side">
       <div class="lbl">Players <span id="pcount" class="dim"></span></div>
       <div id="players" style="margin-top:6px"></div>
-      <div class="lbl" style="margin-top:20px">React</div>
-      <div class="reacts" id="reacts"></div>
-      <div class="xs dim" style="margin-top:20px" id="relay-note"></div>
+      <div class="lbl" style="margin-top:20px">Chat</div>
+      <div class="chat" id="chat"></div>
+      <input class="inp chatin" id="chatin" maxlength="140" placeholder="Say something…"
+             autocomplete="off" disabled>
+      <div class="xs dim" style="margin-top:16px" id="relay-note"></div>
     </aside>
   </div>
 </section>
@@ -2408,8 +2412,8 @@ function onMsg(m){
     if(amHost) hostSubmit(m.id,m.w);
   } else if(m.t==="typ"){
     typingOf[m.id]=String(m.w||"").slice(0,30); paintGhost();
-  } else if(m.t==="re"){
-    if(m.id!==me) burst(String(m.e||"").slice(0,4));
+  } else if(m.t==="msg"){
+    addChat(cleanName(m.n)||"Someone", String(m.w||"").slice(0,140), false);
   } else if(m.t==="start"){
     if(amHost) hostStart();
   } else if(m.t==="again"){
@@ -2448,9 +2452,9 @@ function maybeTakeover(){
 const $=id=>document.getElementById(id);
 const EL={};
 ["v-home","v-table","nick","code","b-host","b-join","b-solo","home-msg","dot","t-code","b-copy",
- "t-role","b-leave","ph-lobby","ph-play","ph-over","opts","b-start","lobby-wait","lobby-msg",
+ "t-role","b-leave","ph-lobby","ph-play","ph-over","opts","b-start","lobby-wait",
  "clock","tbar","turn-name","turn-sub","answer","b-send","ghost","verdict","board","board-lbl",
- "players","pcount","reacts","win","win-sub","stats","b-again","over-wait","board2","relay-note"]
+ "players","pcount","chat","chatin","win","win-sub","stats","b-again","over-wait","board2","relay-note"]
  .forEach(k=>EL[k]=$(k));
 
 function show(el,on){ el.classList.toggle("hide",!on); }
@@ -2458,26 +2462,20 @@ function toast(msg){
   const d=document.createElement("div"); d.className="toast"; d.textContent=msg;
   document.body.appendChild(d); setTimeout(()=>d.remove(),2600);
 }
-function burst(e){
-  const d=document.createElement("div"); d.className="fx"; d.textContent=e||"👏";
-  d.style.left=(12+Math.random()*76)+"vw"; d.style.top=(55+Math.random()*25)+"vh";
-  document.body.appendChild(d); setTimeout(()=>d.remove(),1300);
-}
 function paintConn(){
   const ok=!!client&&client.connected;
   EL.dot.className="dot "+(solo?"ok":(ok?"ok":"off"));
-  EL["relay-note"].textContent=solo?"Solo practice — nothing is sent anywhere.":
-    (ok?("Relay: "+brokerName):"Reconnecting to the relay…");
+  EL["relay-note"].textContent=solo?"Solo — nothing leaves this page.":
+    (ok?("Relay: "+brokerName):"Reconnecting…");
+  EL.chatin.disabled=solo||!ok;
+  EL.chatin.placeholder=solo?"Solo — nobody to talk to":"Say something…";
 }
 
 /* ---- settings ---- */
 const OPTS=[
-  {k:"turnMs", t:"Seconds per turn", d:"How long you get to answer",
-   vals:[["8s",8000],["12s",12000],["16s",16000],["25s",25000]]},
-  {k:"hearts", t:"Hearts", d:"Time-outs you can survive",
-   vals:[["1",1],["2",2],["3",3],["5",5]]},
-  {k:"ramp", t:"Sudden death", d:"Each round shaves 0.35s off the clock",
-   vals:[["Off",false],["On",true]]}
+  {k:"turnMs", t:"Seconds per turn", vals:[["8s",8000],["12s",12000],["16s",16000],["25s",25000]]},
+  {k:"hearts", t:"Hearts",          vals:[["1",1],["2",2],["3",3],["5",5]]},
+  {k:"ramp",   t:"Sudden death",    vals:[["Off",false],["On",true]]}
 ];
 let optBtns=null;
 function renderOpts(){
@@ -2487,10 +2485,7 @@ function renderOpts(){
     optBtns=[];
     for(const o of OPTS){
       const row=document.createElement("div"); row.className="opt";
-      const l=document.createElement("div");
-      const t=document.createElement("div"); t.className="ot"; t.textContent=o.t;
-      const d=document.createElement("div"); d.className="od"; d.textContent=o.d;
-      l.append(t,d);
+      const l=document.createElement("div"); l.className="ot"; l.textContent=o.t;
       const seg=document.createElement("div"); seg.className="seg";
       for(const [lab,val] of o.vals){
         const b=document.createElement("button"); b.textContent=lab;
@@ -2641,8 +2636,6 @@ function render(){
   EL["t-role"].textContent=solo?"solo":(host?"you host":"");
   show(EL["b-start"],host); show(EL["lobby-wait"],!host);
   show(EL["b-again"],host); show(EL["over-wait"],!host);
-  EL["lobby-msg"].textContent=solo?"Practice on your own — one player, no clock pressure from anyone else."
-    :"Send the code or the link to your friends. The host starts the game.";
   renderOpts(); renderPlayers();
   if(st.ph==="play"){ renderTurn(); renderBoard(EL.board); renderVerdict(); }
   if(st.ph==="over"){ renderOver(); renderBoard(EL.board2); }
@@ -2719,7 +2712,6 @@ EL["b-join"].onclick=async()=>{
   solo=false; amHost=false; S=null; seen=null;
   try{ location.hash=code; }catch(e){}
   goTable(code);
-  EL["lobby-msg"].textContent="Looking for room "+code+"…";
   try{
     await connect(code);
     setTimeout(()=>{
@@ -2758,11 +2750,35 @@ EL.answer.addEventListener("input",()=>{
   send({t:"typ",id:me,w:EL.answer.value.slice(0,30)});
 });
 
-const EMOJI=["🔥","😂","😱","🐍","👏","🧠","💀"];
-EMOJI.forEach(e=>{
-  const b=document.createElement("button"); b.textContent=e; b.title="React "+e;
-  b.onclick=()=>{ burst(e); if(client) send({t:"re",id:me,e}); };
-  EL.reacts.appendChild(b);
+/* ---- chat: nothing stored, nothing replayed ---- */
+const CHAT=[];
+function addChat(name,text,mine,sys){
+  CHAT.push({n:name,w:text,mine:!!mine,sys:!!sys});
+  if(CHAT.length>60) CHAT.shift();
+  paintChat();
+}
+function paintChat(){
+  EL.chat.innerHTML="";
+  for(const m of CHAT){
+    const d=document.createElement("div");
+    d.className="m"+(m.mine?" mine":"")+(m.sys?" sys":"");
+    if(m.sys) d.textContent=m.w;
+    else{
+      const b=document.createElement("b"); b.textContent=m.n+": ";
+      d.append(b,document.createTextNode(m.w));          // never markup
+    }
+    EL.chat.appendChild(d);
+  }
+  EL.chat.scrollTop=EL.chat.scrollHeight;
+}
+EL.chatin.addEventListener("keydown",e=>{
+  if(e.key!=="Enter") return;
+  e.preventDefault();
+  const w=EL.chatin.value.trim().slice(0,140);
+  if(!w||!client) return;
+  EL.chatin.value="";
+  addChat(myName,w,true);
+  send({t:"msg",id:me,n:myName,w});
 });
 
 EL["b-copy"].onclick=async()=>{
@@ -2777,6 +2793,7 @@ function back(){
   if(client){ try{ client.end(true); }catch(e){} client=null; }
   S=null; seen=null; amHost=false; solo=false; roomCode=null; present.clear();
   EL.opts.innerHTML=""; optBtns=null;
+  CHAT.length=0; paintChat();
   try{ location.hash=""; }catch(e){}
   show(EL["v-table"],false); show(EL["v-home"],true);
 }

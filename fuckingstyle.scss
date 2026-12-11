@@ -9,6 +9,13 @@ body {
   font: 18px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   color: #2e3b1d;
   background: #f4f6f0;
+  cursor: url("/asset/duck-light.png") 2 15, auto;
+}
+
+a,
+button,
+input {
+  cursor: inherit;
 }
 
 h1,
@@ -21,6 +28,7 @@ h3 {
   body {
     color: #d6dee8;
     background: #0b0f07;
+    cursor: url("/asset/duck-dark.png") 2 15, auto;
   }
 
   a:link {
@@ -39,21 +47,4 @@ code {
   font-size: 0.85em;
 }
 
-.avatar {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 100px;
-  height: 100px;
-  background-color: currentColor;
-  -webkit-mask: url("/asset/photo.png") no-repeat center / contain;
-  mask: url("/asset/photo.png") no-repeat center / contain;
-}
-
-@media (max-width: 600px) {
-  .avatar {
-    width: 60px;
-    height: 60px;
-  }
-}
 
