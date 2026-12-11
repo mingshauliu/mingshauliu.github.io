@@ -47,6 +47,40 @@ code {
   background-color: currentColor;
   -webkit-mask: url("/asset/photo.png") no-repeat center / contain;
   mask: url("/asset/photo.png") no-repeat center / contain;
+  transform-origin: 50% 90%;
+}
+
+.avatar.loose {
+  position: fixed;
+  left: 0;
+  top: 0;
+  margin: 0;
+  z-index: 9;
+  transition: transform 6s linear;
+}
+
+.avatar.walking {
+  animation: waddle 0.75s ease-in-out infinite alternate;
+}
+
+@keyframes waddle {
+  from { rotate: -6.5deg; translate: 0 0; }
+  to   { rotate: 6.5deg;  translate: 0 -3px; }
+}
+
+.crumb {
+  position: fixed;
+  z-index: 8;
+  border-radius: 50%;
+  background: currentColor;
+  pointer-events: none;
+  animation: crumb 7s linear forwards;
+}
+
+@keyframes crumb {
+  0%   { opacity: 0.55; }
+  70%  { opacity: 0.35; }
+  100% { opacity: 0; }
 }
 
 @media (max-width: 600px) {
