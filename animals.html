@@ -23,6 +23,7 @@ title: name an animal
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){
+  body{cursor:url("/asset/duck-dark.png") 2 15, auto}
   :root{
     --bg:#0b0f07; --ink:#d6dee8; --dim:#8fa892; --line:#232c1c; --panel:#121709;
     --acc:#8fa892; --acc-ink:#0b0f07; --bad:#d98b7e; --good:#8fa892; --warn:#c9a95e;
@@ -157,6 +158,42 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 .chat .sys{color:var(--dim);font-style:italic}
 .chatin{padding:7px 10px;font-size:14px}
 .chatin:disabled{opacity:.45}
+/* the duck is the pointer here too */
+body{cursor:url("/asset/duck-light.png") 2 15, auto}
+*{cursor:inherit}
+
+/* ...and one waddles about while you play */
+#duck{position:fixed;left:0;top:0;width:44px;height:44px;background-color:var(--ink);
+  opacity:.34;pointer-events:none;z-index:4;
+  -webkit-mask:url("/asset/photo.png") no-repeat center/contain;
+  mask:url("/asset/photo.png") no-repeat center/contain;
+  transition:transform 2.4s cubic-bezier(.45,0,.5,1)}
+#duck i{display:block;width:100%;height:100%;animation:bob .44s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+
+/* the board warms up once someone is past 100 */
+#heat{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;
+  transition:opacity 2.4s linear;background-size:300% 300%;
+  background:linear-gradient(125deg,#ff5d8f,#ffb703,#8ecae6,#90be6d,#b185db,#ff5d8f);
+  animation:drift 26s ease-in-out infinite, hue 20s linear infinite}
+@keyframes drift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+.nav,#v-home,#v-table{position:relative;z-index:1}
+
+/* legendary */
+#fw{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.spark{position:absolute;width:7px;height:7px;border-radius:50%;
+  animation:spark 1.3s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes spark{0%{transform:translate(0,0) scale(1);opacity:1}
+  100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.goldline{position:fixed;left:0;right:0;top:11%;text-align:center;z-index:31;pointer-events:none;
+  font-size:clamp(24px,6.5vw,52px);font-weight:900;letter-spacing:-.03em;
+  animation:goldpop 2s ease-out forwards}
+@keyframes goldpop{0%{opacity:0;transform:scale(.6)}16%{opacity:1;transform:scale(1.07)}
+  72%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}
+.claim.gold .nm,.verdict.v-gold{color:#c9880f}
+@media(prefers-color-scheme:dark){.claim.gold .nm,.verdict.v-gold{color:#ffd166}}
+
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);
   color:var(--bg);padding:9px 16px;border-radius:3px;font-size:14.5px;font-weight:600;z-index:20;
   animation:fadein .2s}
@@ -284,1863 +321,40 @@ table.tax td:first-child{color:var(--dim);white-space:nowrap;font-family:var(--m
 <script>
 "use strict";
 /* ============================================================
-   ANIMAL TAXONOMY
-   Indentation = depth. 2 spaces per level. Root is "animal".
-   A claim's score is its depth, so the deeper (more specific)
-   the animal, the more it is worth. "name;alias;alias"
+   TREE  — the list lives in /asset/animals.txt
+   Indentation is depth (2 spaces per level), "name;alias;alias",
+   and a trailing * marks a legendary animal.
    ============================================================ */
-const TAXONOMY = `
-animal
-  mammal
-    carnivore;carnivoran
-      cat family;felid;felidae
-        big cat
-          lion
-            african lion
-            asiatic lion
-            barbary lion
-          tiger
-            bengal tiger
-            siberian tiger;amur tiger
-            sumatran tiger
-            white tiger
-            saber toothed tiger;sabre toothed tiger;smilodon
-          leopard
-            snow leopard
-            clouded leopard
-            amur leopard
-            black panther;panther
-          jaguar
-          cougar;mountain lion;puma
-          cheetah
-          liger
-        small cat
-          cat;domestic cat;housecat;kitten
-            siamese
-            persian cat
-            maine coon
-            sphynx
-            ragdoll
-            bengal cat
-            manx
-            scottish fold
-            munchkin
-            tabby
-            calico cat
-            tortoiseshell cat
-            norwegian forest cat
-            russian blue
-            burmese
-            abyssinian
-          wildcat
-          lynx
-            bobcat
-            iberian lynx
-            canada lynx
-          caracal
-          ocelot
-          serval
-          margay
-          jaguarundi
-          sand cat
-          pallas cat;manul
-          fishing cat
-          jungle cat
-          kodkod
-          marbled cat
-          black footed cat
-          rusty spotted cat
-      dog family;canid;canine;canidae
-        wolf
-          gray wolf;grey wolf
-          arctic wolf
-          timber wolf
-          red wolf
-          dire wolf
-          ethiopian wolf
-        dog;domestic dog;puppy;hound
-          labrador;labrador retriever
-          golden retriever
-          retriever
-          poodle
-          german shepherd
-          husky;siberian husky
-          malamute
-          beagle
-          dachshund;sausage dog
-          chihuahua
-          pug
-          corgi
-          bulldog
-          french bulldog
-          greyhound
-          whippet
-          dalmatian
-          rottweiler
-          doberman
-          boxer dog
-          terrier
-          jack russell
-          pit bull
-          spaniel
-          cocker spaniel
-          collie
-          border collie
-          mastiff
-          great dane
-          saint bernard
-          samoyed
-          akita
-          shiba inu
-          chow chow
-          pomeranian
-          schnauzer
-          basset hound
-          bloodhound
-          dachsbracke
-          shih tzu
-          maltese
-          papillon
-          vizsla
-          weimaraner
-          newfoundland
-          bernese mountain dog
-          australian shepherd
-          shar pei
-          basenji
-          xoloitzcuintli
-        fox
-          red fox
-          arctic fox
-          fennec fox
-          gray fox;grey fox
-          kit fox
-          swift fox
-          bat eared fox
-        coyote
-        jackal
-          golden jackal
-          black backed jackal
-        dingo
-        african wild dog;painted dog
-        dhole
-        maned wolf
-        raccoon dog;tanuki
-        bush dog
-        culpeo
-      bear family;ursid;ursidae
-        bear
-          polar bear
-          grizzly bear
-          brown bear
-          black bear
-          kodiak bear
-          sun bear
-          sloth bear
-          spectacled bear
-          cave bear
-        panda;giant panda
-      weasel family;mustelid;mustelidae
-        weasel
-        stoat;ermine
-        ferret
-        polecat
-        mink
-        marten
-        pine marten
-        fisher
-        sable
-        wolverine
-        badger
-          honey badger;ratel
-          american badger
-          european badger
-        otter
-          sea otter
-          river otter
-          giant otter
-        grison
-        tayra
-      skunk family
-        skunk
-        stink badger
-      raccoon family;procyonid
-        raccoon
-        coati
-        kinkajou
-        olingo
-        ringtail
-      mongoose family
-        mongoose
-        meerkat;suricate
-        civet
-        genet
-        binturong
-        fossa
-        linsang
-      hyena family
-        hyena;hyaena
-          spotted hyena
-          striped hyena
-          brown hyena
-        aardwolf
-      pinniped;seal family
-        seal
-          harp seal
-          elephant seal
-          leopard seal
-          monk seal
-          harbor seal;harbour seal
-          ringed seal
-          fur seal
-          hooded seal
-          weddell seal
-          crabeater seal
-          bearded seal
-        sea lion
-          california sea lion
-          steller sea lion
-        walrus
-      red panda
-    primate
-      ape;great ape
-        gorilla
-          mountain gorilla
-          western lowland gorilla
-        chimpanzee;chimp
-        bonobo
-        orangutan
-          bornean orangutan
-          sumatran orangutan
-        human;person
-        gibbon
-          siamang
-          lar gibbon
-      monkey
-        old world monkey
-          baboon
-            hamadryas baboon
-            chacma baboon
-            olive baboon
-          macaque
-            rhesus macaque
-            japanese macaque;snow monkey
-            barbary macaque
-            crab eating macaque
-          mandrill
-          drill
-          langur
-          colobus
-          proboscis monkey
-          vervet
-          gelada
-          guenon
-          mangabey
-          snub nosed monkey
-          patas monkey
-        new world monkey
-          capuchin
-          spider monkey
-          howler monkey
-          squirrel monkey
-          marmoset
-            pygmy marmoset
-          tamarin
-            golden lion tamarin
-            emperor tamarin
-          uakari
-          titi
-          saki
-          night monkey;owl monkey
-          woolly monkey
-      lemur
-        ring tailed lemur
-        indri
-        sifaka
-        aye aye
-        mouse lemur
-        ruffed lemur
-      loris
-        slow loris
-        slender loris
-      galago;bushbaby;bush baby
-      tarsier
-      potto
-    rodent
-      squirrel
-        gray squirrel;grey squirrel
-        red squirrel
-        flying squirrel
-        ground squirrel
-        fox squirrel
-      chipmunk
-      marmot
-        groundhog;woodchuck
-        alpine marmot
-      prairie dog
-      beaver
-      rat
-        brown rat
-        black rat
-        kangaroo rat
-        naked mole rat
-        pack rat
-        bamboo rat
-      mouse
-        house mouse
-        field mouse
-        deer mouse
-        harvest mouse
-        spiny mouse
-      dormouse
-      jerboa
-      hamster
-        syrian hamster
-        dwarf hamster
-      gerbil
-      jird
-      lemming
-      vole
-      muskrat
-      porcupine
-        crested porcupine
-        north american porcupine
-      capybara
-      guinea pig;cavy
-      chinchilla
-      agouti
-      paca
-      coypu;nutria
-      degu
-      mara
-      viscacha
-      gopher
-      springhare
-      cane rat
-      hutia
-      tuco tuco
-    lagomorph
-      rabbit;bunny
-        cottontail
-        european rabbit
-        jackrabbit
-        angora rabbit
-        lop rabbit
-      hare
-        snowshoe hare
-        arctic hare
-        brown hare
-      pika
-    ungulate;hoofed mammal
-      horse family;equid;equine
-        horse;mare;stallion;foal
-          mustang
-          clydesdale
-          appaloosa
-          shetland pony
-          arabian horse
-          percheron
-          thoroughbred
-          palomino
-          friesian
-          shire horse
-        pony
-        zebra
-          plains zebra
-          grevys zebra
-          mountain zebra
-        donkey;ass;burro
-        mule
-        onager
-        kiang
-        quagga
-      cattle family;bovid;bovine
-        cattle;cow;bull;ox;calf;heifer;steer
-          zebu
-          highland cattle
-          holstein
-          angus
-          hereford
-          jersey cow
-          longhorn
-        buffalo
-          water buffalo
-          cape buffalo;african buffalo
-        bison
-          american bison
-          european bison;wisent
-        yak
-        banteng
-        gaur
-        anoa
-        musk ox;muskox
-        takin
-        antelope
-          impala
-          gazelle
-            thomsons gazelle
-            dama gazelle
-            dorcas gazelle
-          springbok
-          gerenuk
-          oryx
-            arabian oryx
-            scimitar oryx
-            gemsbok
-          addax
-          kudu
-          eland
-          nyala
-          bongo
-          sitatunga
-          waterbuck
-          lechwe
-          reedbuck
-          kob
-          topi
-          hartebeest
-          wildebeest;gnu
-          blesbok
-          bontebok
-          blackbuck
-          saiga
-          dik dik
-          duiker
-          klipspringer
-          oribi
-          steenbok
-          suni
-          pronghorn
-          roan antelope
-          sable antelope
-        goat;kid
-          mountain goat
-          angora goat
-          pygmy goat
-          boer goat
-          ibex
-          markhor
-          tahr
-          chamois
-          goral
-          serow
-        sheep;ewe;ram;lamb
-          bighorn sheep
-          dall sheep
-          argali
-          mouflon
-          urial
-          merino
-          barbary sheep;aoudad
-      deer family;cervid
-        deer;doe;fawn
-          red deer
-          white tailed deer
-          mule deer
-          fallow deer
-          roe deer
-          sika deer
-          axis deer;chital
-          sambar
-          muntjac
-          pudu
-          brocket
-        elk;wapiti
-        moose
-        reindeer;caribou
-        water deer
-        musk deer
-        chevrotain;mouse deer
-      camel family;camelid
-        camel
-          dromedary
-          bactrian camel
-        llama
-        alpaca
-        guanaco
-        vicuna
-      pig family;suid
-        pig;hog;swine;sow;boar;piglet
-          wild boar
-          warthog
-          babirusa
-          pot bellied pig
-          bushpig
-        peccary;javelina
-      hippopotamus;hippo
-        pygmy hippopotamus
-      giraffe family
-        giraffe
-          masai giraffe
-          reticulated giraffe
-        okapi
-      rhinoceros;rhino
-        white rhinoceros
-        black rhinoceros
-        indian rhinoceros
-        javan rhinoceros
-        sumatran rhinoceros
-        woolly rhinoceros
-      tapir
-        malayan tapir
-        brazilian tapir
-      elephant
-        african elephant
-        asian elephant
-        forest elephant
-        woolly mammoth;mammoth
-        mastodon
-      hyrax;dassie
-        rock hyrax
-    cetacean
-      whale
-        baleen whale
-          blue whale
-          humpback whale
-          gray whale;grey whale
-          right whale
-          fin whale
-          bowhead whale
-          minke whale
-          sei whale
-          bryde whale
-        toothed whale
-          sperm whale;cachalot
-          beluga;beluga whale
-          narwhal
-          pilot whale
-          killer whale;orca
-          false killer whale
-          beaked whale
-      dolphin
-        bottlenose dolphin
-        spinner dolphin
-        common dolphin
-        river dolphin
-        pink river dolphin;amazon river dolphin
-        dusky dolphin
-      porpoise
-        vaquita
-        harbor porpoise
-      sirenian;sea cow
-        manatee
-        dugong
-    bat
-      fruit bat
-        flying fox
-      vampire bat
-      horseshoe bat
-      little brown bat
-      free tailed bat
-      pipistrelle
-    marsupial
-      kangaroo
-        red kangaroo
-        gray kangaroo
-        tree kangaroo
-      wallaby
-      wallaroo
-      pademelon
-      quokka
-      koala
-      wombat
-      possum
-        brushtail possum
-        ringtail possum
-      opossum
-      sugar glider
-      bandicoot
-      bilby
-      numbat
-      quoll
-      tasmanian devil
-      thylacine;tasmanian tiger
-      dunnart
-      bettong
-      potoroo
-      cuscus
-    monotreme
-      platypus
-      echidna
-    insectivore
-      mole
-        star nosed mole
-        european mole
-      shrew
-        elephant shrew
-        water shrew
-      hedgehog
-      solenodon
-      tenrec
-      moonrat
-    xenarthran
-      armadillo
-        nine banded armadillo
-        giant armadillo
-        pink fairy armadillo
-        glyptodon
-      sloth
-        three toed sloth
-        two toed sloth
-        ground sloth
-      anteater
-        giant anteater
-        tamandua
-        silky anteater
-    pangolin
-    aardvark
-    colugo
-    treeshrew
-  bird
-    raptor;bird of prey
-      eagle
-        bald eagle
-        golden eagle
-        harpy eagle
-        sea eagle
-        martial eagle
-        philippine eagle
-      hawk
-        red tailed hawk
-        sparrowhawk
-        goshawk
-        harrier
-        cooper hawk
-      falcon
-        peregrine falcon
-        kestrel
-        merlin
-        gyrfalcon
-        hobby
-        caracara
-      kite
-      buzzard
-      osprey
-      vulture
-        turkey vulture
-        condor
-          andean condor
-          california condor
-        lammergeier
-        griffon vulture
-      secretarybird
-      owl
-        barn owl
-        snowy owl
-        great horned owl
-        barred owl
-        tawny owl
-        screech owl
-        burrowing owl
-        elf owl
-        eagle owl
-        little owl
-        owlet
-    songbird;passerine
-      sparrow
-        house sparrow
-        tree sparrow
-        song sparrow
-      finch
-        goldfinch
-        greenfinch
-        bullfinch
-        chaffinch
-        hawfinch
-        zebra finch
-        house finch
-        crossbill
-        canary
-        linnet
-        redpoll
-        siskin
-        brambling
-      robin
-        american robin
-        european robin
-      thrush
-        song thrush
-        blackbird
-        fieldfare
-        redwing
-        nightingale
-        bluebird
-        wheatear
-        stonechat
-      warbler
-        blackcap
-        chiffchaff
-        whitethroat
-        yellowthroat
-        ovenbird
-      wren
-      tit;titmouse
-        blue tit
-        great tit
-        chickadee
-        bushtit
-      nuthatch
-      treecreeper
-      starling
-      myna
-      oriole
-      tanager
-      cardinal
-      grosbeak
-      bunting
-        indigo bunting
-        snow bunting
-        reed bunting
-      lark
-        skylark
-        meadowlark
-        horned lark
-      pipit
-      wagtail
-      swallow
-        barn swallow
-        martin
-        house martin
-      swift
-        chimney swift
-        swiftlet
-      shrike
-      jay
-        blue jay
-        scrub jay
-        eurasian jay
-      magpie
-      crow
-        carrion crow
-        american crow
-      raven
-      rook
-      jackdaw
-      chough
-      mockingbird
-      catbird
-      thrasher
-      waxwing
-      dipper
-      flycatcher
-        phoebe
-        kingbird
-        pewee
-        kiskadee
-      vireo
-      weaver
-      waxbill
-      whydah
-      honeyeater
-      sunbird
-      honeycreeper
-      bowerbird
-      lyrebird
-      bird of paradise
-      cowbird
-      grackle
-      blackcap warbler
-      bobolink
-      junco
-      towhee
-      dunnock
-      bulbul
-    waterfowl
-      duck;drake;duckling
-        mallard
-        wood duck
-        mandarin duck
-        eider
-        pintail
-        teal
-        wigeon
-        shoveler
-        gadwall
-        pochard
-        scaup
-        bufflehead
-        goldeneye
-        merganser
-        goosander
-        smew
-        scoter
-        shelduck
-        muscovy duck
-        pekin duck
-      goose;gosling;gander
-        canada goose
-        snow goose
-        greylag goose
-        brant
-        barnacle goose
-        nene
-      swan;cygnet
-        mute swan
-        black swan
-        trumpeter swan
-        whooper swan
-      screamer
-    seabird
-      gull;seagull
-        herring gull
-        black headed gull
-        kittiwake
-      tern
-        arctic tern
-        sooty tern
-        noddy
-      albatross
-        wandering albatross
-      petrel
-        storm petrel
-        fulmar
-      shearwater
-      gannet
-      booby
-        blue footed booby
-      cormorant
-        shag
-      pelican
-        brown pelican
-      frigatebird
-      skua
-      puffin
-      auk
-        guillemot
-        murre
-        razorbill
-        auklet
-      penguin
-        emperor penguin
-        king penguin
-        gentoo penguin
-        adelie penguin
-        chinstrap penguin
-        macaroni penguin
-        little penguin
-        rockhopper penguin
-      tropicbird
-      skimmer
-    wader;shorebird
-      heron
-        great blue heron
-        grey heron
-        night heron
-        egret
-          great egret
-          cattle egret
-        bittern
-      stork
-        white stork
-        marabou stork
-        shoebill
-        jabiru
-        wood stork
-      ibis
-        scarlet ibis
-        sacred ibis
-      spoonbill
-      flamingo
-        greater flamingo
-        lesser flamingo
-      crane
-        sandhill crane
-        whooping crane
-        demoiselle crane
-      sandpiper
-        dunlin
-        knot
-        sanderling
-        stint
-        willet
-        tattler
-      plover
-        golden plover
-        lapwing
-        killdeer
-        dotterel
-      curlew
-        whimbrel
-      godwit
-      snipe
-      woodcock
-      avocet
-      stilt
-      oystercatcher
-      turnstone
-      phalarope
-      jacana
-      rail
-        coot
-        moorhen
-        gallinule
-        corncrake
-        sora
-        limpkin
-      bustard
-    gamebird;fowl
-      chicken;hen;rooster;cockerel;chick
-        bantam
-        leghorn
-        rhode island red
-        silkie
-      turkey
-      pheasant
-        golden pheasant
-        ring necked pheasant
-      peafowl;peacock;peahen
-      grouse
-        ptarmigan
-        capercaillie
-        sage grouse
-        black grouse
-      quail
-        bobwhite
-        california quail
-      partridge
-        chukar
-        francolin
-      guineafowl
-      curassow
-      guan
-      chachalaca
-      tinamou
-      megapode
-    ratite;flightless bird
-      ostrich
-      emu
-      cassowary
-      rhea
-      kiwi
-      moa
-      elephant bird
-    parrot
-      macaw
-        scarlet macaw
-        hyacinth macaw
-        blue and gold macaw
-      cockatoo
-        galah
-        cockatiel
-      parakeet
-        budgerigar;budgie
-        rosella
-        conure
-      lovebird
-      lorikeet
-        lory
-      african grey parrot
-      amazon parrot
-      kea
-      kaka
-      kakapo
-      parrotlet
-    pigeon family
-      pigeon;rock dove
-      dove
-        mourning dove
-        turtle dove
-        collared dove
-        fruit dove
-      dodo
-      solitaire
-    hummingbird
-      ruby throated hummingbird
-      bee hummingbird
-      sword billed hummingbird
-    woodpecker
-      flicker
-      sapsucker
-      pileated woodpecker
-      wryneck
-    kingfisher
-      kookaburra
-      pied kingfisher
-    toucan
-      toco toucan
-      aracari
-    hornbill
-      rhinoceros hornbill
-      ground hornbill
-    cuckoo
-      roadrunner
-      ani
-      koel
-    nightjar
-      whippoorwill
-      nighthawk
-      potoo
-      oilbird
-    swiftlet family
-    trogon
-      quetzal
-        resplendent quetzal
-    motmot
-    bee eater
-    roller
-    hoopoe
-    turaco
-    loon;diver
-    grebe
-    anhinga
-    hoatzin
-    kagu
-    seriema
-    sunbittern
-    mousebird
-  reptile
-    snake;serpent
-      viper
-        rattlesnake
-          diamondback rattlesnake
-          sidewinder
-          timber rattlesnake
-        adder
-          puff adder
-          death adder
-        copperhead
-        cottonmouth;water moccasin
-        bushmaster
-        fer de lance
-        gaboon viper
-        pit viper
-      cobra
-        king cobra
-        spitting cobra
-        egyptian cobra
-      mamba
-        black mamba
-        green mamba
-      krait
-      taipan
-      sea snake
-      coral snake
-      boa
-        boa constrictor
-        rainbow boa
-        rosy boa
-      anaconda
-        green anaconda
-      python
-        reticulated python
-        burmese python
-        ball python
-        rock python
-        carpet python
-      rat snake
-      corn snake
-      king snake
-      milk snake
-      garter snake
-      grass snake
-      hognose snake
-      water snake
-      racer
-      whipsnake
-      vine snake
-      flying snake
-      blind snake
-      egg eating snake
-    lizard
-      gecko
-        leopard gecko
-        tokay gecko
-        crested gecko
-        day gecko
-      iguana
-        green iguana
-        marine iguana
-        rhinoceros iguana
-      chameleon
-        veiled chameleon
-        panther chameleon
-        jackson chameleon
-      monitor lizard;monitor
-        komodo dragon
-        nile monitor
-        goanna
-        savannah monitor
-      agama
-        bearded dragon
-        water dragon
-        frilled lizard
-      skink
-        blue tongued skink
-        sand skink
-      anole
-        green anole
-      gila monster
-      beaded lizard
-      chuckwalla
-      horned lizard;horned toad
-      collared lizard
-      whiptail lizard
-      tegu
-      basilisk;jesus lizard
-      slowworm
-      glass lizard
-      legless lizard
-      worm lizard
-      night lizard
-      wall lizard
-      sand lizard
-      thorny devil
-    turtle
-      sea turtle
-        green turtle
-        leatherback turtle
-        hawksbill turtle
-        loggerhead turtle
-        olive ridley turtle
-        kemp ridley turtle
-      snapping turtle
-        alligator snapping turtle
-      box turtle
-      painted turtle
-      slider
-        red eared slider
-      cooter
-      mud turtle
-      musk turtle
-      softshell turtle
-      matamata
-      terrapin
-      tortoise
-        galapagos tortoise
-        desert tortoise
-        leopard tortoise
-        sulcata tortoise
-        aldabra tortoise
-        hermann tortoise
-    crocodilian
-      crocodile;croc
-        nile crocodile
-        saltwater crocodile
-        american crocodile
-        freshwater crocodile
-      alligator;gator
-        american alligator
-        chinese alligator
-      caiman
-        black caiman
-        spectacled caiman
-      gharial
-    tuatara
-    dinosaur
-      theropod
-        tyrannosaurus;tyrannosaurus rex;t rex
-        velociraptor
-        allosaurus
-        spinosaurus
-        giganotosaurus
-        carnotaurus
-        deinonychus
-        archaeopteryx
-      sauropod
-        brachiosaurus
-        diplodocus
-        apatosaurus;brontosaurus
-        argentinosaurus
-        brontomerus
-      ornithischian
-        triceratops
-        stegosaurus
-        ankylosaurus
-        iguanodon
-        parasaurolophus
-        hadrosaur
-        protoceratops
-      pterosaur
-        pterodactyl
-        pteranodon
-        quetzalcoatlus
-      plesiosaur
-      mosasaur
-      ichthyosaur
-  amphibian
-    frog
-      tree frog
-        red eyed tree frog
-        white tree frog
-      poison dart frog
-      bullfrog
-      glass frog
-      goliath frog
-      african clawed frog;xenopus
-      leopard frog
-      wood frog
-      horned frog
-      tomato frog
-      spadefoot
-      rain frog
-    toad
-      cane toad
-      common toad
-      fire bellied toad
-      midwife toad
-      surinam toad
-      natterjack
-    salamander
-      fire salamander
-      tiger salamander
-      spotted salamander
-      giant salamander
-      hellbender
-      mudpuppy
-      axolotl
-      olm
-    newt
-      great crested newt
-      eastern newt
-      alpine newt
-    caecilian
-  fish
-    shark
-      great white shark
-      tiger shark
-      bull shark
-      hammerhead shark
-      whale shark
-      basking shark
-      nurse shark
-      reef shark
-      blue shark
-      mako shark
-      thresher shark
-      goblin shark
-      frilled shark
-      lemon shark
-      sand shark
-      dogfish
-      megalodon
-      cookiecutter shark
-      greenland shark
-      wobbegong
-    ray
-      manta ray
-      stingray
-      eagle ray
-      electric ray;torpedo ray
-      skate
-      sawfish
-      guitarfish
-    bony fish
-      salmon
-        atlantic salmon
-        sockeye salmon
-        chinook salmon
-        coho salmon
-        pink salmon
-      trout
-        rainbow trout
-        brown trout
-        brook trout
-        lake trout
-        steelhead
-      char
-      grayling
-      whitefish
-      tuna
-        bluefin tuna
-        yellowfin tuna
-        skipjack tuna
-        albacore
-        bigeye tuna
-      mackerel
-      bonito
-      wahoo
-      swordfish
-      marlin
-        blue marlin
-        black marlin
-      sailfish
-      cod
-        atlantic cod
-        pacific cod
-        haddock
-        pollock
-        whiting
-        hake
-        burbot
-      herring
-        sardine
-        pilchard
-        anchovy
-        menhaden
-        shad
-        alewife
-        sprat
-      flatfish
-        flounder
-        halibut
-        plaice
-        sole
-        turbot
-        dab
-        brill
-        fluke
-      bass
-        sea bass
-        largemouth bass
-        smallmouth bass
-        striped bass
-        white bass
-      perch
-        yellow perch
-        walleye
-        zander
-        ruffe
-      sunfish family
-        bluegill
-        crappie
-        pumpkinseed
-        rock bass
-        warmouth
-      catfish
-        channel catfish
-        wels catfish
-        bullhead
-        corydoras
-        plecostomus
-        candiru
-      carp
-        koi
-        goldfish
-        grass carp
-        mirror carp
-        crucian carp
-      minnow
-        dace
-        chub
-        shiner
-        common roach
-        rudd
-      barb
-      tetra
-        neon tetra
-        cardinal tetra
-        piranha
-        pacu
-      cichlid
-        oscar
-        angelfish
-        discus
-        tilapia
-        peacock cichlid
-      gourami
-        betta;siamese fighting fish
-        paradise fish
-      livebearer
-        guppy
-        molly
-        platy
-        swordtail
-      loach
-      rasbora
-      danio
-        zebrafish
-      killifish
-      pupfish
-      medaka
-      eel
-        moray eel
-        conger eel
-        electric eel
-        freshwater eel
-        garden eel
-        wolf eel
-      pike
-        muskellunge
-        pickerel
-      gar
-        alligator gar
-      sturgeon
-        beluga sturgeon
-      paddlefish
-      bowfin
-      arapaima
-      arowana
-      lungfish
-      coelacanth
-      bichir
-      snapper
-        red snapper
-      grouper
-        goliath grouper
-      grunt
-      croaker
-      drum
-        red drum
-      snook
-      tarpon
-      bonefish
-      permit
-      pompano
-      jack
-        amberjack
-        yellowtail
-      cobia
-      mahi mahi;dorado
-      barracuda
-      mullet
-      milkfish
-      barramundi
-      snakehead
-      tilefish
-      wrasse
-        cleaner wrasse
-        napoleon wrasse
-      parrotfish
-      surgeonfish
-        tang
-        blue tang
-      butterflyfish
-      damselfish
-        clownfish;anemonefish
-      triggerfish
-      pufferfish;blowfish;fugu
-      porcupinefish
-      boxfish
-      filefish
-      sunfish;mola
-      lionfish
-      scorpionfish
-      stonefish
-      sculpin
-      goby
-        mudskipper
-      blenny
-      gunnel
-      wolffish
-      lumpfish
-      seahorse
-      pipefish
-      seadragon
-      anglerfish
-        monkfish
-        frogfish
-      batfish
-      flyingfish
-      needlefish
-      halfbeak
-      silverside
-      smelt
-      capelin
-      oarfish
-      opah
-      lancetfish
-      viperfish
-      lanternfish
-      blobfish
-      hatchetfish
-      remora
-      archerfish
-      stickleback
-      sweetfish
-      rockfish
-      sablefish
-      orange roughy
-      toadfish
-      stargazer
-      dragonet
-      mandarinfish
-      flashlight fish
-      hagfish
-      lamprey
-  invertebrate
-    insect
-      beetle
-        ladybug;ladybird
-        stag beetle
-        rhinoceros beetle
-        hercules beetle
-        dung beetle
-        scarab
-        weevil
-        firefly;lightning bug
-        glowworm
-        june bug
-        click beetle
-        tiger beetle
-        ground beetle
-        water beetle
-        diving beetle
-        whirligig beetle
-        bark beetle
-        colorado potato beetle
-        japanese beetle
-        cockchafer
-        blister beetle
-        carpet beetle
-        mealworm
-      butterfly
-        monarch butterfly;monarch
-        swallowtail
-        painted lady
-        red admiral
-        peacock butterfly
-        cabbage white
-        morpho
-        birdwing
-        fritillary
-        skipper
-        hairstreak
-        copper butterfly
-        blue butterfly
-        tortoiseshell butterfly
-        comma butterfly
-        brimstone
-        glasswing
-      moth
-        luna moth
-        atlas moth
-        hawk moth;sphinx moth
-        death head hawkmoth
-        silkworm moth;silkworm
-        gypsy moth
-        tiger moth
-        emperor moth
-        clothes moth
-        codling moth
-        hornworm
-        cutworm
-        inchworm
-        armyworm
-        webworm
-        cankerworm
-      bee
-        honeybee
-        bumblebee
-        carpenter bee
-        mason bee
-        leafcutter bee
-        sweat bee
-        mining bee
-        stingless bee
-        killer bee
-      wasp
-        hornet
-          european hornet
-          asian giant hornet
-        yellowjacket
-        paper wasp
-        mud dauber
-        gall wasp
-        cuckoo wasp
-        tarantula hawk
-        ichneumon wasp
-        sawfly
-      ant
-        fire ant
-        carpenter ant
-        army ant
-        leafcutter ant
-        bullet ant
-        harvester ant
-        honeypot ant
-        weaver ant
-        pharaoh ant
-        velvet ant
-        driver ant
-      fly
-        housefly
-        fruit fly
-        horsefly
-        blowfly
-        bluebottle
-        botfly
-        tsetse
-        hoverfly
-        crane fly
-        robber fly
-        black fly
-        deer fly
-        stable fly
-        flesh fly
-        sand fly
-      mosquito
-        anopheles
-        tiger mosquito
-      midge
-      gnat
-      dragonfly
-        darner
-        skimmer dragonfly
-        emperor dragonfly
-      damselfly
-      mayfly
-      stonefly
-      caddisfly
-      lacewing
-        antlion
-      dobsonfly
-      grasshopper
-        locust
-        katydid
-        cricket
-          field cricket
-          mole cricket
-          cave cricket
-        weta
-      mantis;praying mantis
-        orchid mantis
-      stick insect;walking stick
-      leaf insect
-      cockroach;roach
-        madagascar hissing cockroach
-        german cockroach
-        american cockroach
-      termite
-      earwig
-      true bug
-        stinkbug;shield bug
-        assassin bug
-        bedbug
-        water boatman;backswimmer
-        water strider
-        giant water bug
-        cicada
-        aphid;greenfly
-        leafhopper
-        treehopper
-        froghopper;spittlebug
-        planthopper
-        lanternfly
-        scale insect
-        mealybug
-        whitefly
-        boxelder bug
-      thrips
-      flea
-      louse;lice
-      silverfish
-      springtail
-      bristletail
-      booklouse
-      caterpillar
-      grub
-      maggot
-      larva
-      pupa
-      nymph
-    arachnid
-      spider
-        tarantula
-          goliath birdeater
-          curly hair tarantula
-        wolf spider
-        jumping spider
-        orb weaver
-          garden spider
-          golden orb weaver
-        black widow
-        brown recluse
-        huntsman spider
-        funnel web spider
-        trapdoor spider
-        crab spider
-        fishing spider
-        cellar spider
-        daddy longlegs
-        house spider
-        money spider
-        raft spider
-        spitting spider
-        goliath spider
-      scorpion
-        emperor scorpion
-        deathstalker
-        bark scorpion
-      pseudoscorpion
-      tick
-        deer tick
-        dog tick
-      mite
-        dust mite
-        chigger
-        varroa mite
-      harvestman
-      whip scorpion
-      camel spider;solifuge
-      horseshoe crab
-    crustacean
-      crab
-        blue crab
-        king crab
-        snow crab
-        spider crab
-        hermit crab
-        fiddler crab
-        coconut crab
-        ghost crab
-        shore crab
-        dungeness crab
-        stone crab
-        pea crab
-      lobster
-        american lobster
-        spiny lobster
-        slipper lobster
-      crayfish;crawdad
-      shrimp
-        brine shrimp
-        tiger shrimp
-        cleaner shrimp
-        pistol shrimp
-        fairy shrimp
-      prawn
-      mantis shrimp
-      krill
-      barnacle
-      copepod
-      amphipod
-        sandhopper
-      isopod
-        woodlouse;pillbug;sowbug
-        giant isopod
-      water flea;daphnia
-      triops
-    mollusc;mollusk
-      cephalopod
-        octopus
-          giant pacific octopus
-          blue ringed octopus
-          dumbo octopus
-          mimic octopus
-        squid
-          giant squid
-          colossal squid
-          humboldt squid
-          vampire squid
-        cuttlefish
-        nautilus
-        ammonite
-      snail
-        garden snail
-        sea snail
-        apple snail
-        cone snail
-        periwinkle
-        whelk
-        conch
-        limpet
-        abalone
-        moon snail
-      slug
-        banana slug
-        sea slug
-          nudibranch
-          sea hare
-      bivalve
-        clam
-          giant clam
-          quahog
-          razor clam
-          geoduck
-        mussel
-          zebra mussel
-        oyster
-          pearl oyster
-        scallop
-        cockle
-        shipworm
-      chiton
-      tusk shell
-    echinoderm
-      starfish;sea star
-        crown of thorns starfish
-        sunflower star
-      brittle star
-      sea urchin
-        pencil urchin
-      sand dollar
-      sea cucumber
-      feather star
-      sea lily
-    cnidarian
-      jellyfish
-        moon jellyfish
-        box jellyfish
-        lion mane jellyfish
-        sea nettle
-        irukandji
-      coral
-        brain coral
-        staghorn coral
-        soft coral
-        black coral
-      sea anemone
-      hydra
-      portuguese man o war
-      sea pen
-      siphonophore
-    worm
-      earthworm
-        nightcrawler
-      annelid
-        leech
-        lugworm
-        ragworm
-        bristleworm
-        tubeworm
-        bloodworm
-      flatworm
-        planarian
-        tapeworm
-        fluke worm
-      roundworm;nematode
-        hookworm
-        pinworm
-        heartworm
-        whipworm
-        eelworm
-      velvet worm
-      ribbon worm
-      peanut worm
-      acorn worm
-      horsehair worm
-    sponge
-      sea sponge
-      glass sponge
-      barrel sponge
-    tunicate
-      sea squirt
-      salp
-    bryozoan
-    tardigrade;water bear
-    rotifer
-    comb jelly;ctenophore
-    placozoan
-    trilobite
-    sea spider
-    lancelet
-    protozoan
-      amoeba
-      paramecium
-      plankton
-        zooplankton
-`;
 
 /* ============================================================
    TREE
    ============================================================ */
 const NODES=[], INDEX=new Map();
-(function buildTree(){
+const GOLD_PTS=20;
+let treeReady=false;
+function buildTree(text){
+  NODES.length=0; INDEX.clear();
   const stack=[];
-  for(const raw of TAXONOMY.split("\n")){
+  for(const raw of text.split("\n")){
     if(!raw.trim()) continue;
     const indent=(raw.match(/^\s*/)[0]).replace(/\t/g,"  ").length;
     const depth=Math.floor(indent/2)+1;
-    const names=raw.trim().split(";").map(s=>s.trim().toLowerCase()).filter(Boolean);
+    let body=raw.trim();
+    const gold=body.endsWith("*");
+    if(gold) body=body.slice(0,-1).trim();
+    const names=body.split(";").map(s=>s.trim().toLowerCase()).filter(Boolean);
     if(!names.length) continue;
     const parent=depth>1?(stack[depth-2]===undefined?-1:stack[depth-2]):-1;
     const id=NODES.length;
-    NODES.push({id,name:names[0],parent,depth,kids:[]});
+    NODES.push({id,name:names[0],parent,depth,kids:[],gold});
     if(parent>=0) NODES[parent].kids.push(id);
     stack[depth-1]=id; stack.length=depth;
     for(const a of names) if(!INDEX.has(a)) INDEX.set(a,id);
   }
-})();
+  treeReady=NODES.length>0;
+}
+function pointsFor(id){ return NODES[id].gold?GOLD_PTS:NODES[id].depth; }
+function isNiche(id){ return NODES[id].gold||NODES[id].depth>=6; }
 
 const IRREG={mice:"mouse",geese:"goose",lice:"louse",oxen:"ox",wolves:"wolf",calves:"calf",
   octopi:"octopus",octopuses:"octopus",larvae:"larva",pupae:"pupa",fishes:"fish",
@@ -2209,7 +423,8 @@ function rid(){ return Math.random().toString(36).slice(2,10); }
 function cleanName(s){ return String(s||"").replace(/[^\p{L}\p{N} _.'-]/gu,"").trim().slice(0,MAXN); }
 function now(){ return Date.now(); }
 function freshState(cfg){
-  return {v:1, ph:"lobby", host:me, t:now(), cfg:cfg||{turnMs:12000,hearts:3,ramp:true},
+  return {v:1, ph:"lobby", host:me, t:now(), solo:solo,
+          cfg:cfg||{turnMs:12000,hearts:3,ramp:true,totalMs:120000},
           ps:[], ti:0, deadline:0, now:now(), round:0, claims:{}, log:[], last:null, win:null, seq:0};
 }
 function view(){ return (amHost||solo)?S:seen; }
@@ -2251,8 +466,9 @@ function hostStart(){
   if(!roster.length) return;
   S.ph="play"; S.round=1; S.claims={}; S.log=[]; S.last=null; S.win=null; S.seq=0;
   S.ps=roster.map((p,i)=>({id:p.id,n:p.n,hp:S.cfg.hearts,alive:true,score:0,ans:0,gone:false,j:p.j||i}));
-  S.ti=0;
-  armTurn(2000);
+  S.ti=0; S.solo=solo;
+  if(solo){ S.tms=S.cfg.totalMs; S.deadline=now()+S.cfg.totalMs; pingTick(); }
+  else armTurn(2000);
   publish();
 }
 function turnMs(){
@@ -2305,7 +521,7 @@ function hostSubmit(fromId, text){
     S.last={txt:raw, by:fromId, ok:false, why:v.why, node, other:v.other, k:++S.seq};
     return publish();
   }
-  const pts=NODES[node].depth;
+  const pts=pointsFor(node);
   let stole=0, stoleFrom=null, overNode=null;
   for(const c of v.over){
     const owner=S.claims[c];
@@ -2319,8 +535,12 @@ function hostSubmit(fromId, text){
   const p=P(S,fromId);
   if(p){ p.score+=pts; p.ans++; }
   S.log.push({node, by:fromId, pts, over:overNode});
-  S.last={txt:raw, by:fromId, ok:true, node, pts, over:overNode, stole, stoleFrom, k:++S.seq};
-  if(solo && S.ps.length===1){ /* solo: keep going */ }
+  S.last={txt:raw, by:fromId, ok:true, node, pts, over:overNode, stole, stoleFrom,
+          gold:!!NODES[node].gold, k:++S.seq};
+  if(S.solo){
+    if(isNiche(node)){ S.deadline+=3000; S.last.bonus=3; }   // niche names buy time
+    return publish();                                        // no turns in solo
+  }
   hostAdvance();
   publish();
 }
@@ -2462,6 +682,62 @@ function toast(msg){
   const d=document.createElement("div"); d.className="toast"; d.textContent=msg;
   document.body.appendChild(d); setTimeout(()=>d.remove(),2600);
 }
+/* ---- a duck waddling about ---- */
+let duckEl=null,duckTimer=null,duckX=60;
+function duckOn(){
+  if(!duckEl){
+    duckEl=document.createElement("div"); duckEl.id="duck";
+    duckEl.appendChild(document.createElement("i"));
+    document.body.appendChild(duckEl);
+  }
+  duckEl.style.display="block";
+  if(duckTimer) return;
+  duckWalk(); duckTimer=setInterval(duckWalk,2600);
+}
+function duckOff(){ clearInterval(duckTimer); duckTimer=null; if(duckEl) duckEl.style.display="none"; }
+function duckWalk(){
+  const nx=20+Math.random()*Math.max(1,innerWidth-90);
+  const ny=90+Math.random()*Math.max(1,innerHeight-190);
+  const face=nx>duckX?-1:1;                       // the drawing faces left
+  duckX=nx;
+  duckEl.style.transform="translate("+nx+"px,"+ny+"px) scaleX("+face+")";
+}
+
+/* ---- the colour creeps in past 100 points ---- */
+let heatEl=null;
+function paintHeat(st){
+  if(!heatEl){ heatEl=document.createElement("div"); heatEl.id="heat"; document.body.appendChild(heatEl); }
+  let o=0;
+  if(st&&st.ph==="play"&&st.ps.length){
+    const top=Math.max.apply(null,st.ps.map(p=>p.score||0));
+    o=Math.min(.6,Math.max(0,(top-100)/260));     // nothing until 100, full at ~256
+  }
+  heatEl.style.opacity=o.toFixed(3);
+}
+
+/* ---- legendary animals set the sky off ---- */
+function fireworks(label){
+  const wrap=document.createElement("div"); wrap.id="fw"; document.body.appendChild(wrap);
+  const cols=["#ff5d8f","#ffd166","#8ecae6","#90be6d","#b185db","#ff9f1c","#fff"];
+  for(let b=0;b<5;b++){
+    const cx=12+Math.random()*74, cy=14+Math.random()*46;
+    setTimeout(()=>{
+      for(let i=0;i<28;i++){
+        const sp=document.createElement("div"); sp.className="spark";
+        const a=Math.random()*Math.PI*2, d=55+Math.random()*165;
+        sp.style.left=cx+"vw"; sp.style.top=cy+"vh";
+        sp.style.background=cols[(Math.random()*cols.length)|0];
+        sp.style.setProperty("--dx",(Math.cos(a)*d).toFixed(1)+"px");
+        sp.style.setProperty("--dy",(Math.sin(a)*d).toFixed(1)+"px");
+        wrap.appendChild(sp);
+      }
+    },b*190);
+  }
+  const t=document.createElement("div"); t.className="goldline"; t.textContent=label;
+  document.body.appendChild(t);
+  setTimeout(()=>{ wrap.remove(); t.remove(); },2700);
+}
+
 function paintConn(){
   const ok=!!client&&client.connected;
   EL.dot.className="dot "+(solo?"ok":(ok?"ok":"off"));
@@ -2472,18 +748,22 @@ function paintConn(){
 }
 
 /* ---- settings ---- */
-const OPTS=[
+const OPTS_TURN=[
   {k:"turnMs", t:"Seconds per turn", vals:[["8s",8000],["12s",12000],["16s",16000],["25s",25000]]},
   {k:"hearts", t:"Hearts",          vals:[["1",1],["2",2],["3",3],["5",5]]},
   {k:"ramp",   t:"Sudden death",    vals:[["Off",false],["On",true]]}
 ];
+const OPTS_SOLO=[
+  {k:"totalMs", t:"Total time", vals:[["1 min",60000],["2 min",120000],["3 min",180000],["5 min",300000]]}
+];
+function OPTS(){ return solo?OPTS_SOLO:OPTS_TURN; }
 let optBtns=null;
 function renderOpts(){
   const st=view(); if(!st) return;
   const host=amHost||solo;
   if(!optBtns){                              // build once; never rebuild under the cursor
     optBtns=[];
-    for(const o of OPTS){
+    for(const o of OPTS()){
       const row=document.createElement("div"); row.className="opt";
       const l=document.createElement("div"); l.className="ot"; l.textContent=o.t;
       const seg=document.createElement("div"); seg.className="seg";
@@ -2534,7 +814,8 @@ function renderBoard(target){
   for(const e of items){
     const live=st.claims[e.node]!==undefined;
     const row=document.createElement("div");
-    row.className="claim"+(e.by===me?" mine":"")+(live?"":" gone");
+    row.className="claim"+(e.by===me?" mine":"")+(live?"":" gone")
+      +(NODES[e.node].gold?" gold":"");
     const pts=document.createElement("span"); pts.className="pts"; pts.textContent=(live?"+":"")+e.pts;
     const nm=document.createElement("span"); nm.className="nm"; nm.textContent=NODES[e.node].name;
     const pa=document.createElement("span"); pa.className="path"; pa.textContent=pathText(e.node);
@@ -2559,10 +840,12 @@ function renderVerdict(){
   const mine=L.by===me;
   const line=document.createElement("div");
   if(L.ok){
-    v.classList.add("v-ok");
+    v.classList.add(L.gold?"v-gold":"v-ok");
     const a=document.createElement("b"); a.textContent=NODES[L.node].name;
-    line.append(a, document.createTextNode("  +"+L.pts+" to "+nm));
+    line.append(a, document.createTextNode("  +"+L.pts+" to "+nm
+      +(L.bonus?"   +"+L.bonus+"s":"")+(L.gold?"   LEGENDARY":"")));
     v.appendChild(line);
+    if(L.gold&&L.k!==lastGold){ lastGold=L.k; fireworks(NODES[L.node].name+"  +"+L.pts); }
     if(L.over!==null&&L.over!==undefined){
       const o=document.createElement("div"); o.className="xs";
       const victim=P(st,L.stoleFrom);
@@ -2586,10 +869,19 @@ function renderVerdict(){
     }
   }
 }
-let lastShake=-1;
+let lastShake=-1, lastGold=-1;
 
 /* ---- turn + clock ---- */
-function myTurn(){ const st=view(); return !!(st&&st.ph==="play"&&st.ps[st.ti]&&st.ps[st.ti].id===me); }
+function myTurn(){
+  const st=view();
+  if(!st||st.ph!=="play") return false;
+  if(st.solo) return true;                       // solo: always your go
+  return !!(st.ps[st.ti]&&st.ps[st.ti].id===me);
+}
+function mmss(ms){
+  const t=Math.max(0,Math.ceil(ms/1000));
+  return Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+}
 function paintGhost(){
   const st=view();
   if(!st||st.ph!=="play"||myTurn()){ EL.ghost.textContent=""; return; }
@@ -2600,10 +892,16 @@ function renderTurn(){
   const st=view(); if(!st) return;
   const cur=st.ps[st.ti];
   const mine=myTurn();
-  EL["turn-name"].textContent=cur?(mine?"Your turn":cur.n+"’s turn"):"—";
   const n=Object.keys(st.claims).length;
-  EL["turn-sub"].textContent="Round "+st.round+" · "+n+" animal"+(n===1?"":"s")+" standing"
-    +(cur?" · "+"♥".repeat(Math.max(0,cur.hp)):"");
+  if(st.solo){
+    EL["turn-name"].textContent="Keep going";
+    EL["turn-sub"].textContent=n+" standing · "+(st.ps[0]?st.ps[0].score:0)
+      +" points · niche names buy +3s";
+  }else{
+    EL["turn-name"].textContent=cur?(mine?"Your turn":cur.n+"’s turn"):"—";
+    EL["turn-sub"].textContent="Round "+st.round+" · "+n+" animal"+(n===1?"":"s")+" standing"
+      +(cur?" · "+"♥".repeat(Math.max(0,cur.hp)):"");
+  }
   EL.answer.disabled=!mine; EL["b-send"].disabled=!mine;
   EL.answer.placeholder=mine?"Name an animal…":"Waiting…";
   if(mine&&document.activeElement!==EL.answer) EL.answer.focus();
@@ -2619,11 +917,11 @@ function tick(){
   const dl=(st.deadline||0)+((amHost||solo)?0:skew);
   const left=Math.max(0,dl-now());
   const secs=Math.ceil(left/1000);
-  EL.clock.textContent=String(secs);
-  EL.clock.classList.toggle("low",secs<=3);
+  EL.clock.textContent=st.solo?mmss(left):String(secs);
+  EL.clock.classList.toggle("low",secs<=(st.solo?10:3));
   const total=Math.max(1,st.tms||st.cfg.turnMs);
   EL.tbar.style.transform="scaleX("+Math.max(0,Math.min(1,left/total))+")";
-  if((amHost||solo)&&left<=0){ hostTimeout(); }
+  if(amHost||solo){ if(left<=0){ if(st.solo) hostEnd(null); else hostTimeout(); } }
 }
 
 /* ---- phases ---- */
@@ -2636,16 +934,17 @@ function render(){
   EL["t-role"].textContent=solo?"solo":(host?"you host":"");
   show(EL["b-start"],host); show(EL["lobby-wait"],!host);
   show(EL["b-again"],host); show(EL["over-wait"],!host);
-  renderOpts(); renderPlayers();
-  if(st.ph==="play"){ renderTurn(); renderBoard(EL.board); renderVerdict(); }
+  renderOpts(); renderPlayers(); paintHeat(st);
+  if(st.ph==="play"){ renderTurn(); renderBoard(EL.board); renderVerdict(); duckOn(); }
+  else duckOff();
   if(st.ph==="over"){ renderOver(); renderBoard(EL.board2); }
 }
 function renderOver(){
   const st=view(); if(!st) return;
   const w=P(st,st.win);
-  const solo1=st.ps.length===1;
+  const solo1=st.solo||st.ps.length===1;
   const top=[...st.ps].sort((a,b)=>b.score-a.score)[0];
-  if(solo1){ EL.win.textContent="Out of hearts."; }
+  if(solo1){ EL.win.textContent="Time."; }
   else EL.win.textContent=w?(w.id===me?"You win 🏆":w.n+" wins 🏆"):"Everybody's out.";
   EL["win-sub"].textContent=top?("Highest score: "+top.n+" with "+top.score+" points."):"";
   EL.stats.innerHTML="";
@@ -2796,6 +1095,7 @@ function back(){
   CHAT.length=0; paintChat();
   try{ location.hash=""; }catch(e){}
   show(EL["v-table"],false); show(EL["v-home"],true);
+  duckOff(); paintHeat(null);
 }
 EL["b-leave"].onclick=back;
 /* following an invite link to a different room while already in one */
@@ -2811,7 +1111,26 @@ function syncCodeFromHash(){
   if(h.length===4 && EL.code.value!==h) EL.code.value=h;
   return h;
 }
+let treeFailed=false;
+function gateHome(){
+  const ok=treeReady;
+  ["b-host","b-join","b-solo"].forEach(k=>{ EL[k].disabled=!ok; });
+  if(!ok&&treeFailed){
+    EL["home-msg"].style.color="var(--bad)";
+    homeErr("Couldn't load the animal list. Reload the page.");
+  }
+}
+async function loadTree(){
+  try{
+    const r=await fetch("/asset/animals.txt");
+    if(!r.ok) throw new Error(String(r.status));
+    buildTree(await r.text());
+  }catch(e){ treeFailed=true; }
+  gateHome();
+}
+
 (function boot(){
+  gateHome(); loadTree();
   try{ const n=localStorage.getItem("as_name"); if(n) EL.nick.value=n; }catch(e){}
   const h=syncCodeFromHash();
   if(h.length===4){

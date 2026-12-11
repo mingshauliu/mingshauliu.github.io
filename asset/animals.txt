@@ -1,0 +1,3925 @@
+animal
+  mammal
+    carnivore;carnivoran
+      cat family;felid;felidae
+        big cat
+          lion
+            african lion
+            asiatic lion
+            barbary lion
+          tiger
+            bengal tiger
+            siberian tiger;amur tiger
+            sumatran tiger
+            white tiger
+            saber toothed tiger;sabre toothed tiger;smilodon
+          leopard
+            snow leopard
+            clouded leopard
+            amur leopard
+            black panther;panther
+          jaguar
+          cougar;mountain lion;puma
+          cheetah
+          liger
+        small cat
+          cat;domestic cat;housecat;kitten
+            siamese
+            persian cat
+            maine coon
+            sphynx
+            ragdoll
+            bengal cat
+            manx
+            scottish fold
+            munchkin
+            tabby
+            calico cat
+            tortoiseshell cat
+            norwegian forest cat
+            russian blue
+            burmese
+            abyssinian
+            savannah cat
+            ocicat
+            birman
+            balinese cat
+            devon rex
+            cornish rex
+            british shorthair
+            american shorthair
+            exotic shorthair
+            turkish angora
+            turkish van
+            somali cat
+            oriental shorthair
+            himalayan cat
+            chartreux
+            bombay cat
+            korat
+            singapura
+            nebelung
+            lykoi
+          wildcat
+          lynx
+            bobcat
+            iberian lynx
+            canada lynx
+          caracal
+          ocelot
+          serval
+          margay
+          jaguarundi
+          sand cat
+          pallas cat;manul
+          fishing cat
+          jungle cat
+          kodkod
+          marbled cat
+          black footed cat
+          rusty spotted cat
+          leopard cat
+          asian golden cat
+          african golden cat
+          bay cat
+          andean cat
+          geoffroy cat
+          oncilla
+          pampas cat
+          chinese mountain cat
+          sand dune cat
+      dog family;canid;canine;canidae
+        wolf
+          gray wolf;grey wolf
+          arctic wolf
+          timber wolf
+          red wolf
+          dire wolf
+          ethiopian wolf
+        dog;domestic dog;puppy;hound
+          labrador;labrador retriever
+          golden retriever
+          retriever
+          poodle
+          german shepherd
+          husky;siberian husky
+          malamute
+          beagle
+          dachshund;sausage dog
+          chihuahua
+          pug
+          corgi
+          bulldog
+          french bulldog
+          greyhound
+          whippet
+          dalmatian
+          rottweiler
+          doberman
+          boxer dog
+          terrier
+          jack russell
+          pit bull
+          spaniel
+          cocker spaniel
+          collie
+          border collie
+          mastiff
+          great dane
+          saint bernard
+          samoyed
+          akita
+          shiba inu
+          chow chow
+          pomeranian
+          schnauzer
+          basset hound
+          bloodhound
+          dachsbracke
+          shih tzu
+          maltese
+          papillon
+          vizsla
+          weimaraner
+          newfoundland
+          bernese mountain dog
+          australian shepherd
+          shar pei
+          basenji
+          xoloitzcuintli
+          alaskan malamute
+          border terrier
+          bull terrier
+          staffordshire terrier
+          airedale
+          west highland terrier
+          scottish terrier
+          yorkshire terrier
+          fox terrier
+          irish setter
+          english setter
+          pointer
+          springer spaniel
+          brittany spaniel
+          flat coated retriever
+          chesapeake bay retriever
+          belgian malinois
+          anatolian shepherd
+          great pyrenees
+          leonberger
+          kuvasz
+          komondor
+          puli
+          briard
+          bouvier
+          schipperke
+          keeshond
+          elkhound
+          lhasa apso
+          pekingese
+          japanese chin
+          havanese
+          bichon frise
+          coton de tulear
+          affenpinscher
+          miniature pinscher
+          italian greyhound
+          afghan hound
+          saluki
+          borzoi
+          irish wolfhound
+          scottish deerhound
+          rhodesian ridgeback
+          plott hound
+          coonhound
+          foxhound
+          harrier dog
+          dalmatian coach dog
+          cane corso
+          dogo argentino
+          presa canario
+          tosa inu
+          kangal
+          tibetan mastiff
+          caucasian shepherd
+          american eskimo dog
+          finnish spitz
+          norwegian buhund
+          shikoku
+          kai ken
+          hokkaido
+          jindo
+          canaan dog
+          podengo
+          pharaoh hound
+          ibizan hound
+          mudi
+          lagotto
+          wirehaired pointing griffon
+        fox
+          red fox
+          arctic fox
+          fennec fox
+          gray fox;grey fox
+          kit fox
+          swift fox
+          bat eared fox
+        coyote
+        jackal
+          golden jackal
+          black backed jackal
+        dingo
+        african wild dog;painted dog
+        dhole
+        maned wolf
+        raccoon dog;tanuki
+        bush dog
+        culpeo
+      bear family;ursid;ursidae
+        bear
+          polar bear
+          grizzly bear
+          brown bear
+          black bear
+          kodiak bear
+          sun bear
+          sloth bear
+          spectacled bear
+          cave bear
+        panda;giant panda
+      weasel family;mustelid;mustelidae
+        weasel
+        stoat;ermine
+        ferret
+        polecat
+        mink
+        marten
+        pine marten
+        fisher
+        sable
+        wolverine
+        badger
+          honey badger;ratel
+          american badger
+          european badger
+        otter
+          sea otter
+          river otter
+          giant otter
+        grison
+        tayra
+        least weasel
+        long tailed weasel
+        black footed ferret
+        steppe polecat
+        marbled polecat
+        european mink
+        american mink
+        yellow throated marten
+        beech marten
+        japanese marten
+        zorilla;striped polecat
+        patagonian weasel
+        hog badger
+        ferret badger
+        stink badger asian
+        clawless otter
+        spotted necked otter
+        smooth coated otter
+        hairy nosed otter
+        marine otter
+      skunk family
+        skunk
+        stink badger
+      raccoon family;procyonid
+        raccoon
+        coati
+        kinkajou
+        olingo
+        ringtail
+      mongoose family
+        mongoose
+        meerkat;suricate
+        civet
+        genet
+        binturong
+        fossa
+        linsang
+      hyena family
+        hyena;hyaena
+          spotted hyena
+          striped hyena
+          brown hyena
+        aardwolf
+      pinniped;seal family
+        seal
+          harp seal
+          elephant seal
+          leopard seal
+          monk seal
+          harbor seal;harbour seal
+          ringed seal
+          fur seal
+          hooded seal
+          weddell seal
+          crabeater seal
+          bearded seal
+          grey seal
+          spotted seal
+          ribbon seal
+          caspian seal
+          baikal seal
+          ross seal
+          hawaiian monk seal
+          mediterranean monk seal
+          northern fur seal
+          antarctic fur seal
+        sea lion
+          california sea lion
+          steller sea lion
+        walrus
+      red panda
+    primate
+      ape;great ape
+        gorilla
+          mountain gorilla
+          western lowland gorilla
+        chimpanzee;chimp
+        bonobo
+        orangutan
+          bornean orangutan
+          sumatran orangutan
+        human;person
+        gibbon
+          siamang
+          lar gibbon
+      monkey
+        old world monkey
+          baboon
+            hamadryas baboon
+            chacma baboon
+            olive baboon
+          macaque
+            rhesus macaque
+            japanese macaque;snow monkey
+            barbary macaque
+            crab eating macaque
+          mandrill
+          drill
+          langur
+          colobus
+          proboscis monkey
+          vervet
+          gelada
+          guenon
+          mangabey
+          snub nosed monkey
+          patas monkey
+        new world monkey
+          capuchin
+          spider monkey
+          howler monkey
+          squirrel monkey
+          marmoset
+            pygmy marmoset
+          tamarin
+            golden lion tamarin
+            emperor tamarin
+          uakari
+          titi
+          saki
+          night monkey;owl monkey
+          woolly monkey
+      lemur
+        ring tailed lemur
+        indri
+        sifaka
+        aye aye
+        mouse lemur
+        ruffed lemur
+      loris
+        slow loris
+        slender loris
+      galago;bushbaby;bush baby
+      tarsier
+      potto
+      olive colobus
+      red colobus
+      black and white colobus
+      dusky langur
+      golden langur
+      hanuman langur
+      douc
+      tonkin snub nosed monkey
+      golden snub nosed monkey
+      pig tailed macaque
+      stump tailed macaque
+      bonnet macaque
+      toque macaque
+      lion tailed macaque
+      tibetan macaque
+      sooty mangabey
+      crested mangabey
+      talapoin
+      de brazza monkey
+      diana monkey
+      mona monkey
+      blue monkey
+      red tailed monkey
+      owl faced monkey
+      allen swamp monkey
+      muriqui
+      woolly spider monkey
+      goeldi monkey
+      pygmy tamarin
+      cotton top tamarin
+      golden headed tamarin
+      white faced capuchin
+      tufted capuchin
+      black howler
+      red howler
+      mantled howler
+      brown lemur
+      black lemur
+      red ruffed lemur
+      black and white ruffed lemur
+      crowned lemur
+      bamboo lemur
+      sportive lemur
+      dwarf lemur
+      fat tailed dwarf lemur
+      avahi
+      greater bamboo lemur
+      pygmy slow loris
+      red slender loris
+      needle clawed bushbaby
+      dwarf galago
+      philippine tarsier
+      spectral tarsier
+      western tarsier
+      angwantibo
+    rodent
+      squirrel
+        gray squirrel;grey squirrel
+        red squirrel
+        flying squirrel
+        ground squirrel
+        fox squirrel
+      chipmunk
+      marmot
+        groundhog;woodchuck
+        alpine marmot
+      prairie dog
+      beaver
+      rat
+        brown rat
+        black rat
+        kangaroo rat
+        naked mole rat
+        pack rat
+        bamboo rat
+      mouse
+        house mouse
+        field mouse
+        deer mouse
+        harvest mouse
+        spiny mouse
+      dormouse
+      jerboa
+      hamster
+        syrian hamster
+        dwarf hamster
+      gerbil
+      jird
+      lemming
+      vole
+      muskrat
+      porcupine
+        crested porcupine
+        north american porcupine
+      capybara
+      guinea pig;cavy
+      chinchilla
+      agouti
+      paca
+      coypu;nutria
+      degu
+      mara
+      viscacha
+      gopher
+      springhare
+      cane rat
+      hutia
+      tuco tuco
+      pacarana
+      chinchilla rat
+      spiny rat
+      rock rat
+      mole rat
+      blind mole rat
+      zokor
+      pocket gopher
+      pocket mouse
+      kangaroo mouse
+      grasshopper mouse
+      cotton rat
+      wood rat
+      rice rat
+      marsh rice rat
+      water vole
+      bank vole
+      meadow vole
+      pine vole
+      collared lemming
+      bog lemming
+      steppe lemming
+      hamster rat
+      african dormouse
+      hazel dormouse
+      edible dormouse
+      garden dormouse
+      birch mouse
+      jumping mouse
+      scaly tailed squirrel
+      anomalure
+      flying squirrel giant
+      antelope squirrel
+      rock squirrel
+      douglas squirrel
+      abert squirrel
+      tassel eared squirrel
+      palm squirrel
+      tree squirrel
+      sun squirrel
+      chickaree
+      woodrat
+      gundi
+      dassie rat
+    lagomorph
+      rabbit;bunny
+        cottontail
+        european rabbit
+        jackrabbit
+        angora rabbit
+        lop rabbit
+      hare
+        snowshoe hare
+        arctic hare
+        brown hare
+      pika
+    ungulate;hoofed mammal
+      horse family;equid;equine
+        horse;mare;stallion;foal
+          mustang
+          clydesdale
+          appaloosa
+          shetland pony
+          arabian horse
+          percheron
+          thoroughbred
+          palomino
+          friesian
+          shire horse
+        pony
+        zebra
+          plains zebra
+          grevys zebra
+          mountain zebra
+        donkey;ass;burro
+        mule
+        onager
+        kiang
+        quagga
+      cattle family;bovid;bovine
+        cattle;cow;bull;ox;calf;heifer;steer
+          zebu
+          highland cattle
+          holstein
+          angus
+          hereford
+          jersey cow
+          longhorn
+        buffalo
+          water buffalo
+          cape buffalo;african buffalo
+        bison
+          american bison
+          european bison;wisent
+        yak
+        banteng
+        gaur
+        anoa
+        musk ox;muskox
+        takin
+        antelope
+          impala
+          gazelle
+            thomsons gazelle
+            dama gazelle
+            dorcas gazelle
+          springbok
+          gerenuk
+          oryx
+            arabian oryx
+            scimitar oryx
+            gemsbok
+          addax
+          kudu
+          eland
+          nyala
+          bongo
+          sitatunga
+          waterbuck
+          lechwe
+          reedbuck
+          kob
+          topi
+          hartebeest
+          wildebeest;gnu
+          blesbok
+          bontebok
+          blackbuck
+          saiga
+          dik dik
+          duiker
+          klipspringer
+          oribi
+          steenbok
+          suni
+          pronghorn
+          roan antelope
+          sable antelope
+          roan
+          sable antelope dark
+          grey rhebok
+          beira
+          dibatag
+          hirola
+          mountain nyala
+          lesser kudu
+          puku
+          tsessebe
+          bohor reedbuck
+          mountain reedbuck
+          grey duiker
+          yellow backed duiker
+          zebra duiker
+          bay duiker
+          blue duiker
+          royal antelope
+          pygmy antelope
+          four horned antelope;chousingha
+          nilgai bull
+          goitered gazelle
+          mongolian gazelle
+          tibetan gazelle
+          grant gazelle
+          soemmerring gazelle
+          speke gazelle
+          edmi
+          chinkara
+        goat;kid
+          mountain goat
+          angora goat
+          pygmy goat
+          boer goat
+          ibex
+          markhor
+          tahr
+          chamois
+          goral
+          serow
+        sheep;ewe;ram;lamb
+          bighorn sheep
+          dall sheep
+          argali
+          mouflon
+          urial
+          merino
+          barbary sheep;aoudad
+      deer family;cervid
+        deer;doe;fawn
+          red deer
+          white tailed deer
+          mule deer
+          fallow deer
+          roe deer
+          sika deer
+          axis deer;chital
+          sambar
+          muntjac
+          pudu
+          brocket
+        elk;wapiti
+        moose
+        reindeer;caribou
+        water deer
+        musk deer
+        chevrotain;mouse deer
+      camel family;camelid
+        camel
+          dromedary
+          bactrian camel
+        llama
+        alpaca
+        guanaco
+        vicuna
+      pig family;suid
+        pig;hog;swine;sow;boar;piglet
+          wild boar
+          warthog
+          babirusa
+          pot bellied pig
+          bushpig
+        peccary;javelina
+      hippopotamus;hippo
+        pygmy hippopotamus
+      giraffe family
+        giraffe
+          masai giraffe
+          reticulated giraffe
+        okapi
+      rhinoceros;rhino
+        white rhinoceros
+        black rhinoceros
+        indian rhinoceros
+        javan rhinoceros
+        sumatran rhinoceros
+        woolly rhinoceros
+      tapir
+        malayan tapir
+        brazilian tapir
+      elephant
+        african elephant
+        asian elephant
+        forest elephant
+        woolly mammoth;mammoth
+        mastodon
+      hyrax;dassie
+        rock hyrax
+    cetacean
+      whale
+        baleen whale
+          blue whale
+          humpback whale
+          gray whale;grey whale
+          right whale
+          fin whale
+          bowhead whale
+          minke whale
+          sei whale
+          bryde whale
+        toothed whale
+          sperm whale;cachalot
+          beluga;beluga whale
+          narwhal
+          pilot whale
+          killer whale;orca
+          false killer whale
+          beaked whale
+        pygmy right whale
+        omura whale
+        rice whale
+        dwarf sperm whale
+        pygmy sperm whale
+        cuvier beaked whale
+        baird beaked whale
+        sowerby beaked whale
+        blainville beaked whale
+        northern bottlenose whale
+        melon headed whale
+        pygmy killer whale
+      dolphin
+        bottlenose dolphin
+        spinner dolphin
+        common dolphin
+        river dolphin
+        pink river dolphin;amazon river dolphin
+        dusky dolphin
+      porpoise
+        vaquita
+        harbor porpoise
+      sirenian;sea cow
+        manatee
+        dugong
+    bat
+      fruit bat
+        flying fox
+      vampire bat
+      horseshoe bat
+      little brown bat
+      free tailed bat
+      pipistrelle
+      ghost bat
+      leaf nosed bat
+      spear nosed bat
+      false vampire bat
+      sheath tailed bat
+      bulldog bat
+      fisherman bat
+      disk winged bat
+      funnel eared bat
+      long eared bat
+      brown long eared bat
+      noctule
+      serotine
+      barbastelle
+      mouse eared bat
+      whiskered bat
+      daubenton bat
+      natterer bat
+      bent winged bat
+      tube nosed bat
+      hammer headed bat
+      epauletted fruit bat
+      rousette
+      straw coloured fruit bat
+      hoary bat
+      red bat
+      silver haired bat
+      evening bat
+      mexican free tailed bat
+    marsupial
+      kangaroo
+        red kangaroo
+        gray kangaroo
+        tree kangaroo
+      wallaby
+      wallaroo
+      pademelon
+      quokka
+      koala
+      wombat
+      possum
+        brushtail possum
+        ringtail possum
+      opossum
+      sugar glider
+      bandicoot
+      bilby
+      numbat
+      quoll
+      tasmanian devil
+      thylacine;tasmanian tiger
+      dunnart
+      bettong
+      potoroo
+      cuscus
+      monito del monte
+      shrew opossum
+      water opossum;yapok
+      mouse opossum
+      woolly opossum
+      short tailed opossum
+      antechinus
+      phascogale
+      kowari
+      mulgara
+      planigale
+      marsupial mole
+      honey possum
+      feathertail glider
+      squirrel glider
+      yellow bellied glider
+      greater glider
+      leadbeater possum
+      mountain pygmy possum
+      rock wallaby
+      swamp wallaby
+      hare wallaby
+      nailtail wallaby
+      dorcopsis
+      musky rat kangaroo
+      boodie
+      woylie
+      bilby greater
+    monotreme
+      platypus
+      echidna
+    insectivore
+      mole
+        star nosed mole
+        european mole
+      shrew
+        elephant shrew
+        water shrew
+      hedgehog
+      solenodon
+      tenrec
+      moonrat
+    xenarthran
+      armadillo
+        nine banded armadillo
+        giant armadillo
+        pink fairy armadillo
+        glyptodon
+      sloth
+        three toed sloth
+        two toed sloth
+        ground sloth
+      anteater
+        giant anteater
+        tamandua
+        silky anteater
+    pangolin
+    aardvark
+    colugo
+    treeshrew
+  bird
+    raptor;bird of prey
+      eagle
+        bald eagle
+        golden eagle
+        harpy eagle
+        sea eagle
+        martial eagle
+        philippine eagle
+      hawk
+        red tailed hawk
+        sparrowhawk
+        goshawk
+        harrier
+        cooper hawk
+      falcon
+        peregrine falcon
+        kestrel
+        merlin
+        gyrfalcon
+        hobby
+        caracara
+      kite
+      buzzard
+      osprey
+      vulture
+        turkey vulture
+        condor
+          andean condor
+          california condor
+        lammergeier
+        griffon vulture
+      secretarybird
+      owl
+        barn owl
+        snowy owl
+        great horned owl
+        barred owl
+        tawny owl
+        screech owl
+        burrowing owl
+        elf owl
+        eagle owl
+        little owl
+        owlet
+      steppe eagle
+      imperial eagle
+      spotted eagle
+      booted eagle
+      tawny eagle
+      wedge tailed eagle
+      white tailed eagle
+      steller sea eagle
+      african fish eagle
+      crowned eagle
+      serpent eagle
+      snake eagle
+      bateleur
+      short toed eagle
+      honey buzzard
+      black kite
+      red kite
+      brahminy kite
+      swallow tailed kite
+      mississippi kite
+      snail kite
+      marsh harrier
+      hen harrier
+      montagu harrier
+      northern harrier
+      sharp shinned hawk
+      broad winged hawk
+      swainson hawk
+      ferruginous hawk
+      rough legged hawk
+      harris hawk
+      common buzzard
+      rough legged buzzard
+      zone tailed hawk
+      grey hawk
+      lanner falcon
+      saker falcon
+      prairie falcon
+      aplomado falcon
+      eleonora falcon
+      red footed falcon
+      amur falcon
+      american kestrel
+      lesser kestrel
+      pygmy falcon
+      black vulture
+      king vulture
+      egyptian vulture
+      hooded vulture
+      white backed vulture
+      rueppell vulture
+      cinereous vulture
+      cape vulture
+      long eared owl
+      short eared owl
+      great grey owl
+      ural owl
+      spotted owl
+      boreal owl
+      saw whet owl
+      pygmy owl
+      scops owl
+      fish owl
+      hawk owl
+      tawny fish owl
+      sooty owl
+      masked owl
+      powerful owl
+      morepork
+    songbird;passerine
+      sparrow
+        house sparrow
+        tree sparrow
+        song sparrow
+      finch
+        goldfinch
+        greenfinch
+        bullfinch
+        chaffinch
+        hawfinch
+        zebra finch
+        house finch
+        crossbill
+        canary
+        linnet
+        redpoll
+        siskin
+        brambling
+      robin
+        american robin
+        european robin
+      thrush
+        song thrush
+        blackbird
+        fieldfare
+        redwing
+        nightingale
+        bluebird
+        wheatear
+        stonechat
+      warbler
+        blackcap
+        chiffchaff
+        whitethroat
+        yellowthroat
+        ovenbird
+      wren
+      tit;titmouse
+        blue tit
+        great tit
+        chickadee
+        bushtit
+      nuthatch
+      treecreeper
+      starling
+      myna
+      oriole
+      tanager
+      cardinal
+      grosbeak
+      bunting
+        indigo bunting
+        snow bunting
+        reed bunting
+      lark
+        skylark
+        meadowlark
+        horned lark
+      pipit
+      wagtail
+      swallow
+        barn swallow
+        martin
+        house martin
+      swift
+        chimney swift
+        swiftlet
+      shrike
+      jay
+        blue jay
+        scrub jay
+        eurasian jay
+      magpie
+      crow
+        carrion crow
+        american crow
+      raven
+      rook
+      jackdaw
+      chough
+      mockingbird
+      catbird
+      thrasher
+      waxwing
+      dipper
+      flycatcher
+        phoebe
+        kingbird
+        pewee
+        kiskadee
+      vireo
+      weaver
+      waxbill
+      whydah
+      honeyeater
+      sunbird
+      honeycreeper
+      bowerbird
+      lyrebird
+      bird of paradise
+      cowbird
+      grackle
+      blackcap warbler
+      bobolink
+      junco
+      towhee
+      dunnock
+      bulbul
+      house wren
+      carolina wren
+      winter wren
+      cactus wren
+      marsh wren
+      rock wren
+      canyon wren
+      brown creeper
+      white breasted nuthatch
+      red breasted nuthatch
+      pygmy nuthatch
+      coal tit
+      crested tit
+      marsh tit
+      willow tit
+      long tailed tit
+      penduline tit
+      carolina chickadee
+      mountain chickadee
+      boreal chickadee
+      tufted titmouse
+      verdin
+      wrentit
+      gnatcatcher
+      kinglet
+      goldcrest
+      firecrest
+      ruby crowned kinglet
+      golden crowned kinglet
+      cedar waxwing
+      bohemian waxwing
+      phainopepla
+      silky flycatcher
+      european starling
+      rosy starling
+      superb starling
+      common myna
+      hill myna
+      oxpecker
+      baltimore oriole
+      orchard oriole
+      golden oriole
+      steller jay
+      pinyon jay
+      grey jay
+      clark nutcracker
+      nutcracker
+      alpine chough
+      hooded crow
+      fish crow
+      house crow
+      american raven
+      white necked raven
+      scarlet tanager
+      summer tanager
+      western tanager
+      northern cardinal
+      pyrrhuloxia
+      rose breasted grosbeak
+      blue grosbeak
+      evening grosbeak
+      pine grosbeak
+      lazuli bunting
+      painted bunting
+      corn bunting
+      yellowhammer
+      ortolan
+      white throated sparrow
+      white crowned sparrow
+      chipping sparrow
+      field sparrow
+      fox sparrow
+      swamp sparrow
+      vesper sparrow
+      savannah sparrow
+      lark sparrow
+      seaside sparrow
+      dark eyed junco
+      eastern towhee
+      spotted towhee
+      green finch
+      siskin pine
+      american goldfinch
+      lesser goldfinch
+      purple finch
+      cassin finch
+      rosefinch
+      twite
+      serin
+      hawfinch japanese
+      red crossbill
+      white winged crossbill
+      yellow warbler
+      magnolia warbler
+      black throated blue warbler
+      yellow rumped warbler
+      blackburnian warbler
+      prothonotary warbler
+      cerulean warbler
+      hooded warbler
+      wilson warbler
+      canada warbler
+      american redstart
+      northern parula
+      common yellowthroat
+      ovenbird warbler
+      waterthrush
+      willow warbler
+      wood warbler
+      sedge warbler
+      reed warbler
+      garden warbler
+      blackcap warbler eurasian
+      lesser whitethroat
+      dartford warbler
+      cetti warbler
+      grasshopper warbler
+      nightingale thrush
+      veery
+      hermit thrush
+      swainson thrush
+      wood thrush
+      mistle thrush
+      ring ouzel
+      blue rock thrush
+      rock thrush
+      bluethroat
+      redstart common
+      black redstart
+      whinchat
+      saxicola
+      pied wheatear
+      eastern bluebird
+      mountain bluebird
+      western bluebird
+      barn swallow american
+      cliff swallow
+      tree swallow
+      bank swallow
+      sand martin
+      purple martin
+      crag martin
+      house swallow
+      grey wagtail
+      white wagtail
+      yellow wagtail
+      meadow pipit
+      tree pipit
+      rock pipit
+      water pipit
+      richard pipit
+      skylark eurasian
+      woodlark
+      crested lark
+      shore lark
+      calandra lark
+      bushlark
+      drongo
+      fantail
+      monarch flycatcher
+      whistler bird
+      shrike thrush
+      butcherbird
+      currawong
+      australian magpie
+      willie wagtail
+      scrubwren
+      thornbill bird
+      fairywren
+      superb fairywren
+      honeyeater noisy miner
+      friarbird
+      spinebill
+      silvereye
+      white eye
+      flowerpecker
+      pardalote
+      sittella
+      treecreeper australian
+      riflebird
+      manucode
+      astrapia
+      sicklebill
+      satin bowerbird
+      regent bowerbird
+      catbird green
+      pitohui
+      vanga
+      helmetshrike
+      bush shrike
+      fiscal shrike
+      loggerhead shrike
+      northern shrike
+      woodchat shrike
+      red backed shrike
+    waterfowl
+      duck;drake;duckling
+        mallard
+        wood duck
+        mandarin duck
+        eider
+        pintail
+        teal
+        wigeon
+        shoveler
+        gadwall
+        pochard
+        scaup
+        bufflehead
+        goldeneye
+        merganser
+        goosander
+        smew
+        scoter
+        shelduck
+        muscovy duck
+        pekin duck
+      goose;gosling;gander
+        canada goose
+        snow goose
+        greylag goose
+        brant
+        barnacle goose
+        nene
+      swan;cygnet
+        mute swan
+        black swan
+        trumpeter swan
+        whooper swan
+      screamer
+      whistling duck
+      tufted duck
+      ferruginous duck
+      ring necked duck
+      redhead duck
+      canvasback duck
+      long tailed duck
+      harlequin duck
+      steamer duck
+      torrent duck
+      ruddy duck
+      white headed duck
+      goldeneye barrow
+      hooded merganser
+      red breasted merganser
+      common merganser
+      spectacled eider
+      king eider
+      steller eider
+      velvet scoter
+      surf scoter
+      common scoter
+      garganey
+      baikal teal
+      green winged teal
+      blue winged teal
+      cinnamon teal
+      northern shoveler
+      australian shelduck
+      ruddy shelduck
+      egyptian goose
+      magpie goose
+      bar headed goose
+      emperor goose
+      ross goose
+      white fronted goose
+      bean goose
+      pink footed goose
+      cackling goose
+      hawaiian goose
+      coscoroba swan
+      bewick swan
+      tundra swan
+      black necked swan
+    seabird
+      gull;seagull
+        herring gull
+        black headed gull
+        kittiwake
+      tern
+        arctic tern
+        sooty tern
+        noddy
+      albatross
+        wandering albatross
+      petrel
+        storm petrel
+        fulmar
+      shearwater
+      gannet
+      booby
+        blue footed booby
+      cormorant
+        shag
+      pelican
+        brown pelican
+      frigatebird
+      skua
+      puffin
+      auk
+        guillemot
+        murre
+        razorbill
+        auklet
+      penguin
+        emperor penguin
+        king penguin
+        gentoo penguin
+        adelie penguin
+        chinstrap penguin
+        macaroni penguin
+        little penguin
+        rockhopper penguin
+      tropicbird
+      skimmer
+      great black backed gull
+      lesser black backed gull
+      glaucous gull
+      iceland gull
+      ring billed gull
+      california gull
+      laughing gull
+      franklin gull
+      bonaparte gull
+      little gull
+      ivory gull
+      sabine gull
+      ross gull
+      swallow tailed gull
+      common tern
+      roseate tern
+      least tern
+      caspian tern
+      royal tern
+      sandwich tern
+      black tern
+      whiskered tern
+      white winged tern
+      inca tern
+      fairy tern
+      black browed albatross
+      laysan albatross
+      short tailed albatross
+      royal albatross
+      giant petrel
+      snow petrel
+      cape petrel
+      diving petrel
+      leach storm petrel
+      wilson storm petrel
+      manx shearwater
+      sooty shearwater
+      cory shearwater
+      great shearwater
+      northern gannet
+      cape gannet
+      masked booby
+      red footed booby
+      brown booby
+      great cormorant
+      double crested cormorant
+      pelagic cormorant
+      flightless cormorant
+      guanay cormorant
+      american white pelican
+      dalmatian pelican
+      great white pelican
+      australian pelican
+      magnificent frigatebird
+      great frigatebird
+      great skua
+      pomarine skua
+      arctic skua
+      long tailed skua
+      atlantic puffin
+      tufted puffin
+      horned puffin
+      black guillemot
+      pigeon guillemot
+      common murre
+      thick billed murre
+      marbled murrelet
+      ancient murrelet
+      cassin auklet
+      rhinoceros auklet
+      crested auklet
+      least auklet
+      dovekie
+      humboldt penguin
+      magellanic penguin
+      african penguin
+      galapagos penguin
+      fiordland penguin
+      snares penguin
+      erect crested penguin
+      royal penguin
+      yellow eyed penguin
+    wader;shorebird
+      heron
+        great blue heron
+        grey heron
+        night heron
+        egret
+          great egret
+          cattle egret
+        bittern
+      stork
+        white stork
+        marabou stork
+        shoebill
+        jabiru
+        wood stork
+      ibis
+        scarlet ibis
+        sacred ibis
+      spoonbill
+      flamingo
+        greater flamingo
+        lesser flamingo
+      crane
+        sandhill crane
+        whooping crane
+        demoiselle crane
+      sandpiper
+        dunlin
+        knot
+        sanderling
+        stint
+        willet
+        tattler
+      plover
+        golden plover
+        lapwing
+        killdeer
+        dotterel
+      curlew
+        whimbrel
+      godwit
+      snipe
+      woodcock
+      avocet
+      stilt
+      oystercatcher
+      turnstone
+      phalarope
+      jacana
+      rail
+        coot
+        moorhen
+        gallinule
+        corncrake
+        sora
+        limpkin
+      bustard
+      purple heron
+      goliath heron
+      green heron
+      little blue heron
+      tricolored heron
+      black crowned night heron
+      yellow crowned night heron
+      squacco heron
+      snowy egret
+      little egret
+      reddish egret
+      intermediate egret
+      american bittern
+      least bittern
+      black stork
+      painted stork
+      openbill
+      adjutant stork
+      saddle billed stork
+      yellow billed stork
+      glossy ibis
+      white ibis
+      bald ibis
+      roseate spoonbill
+      eurasian spoonbill
+      american flamingo
+      chilean flamingo
+      andean flamingo
+      james flamingo
+      common crane
+      grey crowned crane
+      black crowned crane
+      red crowned crane
+      siberian crane
+      hooded crane
+      brolga
+      sarus crane
+      wattled crane
+      blue crane
+      spotted sandpiper
+      solitary sandpiper
+      pectoral sandpiper
+      curlew sandpiper
+      purple sandpiper
+      least sandpiper
+      semipalmated sandpiper
+      western sandpiper
+      white rumped sandpiper
+      baird sandpiper
+      buff breasted sandpiper
+      upland sandpiper
+      wood sandpiper
+      green sandpiper
+      common sandpiper
+      marsh sandpiper
+      greenshank
+      redshank spotted
+      grey plover
+      black bellied plover
+      semipalmated plover
+      piping plover
+      snowy plover
+      kentish plover
+      ringed plover
+      little ringed plover
+      wilson plover
+      mountain plover
+      northern lapwing
+      masked lapwing
+      spur winged plover
+      long billed curlew
+      eskimo curlew
+      bristle thighed curlew
+      bar tailed godwit
+      black tailed godwit
+      hudsonian godwit
+      marbled godwit
+      common snipe
+      wilson snipe
+      jack snipe
+      great snipe
+      american woodcock
+      eurasian woodcock
+      pied avocet
+      american avocet
+      black winged stilt
+      black necked stilt
+      eurasian oystercatcher
+      american oystercatcher
+      ruddy turnstone
+      black turnstone
+      red necked phalarope
+      red phalarope
+      wilson phalarope
+      water rail
+      virginia rail
+      clapper rail
+      king rail
+      american coot
+      eurasian coot
+      purple gallinule
+      common moorhen
+      weka
+      takahe
+    gamebird;fowl
+      chicken;hen;rooster;cockerel;chick
+        bantam
+        leghorn
+        rhode island red
+        silkie
+      turkey
+      pheasant
+        golden pheasant
+        ring necked pheasant
+      peafowl;peacock;peahen
+      grouse
+        ptarmigan
+        capercaillie
+        sage grouse
+        black grouse
+      quail
+        bobwhite
+        california quail
+      partridge
+        chukar
+        francolin
+      guineafowl
+      curassow
+      guan
+      chachalaca
+      tinamou
+      megapode
+    ratite;flightless bird
+      ostrich
+      emu
+      cassowary
+      rhea
+      kiwi
+      moa
+      elephant bird
+    parrot
+      macaw
+        scarlet macaw
+        hyacinth macaw
+        blue and gold macaw
+      cockatoo
+        galah
+        cockatiel
+      parakeet
+        budgerigar;budgie
+        rosella
+        conure
+      lovebird
+      lorikeet
+        lory
+      african grey parrot
+      amazon parrot
+      kea
+      kaka
+      kakapo
+      parrotlet
+      military macaw
+      green winged macaw
+      blue throated macaw
+      spix macaw
+      severe macaw
+      hahn macaw
+      sulphur crested cockatoo
+      major mitchell cockatoo
+      gang gang cockatoo
+      palm cockatoo
+      black cockatoo
+      corella
+      monk parakeet
+      indian ringneck
+      alexandrine parakeet
+      plum headed parakeet
+      sun conure
+      jenday conure
+      green cheeked conure
+      nanday conure
+      quaker parrot
+      senegal parrot
+      meyer parrot
+      caique
+      pionus
+      eclectus
+      rainbow lorikeet
+      musk lorikeet
+      chattering lory
+      fig parrot
+      hanging parrot
+      night parrot
+      ground parrot
+      golden parakeet
+      thick billed parrot
+      yellow naped amazon
+      blue fronted amazon
+      double yellow headed amazon
+    pigeon family
+      pigeon;rock dove
+      dove
+        mourning dove
+        turtle dove
+        collared dove
+        fruit dove
+      dodo
+      solitaire
+    hummingbird
+      ruby throated hummingbird
+      bee hummingbird
+      sword billed hummingbird
+    woodpecker
+      flicker
+      sapsucker
+      pileated woodpecker
+      wryneck
+    kingfisher
+      kookaburra
+      pied kingfisher
+    toucan
+      toco toucan
+      aracari
+    hornbill
+      rhinoceros hornbill
+      ground hornbill
+    cuckoo
+      roadrunner
+      ani
+      koel
+    nightjar
+      whippoorwill
+      nighthawk
+      potoo
+      oilbird
+    swiftlet family
+    trogon
+      quetzal
+        resplendent quetzal
+    motmot
+    bee eater
+    roller
+    hoopoe
+    turaco
+    loon;diver
+    grebe
+    anhinga
+    hoatzin
+    kagu
+    seriema
+    sunbittern
+    mousebird
+  reptile
+    snake;serpent
+      viper
+        rattlesnake
+          diamondback rattlesnake
+          sidewinder
+          timber rattlesnake
+        adder
+          puff adder
+          death adder
+        copperhead
+        cottonmouth;water moccasin
+        bushmaster
+        fer de lance
+        gaboon viper
+        pit viper
+      cobra
+        king cobra
+        spitting cobra
+        egyptian cobra
+      mamba
+        black mamba
+        green mamba
+      krait
+      taipan
+      sea snake
+      coral snake
+      boa
+        boa constrictor
+        rainbow boa
+        rosy boa
+      anaconda
+        green anaconda
+      python
+        reticulated python
+        burmese python
+        ball python
+        rock python
+        carpet python
+      rat snake
+      corn snake
+      king snake
+      milk snake
+      garter snake
+      grass snake
+      hognose snake
+      water snake
+      racer
+      whipsnake
+      vine snake
+      flying snake
+      blind snake
+      egg eating snake
+      eastern brown snake
+      tiger snake
+      copperhead australian
+      red bellied black snake
+      rough scaled snake
+      banded krait
+      many banded krait
+      monocled cobra
+      forest cobra
+      cape cobra
+      red spitting cobra
+      rinkhals
+      tree cobra
+      eastern coral snake
+      western coral snake
+      sea krait
+      yellow bellied sea snake
+      olive sea snake
+      russell viper
+      saw scaled viper
+      horned viper
+      nose horned viper
+      sand viper
+      asp viper
+      european adder
+      eyelash viper
+      temple viper
+      wagler viper
+      white lipped pit viper
+      malayan pit viper
+      hundred pacer
+      habu
+      timber rattler
+      eastern diamondback
+      western diamondback
+      mojave rattlesnake
+      prairie rattlesnake
+      pygmy rattlesnake
+      massasauga
+      tiger rattlesnake
+      rock rattlesnake
+      emerald tree boa
+      amazon tree boa
+      sand boa
+      cuban boa
+      dumeril boa
+      yellow anaconda
+      green tree python
+      blood python
+      woma python
+      olive python
+      childrens python
+      scrub python
+      indian python
+      african rock python
+      black rat snake
+      corn snake red
+      fox snake
+      bull snake
+      gopher snake
+      pine snake
+      milk snake eastern
+      scarlet king snake
+      california king snake
+      speckled king snake
+      coachwhip
+      indigo snake
+      eastern racer
+      smooth snake
+      dice snake
+      viperine snake
+      brown water snake
+      northern water snake
+      queen snake
+      crayfish snake
+      ribbon snake
+      brown snake dekay
+      red bellied snake
+      ring necked snake
+      sharp tailed snake
+      night snake
+      lyre snake
+      cat eyed snake
+      mangrove snake
+      paradise tree snake
+      golden tree snake
+      twig snake
+      vine snake brown
+      egg eater
+      file snake
+      wart snake
+      sunbeam snake
+      pipe snake
+      shield tail
+      thread snake
+      worm snake
+      rubber boa
+      rosy boa desert
+    lizard
+      gecko
+        leopard gecko
+        tokay gecko
+        crested gecko
+        day gecko
+      iguana
+        green iguana
+        marine iguana
+        rhinoceros iguana
+      chameleon
+        veiled chameleon
+        panther chameleon
+        jackson chameleon
+      monitor lizard;monitor
+        komodo dragon
+        nile monitor
+        goanna
+        savannah monitor
+      agama
+        bearded dragon
+        water dragon
+        frilled lizard
+      skink
+        blue tongued skink
+        sand skink
+      anole
+        green anole
+      gila monster
+      beaded lizard
+      chuckwalla
+      horned lizard;horned toad
+      collared lizard
+      whiptail lizard
+      tegu
+      basilisk;jesus lizard
+      slowworm
+      glass lizard
+      legless lizard
+      worm lizard
+      night lizard
+      wall lizard
+      sand lizard
+      thorny devil
+      mediterranean house gecko
+      mourning gecko
+      giant day gecko
+      madagascar ground gecko
+      fat tailed gecko
+      golden gecko
+      turnip tailed gecko
+      flying gecko
+      web footed gecko
+      helmeted gecko
+      banded gecko
+      western banded gecko
+      cuban rock iguana
+      desert iguana
+      chuckwalla common
+      spiny tailed iguana
+      black spiny tailed iguana
+      galapagos land iguana
+      fiji banded iguana
+      parson chameleon
+      carpet chameleon
+      pygmy chameleon
+      four horned chameleon
+      meller chameleon
+      oustalet chameleon
+      lace monitor
+      perentie
+      mangrove monitor
+      crocodile monitor
+      rough necked monitor
+      asian water monitor
+      black throat monitor
+      ackie monitor
+      blue tongue lizard
+      shingleback
+      five lined skink
+      broad headed skink
+      ground skink
+      prairie skink
+      fire skink
+      emerald tree skink
+      crocodile skink
+      green anole caribbean
+      brown anole
+      knight anole
+      crested anole
+      side blotched lizard
+      fence lizard
+      sagebrush lizard
+      spiny lizard
+      zebra tailed lizard
+      leopard lizard
+      earless lizard
+      greater earless lizard
+      texas horned lizard
+      desert horned lizard
+      regal horned lizard
+      curly tailed lizard
+      spiny tailed lizard uromastyx
+      flying lizard;draco
+      sail fin lizard
+      basilisk green
+      plated lizard
+      girdled lizard
+      armadillo lizard
+      alligator lizard
+      glass snake
+      sheltopusik
+      caiman lizard
+      golden tegu
+      black and white tegu
+      racerunner
+      six lined racerunner
+      ocellated lizard
+      sand racer
+      viviparous lizard
+      common wall lizard
+      italian wall lizard
+      rock lizard
+    turtle
+      sea turtle
+        green turtle
+        leatherback turtle
+        hawksbill turtle
+        loggerhead turtle
+        olive ridley turtle
+        kemp ridley turtle
+      snapping turtle
+        alligator snapping turtle
+      box turtle
+      painted turtle
+      slider
+        red eared slider
+      cooter
+      mud turtle
+      musk turtle
+      softshell turtle
+      matamata
+      terrapin
+      tortoise
+        galapagos tortoise
+        desert tortoise
+        leopard tortoise
+        sulcata tortoise
+        aldabra tortoise
+        hermann tortoise
+    crocodilian
+      crocodile;croc
+        nile crocodile
+        saltwater crocodile
+        american crocodile
+        freshwater crocodile
+      alligator;gator
+        american alligator
+        chinese alligator
+      caiman
+        black caiman
+        spectacled caiman
+      gharial
+    tuatara
+    dinosaur
+      theropod
+        tyrannosaurus;tyrannosaurus rex;t rex
+        velociraptor
+        allosaurus
+        spinosaurus
+        giganotosaurus
+        carnotaurus
+        deinonychus
+        archaeopteryx
+      sauropod
+        brachiosaurus
+        diplodocus
+        apatosaurus;brontosaurus
+        argentinosaurus
+        brontomerus
+      ornithischian
+        triceratops
+        stegosaurus
+        ankylosaurus
+        iguanodon
+        parasaurolophus
+        hadrosaur
+        protoceratops
+      pterosaur
+        pterodactyl
+        pteranodon
+        quetzalcoatlus
+      plesiosaur
+      mosasaur
+      ichthyosaur
+      microraptor
+      utahraptor
+      dromaeosaurus
+      troodon
+      oviraptor
+      gallimimus
+      struthiomimus
+      therizinosaurus
+      baryonyx
+      suchomimus
+      acrocanthosaurus
+      albertosaurus
+      gorgosaurus
+      daspletosaurus
+      tarbosaurus
+      mapusaurus
+      ceratosaurus
+      dilophosaurus
+      coelophysis
+      compsognathus
+      camarasaurus
+      mamenchisaurus
+      titanosaurus
+      patagotitan
+      dreadnoughtus
+      amargasaurus
+      nigersaurus
+      shunosaurus
+      plateosaurus
+      styracosaurus
+      pachyrhinosaurus
+      centrosaurus
+      chasmosaurus
+      torosaurus
+      pentaceratops
+      pachycephalosaurus
+      edmontosaurus
+      maiasaura
+      corythosaurus
+      lambeosaurus
+      shantungosaurus
+      euoplocephalus
+      nodosaurus
+      polacanthus
+      kentrosaurus
+      dacentrurus
+      scelidosaurus
+      hypsilophodon
+      dryosaurus
+      psittacosaurus
+      tsintaosaurus
+      dimetrodon
+      rhamphorhynchus
+      dimorphodon
+      tropeognathus
+      elasmosaurus
+      kronosaurus
+      liopleurodon
+      tylosaurus
+      shonisaurus
+      archelon
+  amphibian
+    frog
+      true frog
+        bullfrog
+        leopard frog
+        wood frog
+        marsh frog
+        edible frog
+        pickerel frog
+        green frog
+        river frog
+        agile frog
+        moor frog
+        common frog
+      tree frog
+        red eyed tree frog
+        white tree frog
+        gray tree frog
+        green tree frog
+        squirrel tree frog
+        cricket frog
+        chorus frog
+        spring peeper
+        cuban tree frog
+        waxy monkey frog
+        barking tree frog
+      poison dart frog
+        golden poison frog
+        strawberry poison frog
+        blue poison frog
+        dyeing poison frog
+        phantasmal poison frog
+        harlequin poison frog
+      glass frog
+      goliath frog
+      african clawed frog;xenopus
+      dwarf clawed frog
+      horned frog
+        pacman frog
+        surinam horned frog
+        asian horned frog
+      tomato frog
+      mantella
+      reed frog
+      running frog
+      sedge frog
+      foam nest frog
+      gliding frog
+        wallace flying frog
+      rain frog
+        desert rain frog
+      burrowing frog
+      water holding frog
+      corroboree frog
+      darwin frog
+      gastric brooding frog
+      hairy frog
+      purple frog
+      paradox frog
+      pig frog
+      carpenter frog
+      mink frog
+      crawfish frog
+      gopher frog
+      chirping frog
+      greenhouse frog
+      coqui
+      spadefoot
+        eastern spadefoot
+        couch spadefoot
+      parsley frog
+      painted frog
+      midwife frog
+      fire bellied toad
+        oriental fire bellied toad
+    toad
+      common toad
+      cane toad
+      american toad
+      european green toad
+      natterjack
+      spadefoot toad
+      oak toad
+      woodhouse toad
+      colorado river toad
+      marine toad
+      panamanian golden toad
+      golden toad
+      harlequin toad
+      surinam toad
+      african clawed toad
+      runner toad
+      narrow mouthed toad
+      eastern narrow mouthed toad
+    salamander
+      mole salamander
+        tiger salamander
+          eastern tiger salamander
+          barred tiger salamander
+        spotted salamander
+        blue spotted salamander;blue dotted salamander;blue-dotted salamander*
+        jefferson salamander
+        marbled salamander
+        ringed salamander
+        flatwoods salamander
+        mabee salamander
+        northwestern salamander
+        long toed salamander
+        axolotl
+      true salamander
+        fire salamander
+        alpine salamander*
+        spectacled salamander
+        gold striped salamander
+        sharp ribbed salamander
+        newt
+          eastern newt
+          red spotted newt
+          great crested newt
+          smooth newt
+          alpine newt
+          palmate newt
+          marbled newt
+          rough skinned newt
+          california newt
+          japanese fire belly newt
+          warty newt
+          banded newt
+          red bellied newt
+          crocodile newt
+          emperor newt
+      lungless salamander
+        red backed salamander
+        slimy salamander
+        dusky salamander
+        spring salamander
+        cave salamander
+        four toed salamander
+        red salamander
+        mud salamander
+        ensatina
+        climbing salamander
+        web toed salamander
+        woodland salamander
+        zigzag salamander
+        jordan salamander
+        shenandoah salamander
+        two lined salamander
+        long tailed salamander
+        brook salamander
+        worm salamander
+        bolitoglossa
+      giant salamander
+        chinese giant salamander
+        japanese giant salamander
+        hellbender
+      asiatic salamander
+        siberian salamander
+        hynobius
+      torrent salamander
+      mudpuppy;waterdog
+      olm
+      siren
+        greater siren
+        lesser siren
+        dwarf siren
+      amphiuma
+    caecilian
+      ringed caecilian
+      rubber eel
+  fish
+    shark
+      great white shark
+      tiger shark
+      bull shark
+      hammerhead shark
+      whale shark
+      basking shark
+      nurse shark
+      reef shark
+      blue shark
+      mako shark
+      thresher shark
+      goblin shark
+      frilled shark
+      lemon shark
+      sand shark
+      dogfish
+      megalodon
+      cookiecutter shark
+      greenland shark
+      wobbegong
+      shortfin mako
+      longfin mako
+      porbeagle
+      salmon shark
+      sandbar shark
+      blacktip shark
+      spinner shark
+      silky shark
+      oceanic whitetip
+      dusky shark
+      galapagos shark
+      caribbean reef shark
+      blacktip reef shark
+      whitetip reef shark
+      grey reef shark
+      silvertip shark
+      bonnethead
+      great hammerhead
+      scalloped hammerhead
+      smooth hammerhead
+      winghead shark
+      zebra shark
+      leopard shark
+      horn shark
+      port jackson shark
+      bullhead shark
+      angel shark
+      sawshark
+      bramble shark
+      sleeper shark
+      pacific sleeper shark
+      catshark
+      swell shark
+      chain catshark
+      smoothhound
+      tope shark
+      spiny dogfish
+      lantern shark
+      cookiecutter
+      pyjama shark
+      epaulette shark
+      bamboo shark
+      nurse shark tawny
+      crocodile shark
+      megamouth shark
+    ray
+      manta ray
+      stingray
+      eagle ray
+      electric ray;torpedo ray
+      skate
+      sawfish
+      guitarfish
+    bony fish
+      salmon
+        atlantic salmon
+        sockeye salmon
+        chinook salmon
+        coho salmon
+        pink salmon
+      trout
+        rainbow trout
+        brown trout
+        brook trout
+        lake trout
+        steelhead
+      char
+      grayling
+      whitefish
+      tuna
+        bluefin tuna
+        yellowfin tuna
+        skipjack tuna
+        albacore
+        bigeye tuna
+      mackerel
+      bonito
+      wahoo
+      swordfish
+      marlin
+        blue marlin
+        black marlin
+      sailfish
+      cod
+        atlantic cod
+        pacific cod
+        haddock
+        pollock
+        whiting
+        hake
+        burbot
+      herring
+        sardine
+        pilchard
+        anchovy
+        menhaden
+        shad
+        alewife
+        sprat
+      flatfish
+        flounder
+        halibut
+        plaice
+        sole
+        turbot
+        dab
+        brill
+        fluke
+      bass
+        sea bass
+        largemouth bass
+        smallmouth bass
+        striped bass
+        white bass
+      perch
+        yellow perch
+        walleye
+        zander
+        ruffe
+      sunfish family
+        bluegill
+        crappie
+        pumpkinseed
+        rock bass
+        warmouth
+      catfish
+        channel catfish
+        wels catfish
+        bullhead
+        corydoras
+        plecostomus
+        candiru
+      carp
+        koi
+        goldfish
+        grass carp
+        mirror carp
+        crucian carp
+      minnow
+        dace
+        chub
+        shiner
+        common roach
+        rudd
+      barb
+      tetra
+        neon tetra
+        cardinal tetra
+        piranha
+        pacu
+      cichlid
+        oscar
+        angelfish
+        discus
+        tilapia
+        peacock cichlid
+      gourami
+        betta;siamese fighting fish
+        paradise fish
+      livebearer
+        guppy
+        molly
+        platy
+        swordtail
+      loach
+      rasbora
+      danio
+        zebrafish
+      killifish
+      pupfish
+      medaka
+      eel
+        moray eel
+        conger eel
+        electric eel
+        freshwater eel
+        garden eel
+        wolf eel
+      pike
+        muskellunge
+        pickerel
+      gar
+        alligator gar
+      sturgeon
+        beluga sturgeon
+      paddlefish
+      bowfin
+      arapaima
+      arowana
+      lungfish
+      coelacanth
+      bichir
+      snapper
+        red snapper
+      grouper
+        goliath grouper
+      grunt
+      croaker
+      drum
+        red drum
+      snook
+      tarpon
+      bonefish
+      permit
+      pompano
+      jack
+        amberjack
+        yellowtail
+      cobia
+      mahi mahi;dorado
+      barracuda
+      mullet
+      milkfish
+      barramundi
+      snakehead
+      tilefish
+      wrasse
+        cleaner wrasse
+        napoleon wrasse
+      parrotfish
+      surgeonfish
+        tang
+        blue tang
+      butterflyfish
+      damselfish
+        clownfish;anemonefish
+      triggerfish
+      pufferfish;blowfish;fugu
+      porcupinefish
+      boxfish
+      filefish
+      sunfish;mola
+      lionfish
+      scorpionfish
+      stonefish
+      sculpin
+      goby
+        mudskipper
+      blenny
+      gunnel
+      wolffish
+      lumpfish
+      seahorse
+      pipefish
+      seadragon
+      anglerfish
+        monkfish
+        frogfish
+      batfish
+      flyingfish
+      needlefish
+      halfbeak
+      silverside
+      smelt
+      capelin
+      oarfish
+      opah
+      lancetfish
+      viperfish
+      lanternfish
+      blobfish
+      hatchetfish
+      remora
+      archerfish
+      stickleback
+      sweetfish
+      rockfish
+      sablefish
+      orange roughy
+      toadfish
+      stargazer
+      dragonet
+      mandarinfish
+      flashlight fish
+      hagfish
+      lamprey
+      sockeye
+      chum salmon
+      masu salmon
+      cutthroat trout
+      golden trout
+      bull trout
+      dolly varden
+      apache trout
+      gila trout
+      arctic char
+      brook char
+      lake whitefish
+      cisco
+      vendace
+      powan
+      huchen
+      taimen
+      atlantic herring
+      pacific herring
+      blueback herring
+      gizzard shad
+      american shad
+      hickory shad
+      european sprat
+      peruvian anchoveta
+      northern anchovy
+      chub mackerel
+      king mackerel
+      spanish mackerel
+      cero
+      atlantic bonito
+      little tunny
+      kawakawa
+      longtail tuna
+      blackfin tuna
+      southern bluefin tuna
+      pacific bluefin tuna
+      striped marlin
+      white marlin
+      shortbill spearfish
+      roundscale spearfish
+      atlantic halibut
+      pacific halibut
+      greenland halibut
+      yellowtail flounder
+      winter flounder
+      summer flounder
+      starry flounder
+      petrale sole
+      dover sole
+      lemon sole
+      witch flounder
+      sand dab
+      european plaice
+      black sea bass
+      giant sea bass
+      kelp bass
+      spotted bass
+      shoal bass
+      guadalupe bass
+      white perch
+      european perch
+      pike perch
+      sauger
+      johnny darter
+      rainbow darter
+      fantail darter
+      logperch
+      blue catfish
+      flathead catfish
+      white catfish
+      glass catfish
+      redtail catfish
+      pictus catfish
+      walking catfish
+      electric catfish
+      upside down catfish
+      mekong giant catfish
+      goonch
+      common carp
+      bighead carp
+      silver carp
+      black carp
+      tench golden
+      barbel european
+      roach common
+      rudd golden
+      bleak
+      nase
+      asp fish
+      chub european
+      gudgeon common
+      bitterling
+      stone loach
+      weather loach
+      kuhli loach
+      clown loach
+      hillstream loach
+      white cloud minnow
+      fathead minnow
+      golden shiner
+      emerald shiner
+      creek chub
+      bluntnose minnow
+      zebra danio
+      pearl danio
+      giant danio
+      harlequin rasbora
+      neon rasbora
+      cardinal tetra blue
+      black tetra
+      serpae tetra
+      congo tetra
+      hatchetfish freshwater
+      pencilfish
+      silver dollar
+      red bellied piranha
+      black piranha
+      wimple piranha
+      angelfish freshwater
+      ram cichlid
+      convict cichlid
+      jack dempsey
+      firemouth
+      green terror
+      texas cichlid
+      midas cichlid
+      frontosa
+      jewel cichlid
+      kribensis
+      mbuna
+      peacock bass
+      pearl gourami
+      dwarf gourami
+      kissing gourami
+      giant gourami
+      paradise gourami
+      sailfin molly
+      black molly
+      endler guppy
+      green swordtail
+      variatus platy
+      least killifish
+      mangrove killifish
+      annual killifish
+      american eel
+      european eel
+      japanese eel
+      green moray
+      spotted moray
+      snowflake moray
+      ribbon eel
+      zebra moray
+      northern pike
+      chain pickerel
+      redfin pickerel
+      amur pike
+      spotted gar
+      longnose gar
+      shortnose gar
+      florida gar
+      white sturgeon
+      lake sturgeon
+      atlantic sturgeon
+      russian sturgeon
+      stellate sturgeon
+      shovelnose sturgeon
+      chinese paddlefish
+      australian lungfish
+      african lungfish
+      south american lungfish
+      senegal bichir
+      ornate bichir
+      reedfish
+      elephantnose fish
+      black ghost knifefish
+      featherback
+      silver arowana
+      asian arowana
+      pirarucu
+      mutton snapper
+      yellowtail snapper
+      mangrove snapper
+      nassau grouper
+      coral grouper
+      gag grouper
+      black grouper
+      potato cod
+      giant trevally
+      bluefin trevally
+      crevalle jack
+      horse mackerel
+      lookdown
+      moonfish atlantic
+      sheepshead porgy
+      black drum
+      atlantic croaker
+      spotted seatrout
+      white seabass
+      california corbina
+      striped mullet
+      thicklip mullet
+      flathead grey mullet
+      great barracuda
+      pickhandle barracuda
+      humphead wrasse
+      bluehead wrasse
+      cleaner fish
+      rainbow wrasse
+      cuckoo wrasse
+      stoplight parrotfish
+      bumphead parrotfish
+      rainbow parrotfish
+      queen parrotfish
+      yellow tang
+      regal tang
+      powder blue tang
+      achilles tang
+      sailfin tang
+      moorish idol
+      copperband butterflyfish
+      raccoon butterflyfish
+      longnose butterflyfish
+      emperor angelfish
+      queen angelfish
+      french angelfish
+      regal angelfish
+      flame angelfish
+      blue devil
+      yellowtail damsel
+      sergeant major
+      ocellaris clownfish
+      percula clownfish
+      tomato clownfish
+      maroon clownfish
+      picasso triggerfish
+      clown triggerfish
+      queen triggerfish
+      titan triggerfish
+      porcupine pufferfish
+      dog faced puffer
+      mbu puffer
+      cowfish
+      longhorn cowfish
+      trunkfish
+      ocean sunfish
+      sharptail mola
+      red lionfish
+      devil firefish
+      reef stonefish
+      tasselled wobbegong
+      sarcastic fringehead
+      yellow watchman goby
+      mandarin goby
+      neon goby
+      dragon goby
+      bumblebee goby
+      round goby
+      rock goby
+      snakehead giant
+      climbing perch
+      mudskipper giant
+  invertebrate
+    insect
+      beetle
+        ladybug;ladybird
+        stag beetle
+        rhinoceros beetle
+        hercules beetle
+        dung beetle
+        scarab
+        weevil
+        firefly;lightning bug
+        glowworm
+        june bug
+        click beetle
+        tiger beetle
+        ground beetle
+        water beetle
+        diving beetle
+        whirligig beetle
+        bark beetle
+        colorado potato beetle
+        japanese beetle
+        cockchafer
+        blister beetle
+        carpet beetle
+        mealworm
+        goliath beetle
+        atlas beetle
+        elephant beetle
+        titan beetle
+        jewel beetle
+        longhorn beetle
+        asian longhorn beetle
+        sawyer beetle
+        leaf beetle
+        flea beetle
+        tortoise beetle
+        soldier beetle
+        firefly beetle
+        net winged beetle
+        rove beetle
+        burying beetle
+        carrion beetle
+        hister beetle
+        darkling beetle
+        flour beetle
+        mealworm beetle
+        rhinoceros beetle european
+        dor beetle
+        chafer
+        rose chafer
+        flower chafer
+        may beetle
+        bess beetle
+        stag beetle giant
+        pinching beetle
+        water scavenger beetle
+        riffle beetle
+        pill beetle
+        skin beetle
+        larder beetle
+        powderpost beetle
+        deathwatch beetle
+        furniture beetle
+        bark beetle elm
+        ambrosia beetle
+        boll weevil
+        acorn weevil
+        giraffe weevil
+        palm weevil
+        rice weevil
+        granary weevil
+        vine weevil
+        diving beetle great
+        whirligig
+        soft winged flower beetle
+        checkered beetle
+        fungus beetle
+        ladybird seven spot
+        harlequin ladybird
+        convergent lady beetle
+      butterfly
+        monarch butterfly;monarch
+        swallowtail
+        painted lady
+        red admiral
+        peacock butterfly
+        cabbage white
+        morpho
+        birdwing
+        fritillary
+        skipper
+        hairstreak
+        copper butterfly
+        blue butterfly
+        tortoiseshell butterfly
+        comma butterfly
+        brimstone
+        glasswing
+        viceroy
+        queen butterfly
+        gulf fritillary
+        zebra longwing
+        julia butterfly
+        heliconian
+        postman butterfly
+        owl butterfly
+        blue morpho
+        glasswing butterfly
+        clearwing
+        mourning cloak
+        question mark
+        american lady
+        west coast lady
+        buckeye
+        admiral white
+        red spotted purple
+        sister butterfly
+        emperor butterfly
+        purple emperor
+        hackberry emperor
+        goatweed leafwing
+        map butterfly
+        pearl crescent
+        checkerspot
+        silverspot
+        great spangled fritillary
+        regal fritillary
+        marsh fritillary
+        heath fritillary
+        wall brown
+        speckled wood
+        meadow brown
+        gatekeeper
+        ringlet
+        grayling butterfly
+        marbled white
+        small heath
+        monarch southern
+        tiger swallowtail
+        black swallowtail
+        spicebush swallowtail
+        giant swallowtail
+        pipevine swallowtail
+        zebra swallowtail
+        scarce swallowtail
+        apollo butterfly
+        birdwing queen alexandra
+        cabbage butterfly
+        orange tip
+        clouded yellow
+        brimstone butterfly
+        sulphur butterfly
+        dogface butterfly
+        eastern tailed blue
+        karner blue
+        large blue
+        chalkhill blue
+        adonis blue
+        holly blue
+        common blue
+        small copper
+        purple hairstreak
+        banded hairstreak
+        grey hairstreak
+        silver spotted skipper
+        fiery skipper
+        checkered skipper
+        dingy skipper
+      moth
+        luna moth
+        atlas moth
+        hawk moth;sphinx moth
+        death head hawkmoth
+        silkworm moth;silkworm
+        gypsy moth
+        tiger moth
+        emperor moth
+        clothes moth
+        codling moth
+        hornworm
+        cutworm
+        inchworm
+        armyworm
+        webworm
+        cankerworm
+        io moth
+        polyphemus moth
+        cecropia moth
+        promethea moth
+        luna moth american
+        imperial moth
+        royal walnut moth
+        giant leopard moth
+        isabella tiger moth
+        woolly bear
+        garden tiger moth
+        cinnabar moth
+        burnet moth
+        clearwing moth
+        hummingbird hawk moth
+        elephant hawk moth
+        privet hawk moth
+        poplar hawk moth
+        oleander hawk moth
+        tomato hornworm
+        tobacco hornworm
+        bagworm
+        tent caterpillar
+        eastern tent caterpillar
+        fall webworm
+        winter moth
+        peppered moth
+        geometer moth
+        looper moth
+        underwing moth
+        noctuid moth
+        armyworm moth
+        cutworm moth
+        corn earworm
+        diamondback moth
+        leafroller
+        indianmeal moth
+        wax moth
+        case bearing moth
+        carpet moth
+        ghost moth
+        swift moth
+        plume moth
+        snout moth
+        pyralid moth
+        emperor gum moth
+        atlas moth giant
+        silkmoth wild
+      bee
+        honeybee
+        bumblebee
+        carpenter bee
+        mason bee
+        leafcutter bee
+        sweat bee
+        mining bee
+        stingless bee
+        killer bee
+        western honeybee
+        africanized honeybee
+        giant honeybee
+        dwarf honeybee
+        buff tailed bumblebee
+        common carder bee
+        red tailed bumblebee
+        garden bumblebee
+        tree bumblebee
+        cuckoo bumblebee
+        orchard mason bee
+        blue orchard bee
+        alfalfa leafcutter bee
+        wool carder bee
+        plasterer bee
+        yellow faced bee
+        digger bee
+        long horned bee
+        squash bee
+        sweat bee green
+        cuckoo bee
+        carpenter bee eastern
+        violet carpenter bee
+        stingless honey bee
+        melipona
+      wasp
+        hornet
+          european hornet
+          asian giant hornet
+        yellowjacket
+        paper wasp
+        mud dauber
+        gall wasp
+        cuckoo wasp
+        tarantula hawk
+        ichneumon wasp
+        sawfly
+        bald faced hornet
+        european paper wasp
+        polistes
+        potter wasp
+        mason wasp
+        sand wasp
+        cicada killer
+        great golden digger wasp
+        spider wasp
+        velvet ant wasp
+        braconid wasp
+        chalcid wasp
+        fig wasp
+        oak gall wasp
+        horntail
+        wood wasp
+        pine sawfly
+        rose sawfly
+        pergid sawfly
+        emerald cockroach wasp
+        jewel wasp
+        ensign wasp
+        scoliid wasp
+        tiphiid wasp
+        german wasp
+        common wasp
+        asian hornet
+        oriental hornet
+      ant
+        fire ant
+        carpenter ant
+        army ant
+        leafcutter ant
+        bullet ant
+        harvester ant
+        honeypot ant
+        weaver ant
+        pharaoh ant
+        velvet ant
+        driver ant
+        trap jaw ant
+        bulldog ant
+        jack jumper ant
+        acrobat ant
+        crazy ant
+        tawny crazy ant
+        odorous house ant
+        pavement ant
+        thief ant
+        big headed ant
+        turtle ant
+        slave making ant
+        amazon ant
+        wood ant
+        red wood ant
+        field ant
+        citronella ant
+        yellow meadow ant
+        black garden ant
+        sugar ant
+        green tree ant
+        dracula ant
+        matabele ant
+        siafu
+        legionary ant
+        pharaoh ant tiny
+      fly
+        housefly
+        fruit fly
+        horsefly
+        blowfly
+        bluebottle
+        botfly
+        tsetse
+        hoverfly
+        crane fly
+        robber fly
+        black fly
+        deer fly
+        stable fly
+        flesh fly
+        sand fly
+      mosquito
+        anopheles
+        tiger mosquito
+      midge
+      gnat
+      dragonfly
+        darner
+        skimmer dragonfly
+        emperor dragonfly
+      damselfly
+      mayfly
+      stonefly
+      caddisfly
+      lacewing
+        antlion
+      dobsonfly
+      grasshopper
+        locust
+        katydid
+        cricket
+          field cricket
+          mole cricket
+          cave cricket
+        weta
+      mantis;praying mantis
+        orchid mantis
+      stick insect;walking stick
+      leaf insect
+      cockroach;roach
+        madagascar hissing cockroach
+        german cockroach
+        american cockroach
+      termite
+      earwig
+      true bug
+        stinkbug;shield bug
+        assassin bug
+        bedbug
+        water boatman;backswimmer
+        water strider
+        giant water bug
+        cicada
+        aphid;greenfly
+        leafhopper
+        treehopper
+        froghopper;spittlebug
+        planthopper
+        lanternfly
+        scale insect
+        mealybug
+        whitefly
+        boxelder bug
+      thrips
+      flea
+      louse;lice
+      silverfish
+      springtail
+      bristletail
+      booklouse
+      caterpillar
+      grub
+      maggot
+      larva
+      pupa
+      nymph
+      scorpionfly
+      hangingfly
+      snakefly
+      alderfly
+      fishfly
+      owlfly
+      mantidfly
+      webspinner
+      zorapteran
+      angel insect
+      rock crawler
+      ice crawler
+      heelwalker
+      dustywing
+      twisted wing parasite
+      stylops
+      flea water
+      sand cricket
+      jerusalem cricket
+      camel cricket
+      bush cricket
+      tree cricket
+      ground cricket
+      mole cricket european
+      pygmy grasshopper
+      lubber grasshopper
+      desert locust
+      migratory locust
+      mormon cricket
+      leaf katydid
+      shield backed katydid
+      cone headed katydid
+      stick grasshopper
+      dragon headed katydid
+      giant weta
+      sand treader
+      earwig common
+      earwig striped
+      rove earwig
+      barklouse
+      head louse
+      body louse
+      crab louse
+      chewing louse
+      bird louse
+      cat flea
+      dog flea
+      human flea
+      rat flea
+      sand flea
+      chigoe flea
+      sheep ked
+      louse fly
+      bat fly
+      warble fly
+      screwworm fly
+      cheese skipper
+      vinegar fly
+      marsh fly
+      soldier fly
+      snipe fly
+      bee fly
+      tachinid fly
+      flesh fly grey
+      dung fly
+      seaweed fly
+      shore fly
+      fungus gnat
+      gall midge
+      biting midge
+      phantom midge
+      no see um
+      black gnat
+      drain fly
+      moth fly
+      window gnat
+      wood gnat
+      march fly
+      horse botfly
+      deer botfly
+      mosquito culex
+      mosquito aedes
+      yellow fever mosquito
+      malaria mosquito
+      elephant mosquito
+      giant mosquito
+      caddis larva
+      mayfly dun
+      spinner mayfly
+      burrowing mayfly
+      salmonfly
+      golden stonefly
+      yellow sally
+      little black stonefly
+    arachnid
+      spider
+        tarantula
+          goliath birdeater
+          curly hair tarantula
+        wolf spider
+        jumping spider
+        orb weaver
+          garden spider
+          golden orb weaver
+        black widow
+        brown recluse
+        huntsman spider
+        funnel web spider
+        trapdoor spider
+        crab spider
+        fishing spider
+        cellar spider
+        daddy longlegs
+        house spider
+        money spider
+        raft spider
+        spitting spider
+        goliath spider
+        mexican redknee tarantula
+        pinktoe tarantula
+        rose hair tarantula
+        cobalt blue tarantula
+        king baboon spider
+        greenbottle blue tarantula
+        sydney funnel web
+        mouse spider
+        redback spider
+        brown widow
+        false widow
+        chilean recluse
+        mediterranean recluse
+        yellow sac spider
+        ground spider
+        running crab spider
+        lynx spider
+        nursery web spider
+        grass spider
+        funnel weaver
+        sheet weaver
+        dwarf spider
+        cobweb spider
+        cellar spider long bodied
+        spitting spider thick
+        ogre faced spider
+        net casting spider
+        bolas spider
+        trashline orbweaver
+        garden orb weaver
+        golden silk spider
+        banana spider
+        cross orbweaver
+        spiny orbweaver
+        arrow shaped micrathena
+        zebra jumping spider
+        regal jumping spider
+        peacock spider
+        bold jumper
+        flower crab spider
+        goldenrod crab spider
+        giant huntsman
+        wandering spider
+        brazilian wandering spider
+        tarantula hawk prey
+        diving bell spider
+        raft spider great
+        fishing spider dark
+      scorpion
+        emperor scorpion
+        deathstalker
+        bark scorpion
+      pseudoscorpion
+      tick
+        deer tick
+        dog tick
+      mite
+        dust mite
+        chigger
+        varroa mite
+      harvestman
+      whip scorpion
+      camel spider;solifuge
+      horseshoe crab
+    crustacean
+      crab
+        blue crab
+        king crab
+        snow crab
+        spider crab
+        hermit crab
+        fiddler crab
+        coconut crab
+        ghost crab
+        shore crab
+        dungeness crab
+        stone crab
+        pea crab
+      lobster
+        american lobster
+        spiny lobster
+        slipper lobster
+      crayfish;crawdad
+      shrimp
+        brine shrimp
+        tiger shrimp
+        cleaner shrimp
+        pistol shrimp
+        fairy shrimp
+      prawn
+      mantis shrimp
+      krill
+      barnacle
+      copepod
+      amphipod
+        sandhopper
+      isopod
+        woodlouse;pillbug;sowbug
+        giant isopod
+      water flea;daphnia
+      triops
+      porcelain crab
+      decorator crab
+      arrow crab
+      box crab
+      calico crab
+      sally lightfoot crab
+      land crab
+      red crab christmas
+      mud crab
+      mangrove crab
+      japanese spider crab
+      tasmanian giant crab
+      rock crab
+      jonah crab
+      pea crab oyster
+      sponge crab
+      yeti crab
+      squat lobster
+      norway lobster;langoustine
+      rock lobster
+      caribbean spiny lobster
+      european lobster
+      reef lobster
+      cleaner shrimp scarlet
+      peppermint shrimp
+      harlequin shrimp
+      anemone shrimp
+      ghost shrimp
+      grass shrimp
+      white shrimp
+      pink shrimp
+      rock shrimp
+      northern prawn
+      banana prawn
+      freshwater prawn
+      amphipod skeleton
+      whale louse
+      sand flea beach
+      sea slater
+      rock louse
+      goose barnacle
+      acorn barnacle
+      whale barnacle
+      mantis shrimp peacock
+      krill antarctic
+      fairy shrimp vernal
+      clam shrimp
+      tadpole shrimp
+      seed shrimp;ostracod
+    mollusc;mollusk
+      cephalopod
+        octopus
+          giant pacific octopus
+          blue ringed octopus
+          dumbo octopus
+          mimic octopus
+        squid
+          giant squid
+          colossal squid
+          humboldt squid
+          vampire squid
+        cuttlefish
+        nautilus
+        ammonite
+      snail
+        garden snail
+        sea snail
+        apple snail
+        cone snail
+        periwinkle
+        whelk
+        conch
+        limpet
+        abalone
+        moon snail
+      slug
+        banana slug
+        sea slug
+          nudibranch
+          sea hare
+      bivalve
+        clam
+          giant clam
+          quahog
+          razor clam
+          geoduck
+        mussel
+          zebra mussel
+        oyster
+          pearl oyster
+        scallop
+        cockle
+        shipworm
+      chiton
+      tusk shell
+      bobtail squid
+      reef squid
+      market squid
+      firefly squid
+      flying squid
+      glass squid
+      broadclub cuttlefish
+      flamboyant cuttlefish
+      pharaoh cuttlefish
+      common octopus
+      coconut octopus
+      day octopus
+      east pacific red octopus
+      greater blue ringed octopus
+      chambered nautilus
+      belemnite
+      garden snail brown
+      roman snail
+      grove snail
+      pond snail
+      ramshorn snail
+      mystery snail
+      nerite snail
+      turban snail
+      top snail
+      murex
+      cowrie
+      olive snail
+      auger snail
+      tulip snail
+      tun shell
+      helmet shell
+      triton
+      drill snail
+      dog whelk
+      slipper limpet
+      keyhole limpet
+      blue dragon sea slug
+      spanish dancer
+      lettuce sea slug
+      leopard slug
+      great grey slug
+      field slug
+      arion
+      giant african land snail
+      tree snail
+      clausilia
+      geoduck clam
+      soft shell clam
+      hard clam
+      surf clam
+      manila clam
+      ark clam
+      jackknife clam
+      freshwater mussel
+      blue mussel
+      green mussel
+      horse mussel
+      eastern oyster
+      pacific oyster
+      flat oyster
+      thorny oyster
+      bay scallop
+      sea scallop
+      queen scallop
+      file shell
+      pen shell
+      angel wing
+      piddock
+    echinoderm
+      starfish;sea star
+        crown of thorns starfish
+        sunflower star
+      brittle star
+      sea urchin
+        pencil urchin
+      sand dollar
+      sea cucumber
+      feather star
+      sea lily
+      ochre sea star
+      sunflower sea star
+      bat star
+      blood star
+      chocolate chip sea star
+      pincushion star
+      cushion star
+      basket star
+      serpent star
+      purple sea urchin
+      green sea urchin
+      red sea urchin
+      slate pencil urchin
+      flower urchin
+      fire urchin
+      heart urchin
+      keyhole sand dollar
+      sea apple
+      black sea cucumber
+      california sea cucumber
+      sea pig
+    cnidarian
+      jellyfish
+        moon jellyfish
+        box jellyfish
+        lion mane jellyfish
+        sea nettle
+        irukandji
+      coral
+        brain coral
+        staghorn coral
+        soft coral
+        black coral
+      sea anemone
+      hydra
+      portuguese man o war
+      sea pen
+      siphonophore
+      upside down jellyfish
+      cannonball jellyfish
+      fried egg jellyfish
+      crystal jelly
+      bloodybelly comb jelly
+      flower hat jelly
+      nomura jellyfish
+      sea wasp
+      immortal jellyfish
+      elkhorn coral
+      pillar coral
+      fire coral
+      mushroom coral
+      table coral
+      bubble coral
+      star coral
+      cup coral
+      sea fan
+      sea whip
+      gorgonian
+      bubble tip anemone
+      magnificent anemone
+      beadlet anemone
+      snakelocks anemone
+      tube anemone
+      by the wind sailor
+      blue button
+    worm
+      earthworm
+        nightcrawler
+      annelid
+        leech
+        lugworm
+        ragworm
+        bristleworm
+        tubeworm
+        bloodworm
+      flatworm
+        planarian
+        tapeworm
+        fluke worm
+      roundworm;nematode
+        hookworm
+        pinworm
+        heartworm
+        whipworm
+        eelworm
+      velvet worm
+      ribbon worm
+      peanut worm
+      acorn worm
+      horsehair worm
+    sponge
+      sea sponge
+      glass sponge
+      barrel sponge
+    tunicate
+      sea squirt
+      salp
+    bryozoan
+    tardigrade;water bear
+    rotifer
+    comb jelly;ctenophore
+    placozoan
+    trilobite
+    sea spider
+    lancelet
+    protozoan
+      amoeba
+      paramecium
+      plankton
+        zooplankton

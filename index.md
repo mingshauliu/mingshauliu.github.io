@@ -12,3 +12,4 @@ Best, Ming
 
 p.s. here are some [games](/animals/).
 
+<div class="avatar" role="img" aria-label="Illustration of a duck wearing a propeller hat"></div>
