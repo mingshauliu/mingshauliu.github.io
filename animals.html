@@ -191,11 +191,13 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
   font-size:clamp(28px,8vw,72px);font-weight:900;letter-spacing:-.045em;line-height:1;
   text-shadow:0 0 34px rgba(255,209,102,.85),0 0 90px rgba(255,160,40,.5);
   animation:goldpop 3.6s cubic-bezier(.16,1,.3,1) forwards}
-.goldpic{position:fixed;left:50%;top:56%;z-index:31;pointer-events:none;
-  max-width:min(62vw,440px);max-height:38vh;border-radius:14px;
-  border:4px solid rgba(255,209,102,.95);
-  box-shadow:0 0 0 2px rgba(0,0,0,.3),0 18px 60px rgba(0,0,0,.45),0 0 70px rgba(255,190,80,.55);
+.goldpic{position:fixed;left:50%;top:56%;z-index:31;pointer-events:none;margin:0;text-align:center;
   animation:picpop 4.2s cubic-bezier(.16,1,.3,1) forwards}
+.goldpic img{display:block;max-width:min(62vw,440px);max-height:38vh;border-radius:14px;
+  border:4px solid rgba(255,209,102,.95);
+  box-shadow:0 0 0 2px rgba(0,0,0,.3),0 18px 60px rgba(0,0,0,.45),0 0 70px rgba(255,190,80,.55)}
+.goldpic small{display:block;margin-top:7px;font-size:11px;font-weight:600;letter-spacing:.02em;
+  color:rgba(255,232,186,.92);text-shadow:0 1px 7px rgba(0,0,0,.9)}
 @keyframes picpop{
   0%  {opacity:0;transform:translate(-50%,-50%) scale(.45) rotate(-5deg)}
   14% {opacity:1;transform:translate(-50%,-50%) scale(1.06) rotate(1.5deg)}
@@ -777,10 +779,10 @@ function paintHeat(st){
 
 /* ---- legendary animals set the sky off ---- */
 const GOLD_PIX={
-  "blue spotted salamander":"/asset/sal-blue-spotted.jpg",
-  "alpine salamander":"/asset/sal-alpine.jpg"
+  "blue spotted salamander":{src:"/asset/sal-blue-spotted.jpg"},
+  "alpine salamander":{src:"/asset/sal-alpine.jpg",credit:"Franco Andreone, CC BY 4.0"}
 };
-for(const k in GOLD_PIX){ const im=new Image(); im.src=GOLD_PIX[k]; }   // ready before it's wanted
+for(const k in GOLD_PIX){ const im=new Image(); im.src=GOLD_PIX[k].src; }   // ready before it's wanted
 
 function fireworks(label,name){
   const wrap=document.createElement("div"); wrap.id="fw"; document.body.appendChild(wrap);
@@ -827,9 +829,18 @@ function fireworks(label,name){
   document.body.appendChild(t);
 
   let pic=null;
-  if(GOLD_PIX[name]){
-    pic=document.createElement("img");
-    pic.className="goldpic"; pic.src=GOLD_PIX[name]; pic.alt=name;
+  const shot=GOLD_PIX[name];
+  if(shot){
+    pic=document.createElement("figure");
+    pic.className="goldpic";
+    const im=document.createElement("img");
+    im.src=shot.src; im.alt=name;
+    pic.appendChild(im);
+    if(shot.credit){                       // the licence asks for a name. give it one.
+      const cr=document.createElement("small");
+      cr.textContent=shot.credit;
+      pic.appendChild(cr);
+    }
     document.body.appendChild(pic);
   }
 
