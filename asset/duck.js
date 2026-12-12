@@ -1,5 +1,7 @@
 /* Click the duck and it walks one lap: off the left edge, back in from the
-   right, home again. Without JS it just sits there. */
+   right, home again. It goes in short waddling steps with a stand-still
+   between them, the same gait as the duck in the game. Without JS it just
+   sits there. */
 (function () {
   "use strict";
   var duck = document.querySelector(".avatar");
@@ -21,11 +23,25 @@
     at = px;
   }
 
-  function glide(to, then) {           // walk to `to` at a steady pace
-    var dur = Math.abs(to - at) / SPEED;
+  function walkTo(to, then) {          // a few steps at a time, pausing between
+    if (!walking) return;
+    var left = to - at;
+    if (Math.abs(left) < 1) { then(); return; }
+
+    var hop = Math.min(Math.abs(left), 70 + Math.random() * 80);
+    var dur = Math.max(2.4, hop / SPEED);
     duck.style.transition = "transform " + dur.toFixed(2) + "s linear";
-    place(to);
-    legTimer = setTimeout(then, dur * 1000);
+    place(at + (left < 0 ? -hop : hop));
+    duck.classList.add("walking");
+    clearInterval(crumbTimer);
+    crumbTimer = setInterval(crumb, 620);
+
+    legTimer = setTimeout(function () {       // step over: stand still a moment
+      clearInterval(crumbTimer); crumbTimer = null;
+      duck.classList.remove("walking");
+      legTimer = setTimeout(function () { walkTo(to, then); },
+                            1200 + Math.random() * 2200);
+    }, dur * 1000);
   }
 
   function start() {
@@ -38,13 +54,11 @@
     duck.classList.add("loose");
     at = homeX;
     place(homeX, true);
-    duck.classList.add("walking");
     duck.setAttribute("aria-label", "Call the duck back");
     walking = true;
-    crumbTimer = setInterval(crumb, 620);
-    glide(-duck.offsetWidth, function () {  // out of sight on the left
+    walkTo(-duck.offsetWidth, function () { // out of sight on the left
       place(innerWidth, true);              // and back in from the right
-      glide(homeX, stop);
+      walkTo(homeX, stop);
     });
   }
 
