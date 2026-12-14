@@ -385,7 +385,7 @@ function buildTree(text){
   treeReady=NODES.length>0;
 }
 function pointsFor(id){ return NODES[id].gold?GOLD_PTS:NODES[id].depth; }
-function isNiche(id){ return NODES[id].gold||NODES[id].depth>=6; }
+function isNiche(id){ return NODES[id].gold||NODES[id].depth>=5; }
 
 const IRREG={mice:"mouse",geese:"goose",lice:"louse",oxen:"ox",wolves:"wolf",calves:"calf",
   octopi:"octopus",octopuses:"octopus",larvae:"larva",pupae:"pupa",fishes:"fish",
@@ -569,7 +569,8 @@ function hostSubmit(fromId, text){
   S.last={txt:raw, by:fromId, ok:true, node, pts, over:overNode, stole, stoleFrom,
           gold:!!NODES[node].gold, k:++S.seq};
   if(S.solo){
-    if(isNiche(node)){ S.deadline+=3000; S.last.bonus=3; }   // niche names buy time
+    const b=NODES[node].gold?10:(isNiche(node)?5:2);         // every animal buys time
+    S.deadline+=b*1000; S.last.bonus=b;
     return publish();                                        // no turns in solo
   }
   hostAdvance();
@@ -1005,7 +1006,7 @@ function renderTurn(){
   if(st.solo){
     EL["turn-name"].textContent="Keep going";
     EL["turn-sub"].textContent=n+" standing · "+(st.ps[0]?st.ps[0].score:0)
-      +" points · +3s for niche";
+      +" points · +2s an animal, +5 niche";
   }else{
     EL["turn-name"].textContent=cur?(mine?"Your turn":cur.n+"’s turn"):"–";
     EL["turn-sub"].textContent="Round "+st.round+" · "+n+" animal"+(n===1?"":"s")+" standing"

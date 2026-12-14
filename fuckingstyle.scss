@@ -60,12 +60,12 @@ code {
 }
 
 .avatar.walking {
-  animation: waddle 0.75s ease-in-out infinite alternate;
+  animation: bob 0.7s ease-in-out infinite alternate;
 }
 
-@keyframes waddle {
-  from { rotate: -6.5deg; translate: 0 0; }
-  to   { rotate: 6.5deg;  translate: 0 -3px; }
+@keyframes bob {
+  from { translate: 0 0; }
+  to   { translate: 0 -3px; }
 }
 
 .crumb {
