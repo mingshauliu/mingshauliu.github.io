@@ -932,6 +932,7 @@ animal
         golden eagle
         harpy eagle
         sea eagle
+          steller sea eagle
         martial eagle
         philippine eagle
         steppe eagle
@@ -941,7 +942,6 @@ animal
         tawny eagle
         wedge tailed eagle
         white tailed eagle
-        steller sea eagle
         african fish eagle
         crowned eagle
         serpent eagle
@@ -1026,8 +1026,8 @@ animal
         pygmy owl
         scops owl
         fish owl
+          tawny fish owl
         hawk owl
-        tawny fish owl
         sooty owl
         masked owl
         powerful owl
@@ -1060,6 +1060,7 @@ animal
         bullfinch
         chaffinch
         hawfinch
+          japanese hawfinch
         zebra finch
         house finch
         crossbill
@@ -1067,6 +1068,7 @@ animal
         linnet
         redpoll
         siskin
+          pine siskin
         brambling
         green finch
         purple finch
@@ -1088,8 +1090,8 @@ animal
         swainson thrush
         wood thrush
         mistle thrush
-        blue rock thrush
         rock thrush
+          blue rock thrush
         shrike thrush
       warbler
         blackcap
@@ -1098,6 +1100,7 @@ animal
         yellowthroat
         ovenbird
         blackcap warbler
+          eurasian blackcap
         yellow warbler
         magnolia warbler
         black throated blue warbler
@@ -1136,11 +1139,13 @@ animal
         willow tit
         long tailed tit
         penduline tit
+        tufted titmouse
       nuthatch
         white breasted nuthatch
         red breasted nuthatch
         pygmy nuthatch
       treecreeper
+        australian treecreeper
       starling
         european starling
         rosy starling
@@ -1172,6 +1177,7 @@ animal
         corn bunting
       lark
         skylark
+          eurasian skylark
         meadowlark
         horned lark
         crested lark
@@ -1190,6 +1196,7 @@ animal
         willie wagtail
       swallow
         barn swallow
+          american barn swallow
         martin
           house martin
         cliff swallow
@@ -1218,6 +1225,9 @@ animal
       crow
         carrion crow
         american crow
+        hooded crow
+        fish crow
+        house crow
       raven
         american raven
         white necked raven
@@ -1227,6 +1237,7 @@ animal
         alpine chough
       mockingbird
       catbird
+        green catbird
       thrasher
       waxwing
         cedar waxwing
@@ -1244,6 +1255,7 @@ animal
       waxbill
       whydah
       honeyeater
+        noisy miner
       sunbird
       honeycreeper
       bowerbird
@@ -1265,7 +1277,6 @@ animal
       carolina chickadee
       mountain chickadee
       boreal chickadee
-      tufted titmouse
       verdin
       wrentit
       gnatcatcher
@@ -1278,26 +1289,20 @@ animal
       oxpecker
       nutcracker
         clark nutcracker
-      hooded crow
-      fish crow
-      house crow
       pyrrhuloxia
       yellowhammer
       ortolan
-      siskin pine
       american goldfinch
       lesser goldfinch
       rosefinch
       twite
       serin
-      hawfinch japanese
       red crossbill
       white winged crossbill
       american redstart
       northern parula
       common yellowthroat
       waterthrush
-      blackcap warbler eurasian
       lesser whitethroat
       veery
       ring ouzel
@@ -1310,11 +1315,9 @@ animal
       eastern bluebird
       mountain bluebird
       western bluebird
-      barn swallow american
       sand martin
       purple martin
       crag martin
-      skylark eurasian
       woodlark
       bushlark
       drongo
@@ -1326,7 +1329,6 @@ animal
       thornbill bird
       fairywren
         superb fairywren
-      honeyeater noisy miner
       friarbird
       spinebill
       silvereye
@@ -1334,12 +1336,10 @@ animal
       flowerpecker
       pardalote
       sittella
-      treecreeper australian
       riflebird
       manucode
       astrapia
       sicklebill
-      catbird green
       pitohui
       vanga
       helmetshrike
@@ -1358,6 +1358,7 @@ animal
         scaup
         bufflehead
         goldeneye
+          barrow goldeneye
         merganser
         goosander
         smew
@@ -1404,7 +1405,6 @@ animal
         tundra swan
         black necked swan
       screamer
-      goldeneye barrow
       hooded merganser
       red breasted merganser
       common merganser
@@ -1464,13 +1464,13 @@ animal
         royal albatross
       petrel
         storm petrel
+          leach storm petrel
+          wilson storm petrel
         fulmar
         giant petrel
         snow petrel
         cape petrel
         diving petrel
-        leach storm petrel
-        wilson storm petrel
       shearwater
         manx shearwater
         sooty shearwater
@@ -1484,6 +1484,9 @@ animal
         masked booby
         red footed booby
         brown booby
+        nazca booby
+        peruvian booby
+        abbott booby
       cormorant
         shag
         great cormorant
@@ -1550,6 +1553,8 @@ animal
         great blue heron
         grey heron
         night heron
+          black crowned night heron
+          yellow crowned night heron
         egret
           great egret
           cattle egret
@@ -1559,8 +1564,6 @@ animal
         green heron
         little blue heron
         tricolored heron
-        black crowned night heron
-        yellow crowned night heron
         squacco heron
       stork
         white stork
@@ -1637,7 +1640,7 @@ animal
         snowy plover
         kentish plover
         ringed plover
-        little ringed plover
+          little ringed plover
         wilson plover
         mountain plover
         spur winged plover
@@ -1687,6 +1690,13 @@ animal
         virginia rail
         clapper rail
         king rail
+        inaccessible island rail
+        atlantis rail
+        guam rail
+        purple swamphen
+        black rail
+        spotted crake
+        baillon crake
       bustard
       snowy egret
       little egret
@@ -1719,6 +1729,9 @@ animal
       peafowl;peacock;peahen
       grouse
         ptarmigan
+          rock ptarmigan
+          willow ptarmigan
+          white tailed ptarmigan
         capercaillie
         sage grouse
         black grouse
@@ -1728,18 +1741,37 @@ animal
       partridge
         chukar
         francolin
+          grey francolin
+          red necked spurfowl
       guineafowl
       curassow
       guan
       chachalaca
       tinamou
+        great tinamou
+        elegant crested tinamou
       megapode
+        malleefowl
+        brush turkey
+        maleo
+      jungle fowl;red junglefowl
+      snowcock
+      monal
+      tragopan
+      koklass
     ratite;flightless bird
       ostrich
       emu
       cassowary
+        southern cassowary
+        dwarf cassowary
       rhea
+        greater rhea
+        lesser rhea
       kiwi
+        little spotted kiwi
+        great spotted kiwi
+        north island brown kiwi
       moa
       elephant bird
     parrot
@@ -1801,63 +1833,194 @@ animal
       yellow naped amazon
       blue fronted amazon
       double yellow headed amazon
-    pigeon family
+      eclectus parrot
+      vasa parrot
+    columbid;pigeon family
       pigeon;rock dove
+        wood pigeon
+        rock pigeon;feral pigeon
+        victoria crowned pigeon
+        nicobar pigeon
+        pink pigeon
+        tooth billed pigeon
+        imperial pigeon
+        band tailed pigeon
       dove
         mourning dove
         turtle dove
         collared dove
         fruit dove
+        stock dove
+        laughing dove
+        diamond dove
+        inca dove
+        zebra dove
+        emerald dove
       dodo
       solitaire
     hummingbird
       ruby throated hummingbird
       bee hummingbird
       sword billed hummingbird
+      anna hummingbird
+      rufous hummingbird
+      black chinned hummingbird
+      costa hummingbird
+      broad tailed hummingbird
+      calliope hummingbird
+      allen hummingbird
+      violetear
+      hermit hummingbird
+      sicklebill hummingbird
+      racket tailed hummingbird
+      marvellous spatuletail
+      giant hummingbird
+      sapphire hummingbird
+      woodstar
+      coquette
+      topaz hummingbird
+      streamertail
     woodpecker
       flicker
       sapsucker
       pileated woodpecker
       wryneck
+      downy woodpecker
+      hairy woodpecker
+      red bellied woodpecker
+      red headed woodpecker
+      acorn woodpecker
+      black woodpecker
+      green woodpecker
+      great spotted woodpecker
+      lesser spotted woodpecker
+      ivory billed woodpecker
+      imperial woodpecker
+      ladder backed woodpecker
+      three toed woodpecker
+      piculet
     kingfisher
       kookaburra
+        laughing kookaburra
+        blue winged kookaburra
       pied kingfisher
+      common kingfisher
+      belted kingfisher
+      giant kingfisher
+      malachite kingfisher
+      sacred kingfisher
+      ringed kingfisher
+      stork billed kingfisher
+      shoe billed kingfisher
     toucan
       toco toucan
       aracari
+      keel billed toucan
+      channel billed toucan
+      white throated toucan
+      toucanet
     hornbill
       rhinoceros hornbill
       ground hornbill
+        southern ground hornbill
+        abyssinian ground hornbill
+      great hornbill
+      helmeted hornbill
+      wreathed hornbill
+      von der decken hornbill
+      red billed hornbill
     cuckoo
       roadrunner
       ani
       koel
+      common cuckoo
+      yellow billed cuckoo
+      black billed cuckoo
+      great spotted cuckoo
+      channel billed cuckoo
+      coucal
+      malkoha
     nightjar
       whippoorwill
       nighthawk
       potoo
       oilbird
+      european nightjar
+      common poorwill
+      chuck will widow
+      pauraque
+      frogmouth
+        tawny frogmouth
     swiftlet family
+      edible nest swiftlet
+      black nest swiftlet
+      glossy swiftlet
     trogon
       quetzal
         resplendent quetzal
+      elegant trogon
+      violaceous trogon
+      narina trogon
     motmot
+      blue crowned motmot
+      turquoise browed motmot
+      rufous motmot
     bee eater
+      european bee eater
+      carmine bee eater
+      little bee eater
+      white fronted bee eater
+      rainbow bee eater
     roller
+      european roller
+      lilac breasted roller
+      indian roller
+      broad billed roller
+      ground roller
     hoopoe
+      eurasian hoopoe
+      wood hoopoe
+      scimitarbill
     turaco
+      great blue turaco
+      go away bird
+      violet turaco
+      livingstone turaco
     loon;diver
+      common loon;great northern diver
+      red throated loon
+      black throated loon
+      pacific loon
+      yellow billed loon
     grebe
+      great crested grebe
+      little grebe;dabchick
+      pied billed grebe
+      horned grebe
+      eared grebe
+      western grebe
+      clark grebe
+      red necked grebe
     anhinga
+      darter
+        african darter
+        oriental darter
     hoatzin
     kagu
     seriema
       red legged seriema
+      black legged seriema
     sunbittern
     mousebird
+      speckled mousebird
+      blue naped mousebird
     mesite
-    trumpeter bird
+      brown mesite
+      white breasted mesite
+    trumpeter
     finfoot
+      african finfoot
+      masked finfoot
     sungrebe
     plains wanderer
     magellanic plover
@@ -1866,70 +2029,92 @@ animal
     egyptian plover
     stone curlew
       eurasian stone curlew
+      bush thick knee
+      beach thick knee
+      great thick knee
     pratincole
-    courser bird
+      collared pratincole
+      black winged pratincole
+    courser
+      cream coloured courser
+      double banded courser
+      temminck courser
     sheathbill
+      snowy sheathbill
+      black faced sheathbill
     seedsnipe
+      rufous bellied seedsnipe
+      least seedsnipe
   reptile
     snake;serpent
       viper
-        rattlesnake
-          diamondback rattlesnake
-          sidewinder
-          timber rattlesnake
         adder
           puff adder
-          death adder
-        copperhead
-        cottonmouth;water moccasin
-        bushmaster
-        fer de lance
+          european adder
+          night adder
+          berg adder
+          horned adder
         gaboon viper
         pit viper
+          rattlesnake
+            diamondback rattlesnake
+              eastern diamondback rattlesnake
+              western diamondback rattlesnake
+            sidewinder;horned rattlesnake
+            timber rattlesnake;timber rattler
+            mojave rattlesnake
+            prairie rattlesnake
+            pygmy rattlesnake
+            massasauga
+            tiger rattlesnake
+            rock rattlesnake
+            speckled rattlesnake
+            black tailed rattlesnake
+            red diamond rattlesnake
+            canebrake rattlesnake
+            ridge nosed rattlesnake
+            twin spotted rattlesnake
+            neotropical rattlesnake
+            santa catalina rattlesnake
+          copperhead
+          cottonmouth;water moccasin
+          bushmaster
+          fer de lance
+          eyelash viper
+          temple viper;wagler pit viper;wagler viper
+          white lipped pit viper
+          malayan pit viper
+          habu
+          hundred pacer
+          bamboo viper
+          jumping pit viper
+          hognosed pit viper
         russell viper
         saw scaled viper
-        horned viper
+        horned viper;desert horned viper
         nose horned viper
         sand viper
         asp viper
-        eyelash viper
-        temple viper
-        wagler viper
-        white lipped pit viper
-        malayan pit viper
-      cobra
-        king cobra
-        spitting cobra
-        egyptian cobra
-        monocled cobra
-        forest cobra
-        cape cobra
-        red spitting cobra
-        tree cobra
-      mamba
-        black mamba
-        green mamba
-      krait
-        banded krait
-        many banded krait
-        sea krait
-      taipan
-      sea snake
-        yellow bellied sea snake
-        olive sea snake
-      coral snake
-        eastern coral snake
-        western coral snake
+        rhinoceros viper
+        bush viper
+        mole viper;burrowing asp
+        levant viper
+        mcmahon viper
       boa
-        boa constrictor
+        boa constrictor;red tailed boa
         rainbow boa
         rosy boa
+          desert rosy boa
         emerald tree boa
         amazon tree boa
         sand boa
         cuban boa
         dumeril boa
         rubber boa
+        cook tree boa
+        madagascar tree boa
+        calabar boa
+        dwarf boa
       anaconda
         green anaconda
         yellow anaconda
@@ -1937,99 +2122,181 @@ animal
         reticulated python
         burmese python
         ball python
-        rock python
+        rock python;african rock python
         carpet python
         green tree python
         blood python
-        woma python
+        woma python;woma
         olive python
-        childrens python
+        childrens python;children python
         scrub python
         indian python
-        african rock python
-      rat snake
-        black rat snake
-      corn snake
-      king snake
-        scarlet king snake
-        california king snake
-        speckled king snake
-      milk snake
-      garter snake
-      grass snake
-      hognose snake
-      water snake
-        brown water snake
-        northern water snake
-      racer
-        eastern racer
-      whipsnake
-      vine snake
-      flying snake
+        timor python
+        black headed python
+        spotted python
+        bredl python
+        burrowing python
       blind snake
-      egg eating snake
-      eastern brown snake
-      tiger snake
-      copperhead australian
-      red bellied black snake
-      rough scaled snake
-      rinkhals
-      european adder
-      hundred pacer
-      habu
-      timber rattler
-      eastern diamondback
-      western diamondback
-      mojave rattlesnake
-      prairie rattlesnake
-      pygmy rattlesnake
-      massasauga
-      tiger rattlesnake
-      rock rattlesnake
-      corn snake red
-      fox snake
-      bull snake
-      gopher snake
-      pine snake
-      milk snake eastern
-      coachwhip
-      indigo snake
-      smooth snake
-      dice snake
-      viperine snake
-      queen snake
-      crayfish snake
-      ribbon snake
-      brown snake dekay
-      red bellied snake
-      ring necked snake
-      sharp tailed snake
-      night snake
-      lyre snake
-      cat eyed snake
-      mangrove snake
-      paradise tree snake
-      golden tree snake
-      twig snake
-      vine snake brown
-      egg eater
       file snake
       wart snake
+        elephant trunk snake
       sunbeam snake
       pipe snake
       shield tail
       thread snake
       worm snake
-      rosy boa desert
+      elapid
+        cobra
+          king cobra
+          spitting cobra
+            red spitting cobra
+            mozambique spitting cobra
+            black necked spitting cobra
+          egyptian cobra
+          monocled cobra
+          forest cobra
+          cape cobra
+          tree cobra
+          indian cobra;spectacled cobra
+          philippine cobra
+          caspian cobra
+          shield nosed cobra
+          water cobra
+        mamba
+          black mamba
+          green mamba
+            eastern green mamba
+            western green mamba
+          jameson mamba
+        krait
+          banded krait
+          many banded krait
+        taipan
+          inland taipan;fierce snake
+          coastal taipan
+        sea snake
+          yellow bellied sea snake
+          olive sea snake
+          beaked sea snake
+          banded sea krait
+          turtle headed sea snake
+          dubois sea snake
+        coral snake
+          eastern coral snake
+          western coral snake
+          texas coral snake
+          arizona coral snake
+          aquatic coral snake
+          false coral snake
+        tiger snake
+          chappell island tiger snake
+        eastern brown snake
+          dugite
+        australian copperhead
+        red bellied black snake
+        rough scaled snake
+        rinkhals
+        sea krait
+        death adder
+        mulga snake;king brown snake
+        bandy bandy
+      colubrid
+        rat snake
+          black rat snake
+          corn snake
+          everglades rat snake
+          yellow rat snake
+          texas rat snake
+          grey rat snake
+          trans pecos rat snake
+          japanese rat snake
+          beauty snake
+        king snake
+          scarlet king snake
+          california king snake
+          speckled king snake
+          eastern king snake
+          grey banded king snake
+          mountain king snake
+          desert king snake
+        milk snake
+          eastern milk snake
+          sinaloan milk snake
+          honduran milk snake
+          pueblan milk snake
+          nelson milk snake
+        garter snake
+          ribbon snake
+          common garter snake
+          plains garter snake
+          checkered garter snake
+          san francisco garter snake
+        grass snake
+        hognose snake
+          eastern hognose snake
+          western hognose snake
+          southern hognose snake
+        water snake
+          brown water snake
+          northern water snake
+          banded water snake
+          diamondback water snake
+          green water snake
+        racer
+          eastern racer
+          coachwhip
+        whipsnake
+        vine snake
+          brown vine snake
+          asian vine snake
+        flying snake
+          paradise tree snake
+          golden tree snake
+        egg eating snake;egg eater
+        fox snake
+        gopher snake
+          bull snake
+          pine snake
+        indigo snake
+        smooth snake
+        dice snake
+        viperine snake
+        queen snake
+        crayfish snake
+        dekay brown snake
+        red bellied snake
+        ring necked snake
+        sharp tailed snake
+        night snake
+        lyre snake
+        cat eyed snake
+        mangrove snake
+        twig snake
+        blunt headed tree snake
+        green tree snake
+        rough green snake
+        smooth green snake
+        scarlet snake
+        long nosed snake
+        patch nosed snake
+        black headed snake
+        mud snake
+        rainbow snake
+        glossy snake
+        leaf nosed snake
+        tentacled snake
+        keelback
+          checkered keelback
+        false water cobra
+      split jaw snake
     lizard
       gecko
         leopard gecko
         tokay gecko
         crested gecko
         day gecko
-        mediterranean house gecko
+          giant day gecko
         mourning gecko
-        giant day gecko
         madagascar ground gecko
         fat tailed gecko
         golden gecko
@@ -2038,38 +2305,36 @@ animal
         web footed gecko
         helmeted gecko
         banded gecko
-        western banded gecko
-      iguana
-        green iguana
-        marine iguana
-        rhinoceros iguana
-        cuban rock iguana
-        desert iguana
-        spiny tailed iguana
-        black spiny tailed iguana
-        galapagos land iguana
-        fiji banded iguana
-      chameleon
-        veiled chameleon
-        panther chameleon
-        jackson chameleon
-        parson chameleon
-        carpet chameleon
-        pygmy chameleon
-        four horned chameleon
-        meller chameleon
-        oustalet chameleon
+          western banded gecko
+        house gecko
+          mediterranean house gecko
+        satanic leaf tailed gecko
+        gargoyle gecko
+        knob tailed gecko
+        dwarf gecko
+        electric blue gecko
       monitor lizard;monitor
         komodo dragon
         nile monitor
         goanna
         savannah monitor
-      agama
-        bearded dragon
-        water dragon
-        frilled lizard
+        lace monitor
+        perentie
+        mangrove monitor
+        crocodile monitor
+        rough necked monitor
+        asian water monitor
+        black throat monitor
+        ackie monitor
+        emerald tree monitor
+        peach throat monitor
+        dumeril monitor
+        quince monitor
+        argus monitor
+        spiny tailed monitor
+        timor monitor
       skink
-        blue tongued skink
+        blue tongued skink;blue tongue lizard
         sand skink
         five lined skink
         broad headed skink
@@ -2078,80 +2343,116 @@ animal
         fire skink
         emerald tree skink
         crocodile skink
-      anole
-        green anole
-        brown anole
-        knight anole
-        crested anole
-      gila monster
+          red eyed crocodile skink
+        shingleback
+        ocellated skink
+        pink tongued skink
+        monkey tailed skink;prehensile tailed skink
+        berber skink
+        mabuya
+        sand fish skink
+      gila monster;heloderm
       beaded lizard
-      chuckwalla
-      horned lizard;horned toad
-        texas horned lizard
-        desert horned lizard
-        regal horned lizard
-      collared lizard
-      whiptail lizard
-        desert grassland whiptail
-      tegu
-        golden tegu
-        black and white tegu
-        argentine black and white tegu
-        gold tegu
-      basilisk;jesus lizard
-      slowworm
-      glass lizard
-        slow worm
-      legless lizard
+        mexican beaded lizard
+      glass lizard;legless lizard
+        slow worm;slowworm
+        glass snake
+        sheltopusik
       worm lizard
       night lizard
-      wall lizard
-        common wall lizard
-        italian wall lizard
-      sand lizard
-      thorny devil
-      chuckwalla common
-      lace monitor
-      perentie
-      mangrove monitor
-      crocodile monitor
-      rough necked monitor
-      asian water monitor
-      black throat monitor
-      ackie monitor
-      blue tongue lizard
-      shingleback
-      green anole caribbean
-      side blotched lizard
-      fence lizard
-      sagebrush lizard
-      spiny lizard
-      zebra tailed lizard
-      leopard lizard
-      earless lizard
-        greater earless lizard
-      curly tailed lizard
-      spiny tailed lizard uromastyx
-      flying lizard;draco
-      sail fin lizard
-      basilisk green
       plated lizard
       girdled lizard
-        armadillo girdled lizard
-      armadillo lizard
+        armadillo girdled lizard;armadillo lizard
       alligator lizard
-      glass snake
-      sheltopusik
-      caiman lizard
-      racerunner
-        six lined racerunner
-      ocellated lizard
-      sand racer
-      viviparous lizard
-      rock lizard
-      ameiva
-      basilisk lizard
-        green basilisk
+      iguanian;iguana lizard
+        iguana
+          green iguana
+          marine iguana
+          rhinoceros iguana
+          cuban rock iguana
+          desert iguana
+          spiny tailed iguana
+            black spiny tailed iguana
+          galapagos land iguana
+          fiji banded iguana
+          lesser antillean iguana
+          grand cayman blue iguana
+        chameleon
+          veiled chameleon
+          panther chameleon
+          jackson chameleon
+          parson chameleon
+          carpet chameleon
+          pygmy chameleon
+          four horned chameleon
+          meller chameleon
+          oustalet chameleon
+          flap necked chameleon
+          labord chameleon
+          namaqua chameleon
+        agama
+          bearded dragon
+          water dragon
+            chinese water dragon
+          frilled lizard
+          rainbow agama
+          butterfly agama
+          toad headed agama
+          rock agama
+            red headed rock agama
+        anole
+          green anole
+          brown anole
+          knight anole;cuban knight anole
+          crested anole
+          bark anole
+          grass anole
+        chuckwalla
+          common chuckwalla
+        collared lizard
+        basilisk lizard;basilisk;jesus lizard
+          green basilisk
+        side blotched lizard
+        fence lizard
+        sagebrush lizard
+        spiny lizard
+          desert spiny lizard
+          clark spiny lizard
+        zebra tailed lizard
+        leopard lizard
+        earless lizard
+          greater earless lizard
+        curly tailed lizard
+        uromastyx;spiny tailed lizard
+        thorny devil
+        flying lizard;draco
+        sail fin lizard
+        tree lizard
+        horned lizard;horned toad
+          texas horned lizard
+          desert horned lizard
+          regal horned lizard
+      teiid
+        tegu
+          golden tegu
+          black and white tegu;argentine black and white tegu
+          gold tegu
+        whiptail lizard
+          desert grassland whiptail
+        racerunner
+          six lined racerunner
+        ameiva
+        caiman lizard
+      lacertid;wall lizard family
+        wall lizard
+          common wall lizard
+          italian wall lizard
+        sand lizard
+        ocellated lizard
+        sand racer
+        viviparous lizard
+        rock lizard
+      xenosaur;knob scaled lizard
     turtle
       sea turtle
         green turtle
@@ -2160,17 +2461,43 @@ animal
         loggerhead turtle
         olive ridley turtle
         kemp ridley turtle
+        flatback turtle
       snapping turtle
         alligator snapping turtle
+        common snapping turtle
       box turtle
+        eastern box turtle
+        three toed box turtle
+        ornate box turtle
+        gulf coast box turtle
+        asian box turtle
       painted turtle
+        eastern painted turtle
+        midland painted turtle
+        western painted turtle
       slider
         red eared slider
+        yellow bellied slider
+        cumberland slider
       cooter
+        river cooter
+        peninsula cooter
+        florida redbelly cooter
       mud turtle
+        eastern mud turtle
+        yellow mud turtle
+        striped mud turtle
       musk turtle
+        common musk turtle;stinkpot
+        razorback musk turtle
+        loggerhead musk turtle
       softshell turtle
-      matamata
+        spiny softshell
+        smooth softshell
+        florida softshell
+        chinese softshell
+        cantor giant softshell
+      matamata;mata mata
       terrapin
       tortoise
         galapagos tortoise
@@ -2179,20 +2506,74 @@ animal
         sulcata tortoise
         aldabra tortoise
         hermann tortoise
+        radiated tortoise
+        indian star tortoise
+        burmese star tortoise
+        russian tortoise
+        greek tortoise
+        marginated tortoise
+        pancake tortoise
+        angulate tortoise
+        gopher tortoise
+        texas tortoise
+        yellow footed tortoise
+        red footed tortoise
+        egyptian tortoise
+        spider tortoise
+        ploughshare tortoise;angonoka
+      side necked turtle
+        snake necked turtle
+        african helmeted turtle
+        twist necked turtle
+        big headed turtle
+      pond turtle
+        european pond turtle
+        western pond turtle
+        wood turtle
+        spotted turtle
+        bog turtle
+        chicken turtle
+        blanding turtle
+        diamondback terrapin
+      river turtle
+        yellow spotted river turtle
+        giant south american turtle
+        batagur
+        painted terrapin
+      leaf turtle
+        asian leaf turtle
+        black breasted leaf turtle
+        keeled box turtle
+      pig nosed turtle
     crocodilian
       crocodile;croc
         nile crocodile
         saltwater crocodile
         american crocodile
         freshwater crocodile
+        mugger crocodile
+        orinoco crocodile
+        cuban crocodile
+        morelet crocodile
+        slender snouted crocodile
+        dwarf crocodile
+        philippine crocodile
+        siamese crocodile
+        new guinea crocodile
       alligator;gator
         american alligator
         chinese alligator
       caiman
         black caiman
         spectacled caiman
+        yacare caiman
+        broad snouted caiman
+        cuvier dwarf caiman
+        schneider dwarf caiman
       gharial
+      false gharial;tomistoma
     tuatara
+      brothers island tuatara
     dinosaur
       theropod
         tyrannosaurus;tyrannosaurus rex;t rex
@@ -2360,6 +2741,7 @@ animal
       midwife frog
       fire bellied toad
         oriental fire bellied toad
+      mountain chicken;giant ditch frog
     toad
       common toad
       cane toad
